@@ -1,5 +1,5 @@
 import './styles.css';
-import type { ActiveTimer, BBox, CpzZone, EvaluationResult, FilterKey, ParkingSpot } from './types';
+import type { ActiveTimer, BBox, CpzZone, EvaluationResult, FilterKey, ParkingSpot, SearchResult } from './types';
 import { loadUkBankHolidays } from './data/bankHolidays';
 import { fetchCamdenBays, intersectsCamden, loadCamdenCpzs, loadCamdenSuspensions } from './data/camden';
 import { loadTflCarParks } from './data/tfl';
@@ -20,6 +20,8 @@ const state = {
   tflSpots: [] as ParkingSpot[],
   camdenSpots: [] as ParkingSpot[],
   camdenSuspensions: [] as ParkingSpot[],
+  richmondStreets: [] as ParkingSpot[],
+  richmondCarParks: [] as ParkingSpot[],
   osmSpots: [] as ParkingSpot[],
   allSpotsById: new Map<string, ParkingSpot>(),
   lastEvalById: new Map<string, EvaluationResult>(),
@@ -28,7 +30,7 @@ const state = {
   activeTimer: loadSavedTimer() as ActiveTimer | null,
   timerDraft: null as TimerDraft | null,
   lastBBox: null as BBox | null,
-  lastZoom: 16.1,
+  lastZoom: 15.0,
 };
 
 const statusTextEl = document.getElementById('status-text')!;
@@ -47,6 +49,7 @@ const toastEl = document.getElementById('toast')!;
 let viewportAbort: AbortController | null = null;
 let viewportDebounce: number | null = null;
 let toastTimer: number | null = null;
+let currentSearchItems: SearchResult[] = QUICK_PLACES;
 
 function showToast(message: string): void {
   toastEl.textContent = message;
@@ -183,7 +186,6 @@ function syncTimerUi(): void {
   activeTimerPillTextEl.textContent = expired ? 'EXPIRED' : formatCountdown(remaining);
   timerFabDotEl.classList.remove('hidden');
 
-  // Keep live digits updated if timer sheet is currently visible
   if (!timerSheetEl.classList.contains('hidden')) {
     const digits = document.getElementById('timer-live-digits');
     const bar = document.getElementById('timer-progress-bar');
@@ -211,10 +213,11 @@ function recomputeAndRenderMap(): void {
   const merged = new Map<string, ParkingSpot>();
 
   for (const s of state.tflSpots) merged.set(s.id, s);
+  for (const s of state.richmondCarParks) merged.set(s.id, s);
   for (const s of state.osmSpots) merged.set(s.id, s);
+  for (const s of state.richmondStreets) merged.set(s.id, s);
   for (const s of state.camdenSpots) merged.set(s.id, s);
   for (const s of state.camdenSuspensions) {
-    // Only add standalone suspension marker if not already covered by a bay in view
     const bayId = s.id.replace('camden-susp-', 'camden-');
     if (!merged.has(bayId)) merged.set(s.id, s);
   }
@@ -250,7 +253,6 @@ function recomputeAndRenderMap(): void {
   mapCtrl.updateCpzZones(state.cpzZones, query.start, state.cpzVisible);
   timeSlider.updateCounts(freeCount, paidCount, restrCount);
 
-  // If detail sheet is open while scrubbing the slider, refresh its verdict live
   if (state.selectedSpotId && !detailSheetEl.classList.contains('hidden')) {
     const spot = state.allSpotsById.get(state.selectedSpotId);
     const ev = state.lastEvalById.get(state.selectedSpotId);
@@ -277,6 +279,28 @@ function recomputeAndRenderMap(): void {
   }
 }
 
+function updateViewportStatus(bbox: BBox): void {
+  const inViewRichmond = state.richmondStreets.filter(
+    (s) => s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east
+  ).length;
+  const inViewCamden = state.camdenSpots.filter(
+    (s) => s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east
+  ).length;
+
+  if (inViewRichmond > 0) {
+    setStatus(`Richmond Streets · ${inViewRichmond} streets in view`, false);
+  } else if (inViewCamden > 0) {
+    setStatus(
+      `Camden HD · ${inViewCamden} bays in view${state.osmSpots.length > 0 ? ` + ${state.osmSpots.length} OSM` : ''}`,
+      false
+    );
+  } else if (state.osmSpots.length > 0) {
+    setStatus(`UK-wide OSM · ${state.osmSpots.length} car parks & EV`, false);
+  } else {
+    setStatus('Pan or zoom in to inspect parking', false);
+  }
+}
+
 async function refreshViewportData(bbox: BBox, zoom: number): Promise<void> {
   state.lastBBox = bbox;
   state.lastZoom = zoom;
@@ -287,15 +311,12 @@ async function refreshViewportData(bbox: BBox, zoom: number): Promise<void> {
 
   const inCamden = intersectsCamden(bbox);
   const needCamden = inCamden && zoom >= 13.4;
-  const needOsm = zoom >= 12.8;
+  const needOsm = zoom >= 13.2;
 
-  if (!needCamden && !needOsm) {
-    setStatus(`Zoom in to load street bays & car parks (${state.tflSpots.length} TfL loaded)`, false);
-    recomputeAndRenderMap();
-    return;
-  }
+  recomputeAndRenderMap();
+  updateViewportStatus(bbox);
 
-  setStatus(needCamden ? 'Loading Camden HD bays & car parks…' : 'Loading UK OpenStreetMap car parks…', true);
+  if (!needCamden && !needOsm) return;
 
   const tasks: Promise<void>[] = [];
 
@@ -327,20 +348,7 @@ async function refreshViewportData(bbox: BBox, zoom: number): Promise<void> {
   if (signal.aborted) return;
 
   recomputeAndRenderMap();
-
-  if (needCamden && state.camdenSpots.length > 0) {
-    const inViewCamden = state.camdenSpots.filter(
-      (s) => s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east
-    ).length;
-    setStatus(
-      `Camden HD · ${inViewCamden} bays in view${state.osmSpots.length > 0 ? ` + ${state.osmSpots.length} OSM` : ''}`,
-      false
-    );
-  } else if (state.osmSpots.length > 0) {
-    setStatus(`UK-wide OSM · ${state.osmSpots.length} car parks & EV`, false);
-  } else {
-    setStatus('Pan or zoom in to inspect parking', false);
-  }
+  updateViewportStatus(bbox);
 }
 
 // Initialize controllers
@@ -354,9 +362,12 @@ const mapCtrl = new MapController(document.getElementById('map')!, {
     if (viewportDebounce) window.clearTimeout(viewportDebounce);
     viewportDebounce = window.setTimeout(() => {
       void refreshViewportData(bbox, zoom);
-    }, 260);
+    }, 240);
   },
 });
+
+// Start centered on Richmond Town / Kew so street-by-street free parking shines immediately
+mapCtrl.map.jumpTo({ center: [-0.2995, 51.4635], zoom: 14.8 });
 
 // Wire Filters & CPZ Toggle
 document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]').forEach((chip) => {
@@ -375,11 +386,13 @@ cpzToggleBtn.addEventListener('click', async () => {
   cpzToggleBtn.classList.toggle('active', state.cpzVisible);
   cpzToggleBtn.setAttribute('aria-pressed', String(state.cpzVisible));
   if (state.cpzVisible && state.cpzZones.length === 0) {
-    setStatus('Loading Camden CPZ zones…', true);
+    setStatus('Loading CPZ zones…', true);
     state.cpzZones = await loadCamdenCpzs();
   }
   if (state.cpzVisible) {
-    setStatus(`Showing ${state.cpzZones.length} Camden CPZ zones`, false);
+    setStatus(`Showing ${state.cpzZones.length} CPZ zones (Camden + H&F)`, false);
+  } else if (state.lastBBox) {
+    updateViewportStatus(state.lastBBox);
   }
   recomputeAndRenderMap();
 });
@@ -406,7 +419,7 @@ document.getElementById('locate-btn')?.addEventListener('click', () => {
     (pos) => {
       const { latitude, longitude } = pos.coords;
       mapCtrl.setUserLocation(latitude, longitude);
-      mapCtrl.flyTo(latitude, longitude, 16.3);
+      mapCtrl.flyTo(latitude, longitude, 15.8);
       setStatus('Centred on your location', false);
     },
     () => {
@@ -417,13 +430,23 @@ document.getElementById('locate-btn')?.addEventListener('click', () => {
   );
 });
 
-// Wire Search Box (Postcodes.io + Quick Places)
+// Wire Google Maps-Style Search Box (Photon POI + Postcodes.io + Quick Places)
 const searchInput = document.getElementById('search-input') as HTMLInputElement;
 const searchClear = document.getElementById('search-clear') as HTMLButtonElement;
 const searchResultsEl = document.getElementById('search-results')!;
 let searchDebounce: number | null = null;
 
-function renderSearchDropdown(items: typeof QUICK_PLACES): void {
+function selectSearchItem(pick: SearchResult): void {
+  searchInput.value = pick.label;
+  searchClear.classList.remove('hidden');
+  searchResultsEl.classList.add('hidden');
+  searchInput.blur();
+  mapCtrl.setDestinationPin({ lat: pick.lat, lon: pick.lon, label: pick.label });
+  mapCtrl.flyTo(pick.lat, pick.lon, pick.zoom ?? 15.5);
+}
+
+function renderSearchDropdown(items: SearchResult[]): void {
+  currentSearchItems = items;
   if (items.length === 0) {
     searchResultsEl.classList.add('hidden');
     return;
@@ -441,12 +464,7 @@ function renderSearchDropdown(items: typeof QUICK_PLACES): void {
   searchResultsEl.querySelectorAll<HTMLButtonElement>('.search-item').forEach((btn) => {
     btn.addEventListener('click', () => {
       const pick = items[parseInt(btn.dataset.idx || '0', 10)];
-      if (!pick) return;
-      searchInput.value = pick.label;
-      searchClear.classList.remove('hidden');
-      searchResultsEl.classList.add('hidden');
-      searchInput.blur();
-      mapCtrl.flyTo(pick.lat, pick.lon, pick.zoom ?? 15.8);
+      if (pick) selectSearchItem(pick);
     });
   });
 
@@ -456,6 +474,8 @@ function renderSearchDropdown(items: typeof QUICK_PLACES): void {
 searchInput.addEventListener('focus', () => {
   if (!searchInput.value.trim()) {
     renderSearchDropdown(QUICK_PLACES);
+  } else if (currentSearchItems.length > 0) {
+    searchResultsEl.classList.remove('hidden');
   }
 });
 
@@ -464,15 +484,26 @@ searchInput.addEventListener('input', () => {
   searchClear.classList.toggle('hidden', q.length === 0);
   if (searchDebounce) window.clearTimeout(searchDebounce);
   searchDebounce = window.setTimeout(async () => {
-    const items = await searchUkLocation(q);
+    const items = await searchUkLocation(q, mapCtrl.getCenter());
     renderSearchDropdown(items);
-  }, 220);
+  }, 200);
+});
+
+searchInput.addEventListener('keydown', async (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const q = searchInput.value.trim();
+    if (!q) return;
+    const items = await searchUkLocation(q, mapCtrl.getCenter());
+    if (items[0]) selectSearchItem(items[0]);
+  }
 });
 
 searchClear.addEventListener('click', () => {
   searchInput.value = '';
   searchClear.classList.add('hidden');
   searchResultsEl.classList.add('hidden');
+  mapCtrl.setDestinationPin(null);
   searchInput.focus();
 });
 
@@ -491,42 +522,57 @@ interface LondonSnapshot {
   tflCarParks?: ParkingSpot[];
 }
 
-async function hydrateFromSnapshot(): Promise<void> {
-  try {
-    const res = await fetch('./data/london-snapshot.json');
-    if (!res.ok) return;
-    const snap = (await res.json()) as LondonSnapshot;
-    if (snap.bankHolidays?.length) {
-      state.bankHolidays = new Map(snap.bankHolidays);
+interface RichmondSnapshot {
+  streets?: ParkingSpot[];
+  carParks?: ParkingSpot[];
+  hfCpzs?: CpzZone[];
+}
+
+async function hydrateSnapshots(): Promise<void> {
+  const [londonRes, richmondRes] = await Promise.all([
+    fetch('./data/london-snapshot.json').then((r) => (r.ok ? (r.json() as Promise<LondonSnapshot>) : null)).catch(() => null),
+    fetch('./data/richmond-data.json').then((r) => (r.ok ? (r.json() as Promise<RichmondSnapshot>) : null)).catch(() => null),
+  ]);
+
+  const cpzMerged = new Map<string, CpzZone>(state.cpzZones.map((z) => [z.id, z]));
+
+  if (londonRes) {
+    if (londonRes.bankHolidays?.length) {
+      state.bankHolidays = new Map(londonRes.bankHolidays);
       timeSlider.setBankHolidays(state.bankHolidays);
     }
-    if (snap.camdenBays?.length) {
-      const merged = new Map(snap.camdenBays.map((b) => [b.id, b]));
+    if (londonRes.camdenBays?.length) {
+      const merged = new Map(londonRes.camdenBays.map((b) => [b.id, b]));
       for (const existing of state.camdenSpots) merged.set(existing.id, existing);
       state.camdenSpots = Array.from(merged.values());
     }
-    if (snap.cpzZones?.length && state.cpzZones.length === 0) {
-      state.cpzZones = snap.cpzZones;
+    for (const z of londonRes.cpzZones ?? []) cpzMerged.set(z.id, z);
+    if (londonRes.suspensions?.length && state.camdenSuspensions.length === 0) {
+      state.camdenSuspensions = londonRes.suspensions;
     }
-    if (snap.suspensions?.length && state.camdenSuspensions.length === 0) {
-      state.camdenSuspensions = snap.suspensions;
+    if (londonRes.tflCarParks?.length && state.tflSpots.length === 0) {
+      state.tflSpots = londonRes.tflCarParks;
     }
-    if (snap.tflCarParks?.length && state.tflSpots.length === 0) {
-      state.tflSpots = snap.tflCarParks;
-    }
-    recomputeAndRenderMap();
-    setStatus(`Camden HD · ${state.camdenSpots.length} bays ready`, false);
-  } catch {
-    // Non-fatal: live APIs will populate instead
   }
+
+  if (richmondRes) {
+    if (richmondRes.streets?.length) state.richmondStreets = richmondRes.streets;
+    if (richmondRes.carParks?.length) state.richmondCarParks = richmondRes.carParks;
+    for (const z of richmondRes.hfCpzs ?? []) cpzMerged.set(z.id, z);
+  }
+
+  state.cpzZones = Array.from(cpzMerged.values());
+  recomputeAndRenderMap();
+  if (state.lastBBox) updateViewportStatus(state.lastBBox);
+  else setStatus(`Richmond (${state.richmondStreets.length} streets) + Camden ready`, false);
 }
 
-// Bootstrap static snapshot immediately, then sync fresh live feeds in background
+// Bootstrap bundled snapshots immediately, then sync fresh live feeds in background
 async function bootstrap(): Promise<void> {
   syncTimerUi();
   window.setInterval(syncTimerUi, 1000);
 
-  await hydrateFromSnapshot();
+  await hydrateSnapshots();
 
   const [holidays, tfl, suspensions] = await Promise.all([
     loadUkBankHolidays(),

@@ -1,7 +1,8 @@
-export type ParkingSource = 'camden' | 'tfl' | 'osm';
+export type ParkingSource = 'camden' | 'richmond' | 'tfl' | 'osm';
 
 export type ParkingCategory =
   | 'on-street'
+  | 'street-zone'
   | 'car-park'
   | 'ev'
   | 'disabled'
@@ -54,6 +55,7 @@ export interface ParkingSpot {
   cpz?: string;
   postcode?: string;
   fee?: 'yes' | 'no' | 'unknown';
+  bankHolidayFree?: boolean;
   suspended?: boolean;
   suspensionNote?: string;
   lastUpdated?: string;

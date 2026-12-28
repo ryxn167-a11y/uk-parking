@@ -3,6 +3,7 @@ import { formatUkDayTime } from '../rules/timeParser';
 
 const SOURCE_LABELS: Record<ParkingSpot['source'], string> = {
   camden: 'Camden Official',
+  richmond: 'Richmond Council + OSM',
   tfl: 'TfL Official',
   osm: 'OpenStreetMap',
 };

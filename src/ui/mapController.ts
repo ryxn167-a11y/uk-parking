@@ -33,6 +33,7 @@ export class MapController {
   private onMoveEnd: (bbox: BBox, zoom: number) => void;
   private carMarker: maplibregl.Marker | null = null;
   private userMarker: maplibregl.Marker | null = null;
+  private destMarker: maplibregl.Marker | null = null;
   private selectedId: string | null = null;
 
   constructor(
@@ -183,8 +184,8 @@ export class MapController {
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
         'line-color': '#ffffff',
-        'line-width': ['interpolate', ['linear'], ['zoom'], 13.5, 6, 16, 10, 18, 14],
-        'line-opacity': 0.95,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 12.2, 4, 14, 6.5, 16, 9.5, 18, 13.5],
+        'line-opacity': 0.94,
       },
     });
 
@@ -195,7 +196,7 @@ export class MapController {
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
         'line-color': ['get', 'color'],
-        'line-width': ['interpolate', ['linear'], ['zoom'], 13.5, 3.5, 16, 6.5, 18, 9.5],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 12.2, 2.2, 14, 4, 16, 6, 18, 9],
       },
     });
 
@@ -296,8 +297,10 @@ export class MapController {
       for (const { spot, status } of entries) {
         const color = STATUS_COLORS[status];
         const isSelected = spot.id === this.selectedId;
+        const isStreet = spot.category === 'street-zone';
+        const showAsLine = spot.lineGeometry && (isStreet ? zoom >= 12.0 : zoom >= 14.2);
 
-        if (spot.lineGeometry && zoom >= 14.2) {
+        if (showAsLine) {
           lineFeatures.push({
             type: 'Feature',
             geometry: spot.lineGeometry as GeoFeature['geometry'],
@@ -320,15 +323,17 @@ export class MapController {
               },
             });
           }
-        } else if (spot.source === 'camden' && spot.category !== 'suspended' && !isSelected) {
-          bayDotFeatures.push({
-            type: 'Feature',
-            geometry: { type: 'Point', coordinates: [spot.lon, spot.lat] },
-            properties: {
-              id: spot.id,
-              color,
-            },
-          });
+        } else if ((spot.source === 'camden' || isStreet) && spot.category !== 'suspended' && !isSelected) {
+          if (zoom >= 11.5) {
+            bayDotFeatures.push({
+              type: 'Feature',
+              geometry: { type: 'Point', coordinates: [spot.lon, spot.lat] },
+              properties: {
+                id: spot.id,
+                color,
+              },
+            });
+          }
         } else {
           let iconText = 'P';
           if (status === 'suspended') iconText = '!';
@@ -408,6 +413,28 @@ export class MapController {
 
     this.carMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat([timer.lon, timer.lat])
+      .addTo(this.map);
+  }
+
+  setDestinationPin(dest: { lat: number; lon: number; label: string } | null): void {
+    if (this.destMarker) {
+      this.destMarker.remove();
+      this.destMarker = null;
+    }
+    if (!dest) return;
+
+    const el = document.createElement('div');
+    el.className = 'dest-pin-marker';
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'dest-pin-label';
+    labelSpan.textContent = dest.label;
+    const dotSpan = document.createElement('span');
+    dotSpan.className = 'dest-pin-dot';
+    el.appendChild(labelSpan);
+    el.appendChild(dotSpan);
+
+    this.destMarker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
+      .setLngLat([dest.lon, dest.lat])
       .addTo(this.map);
   }
 

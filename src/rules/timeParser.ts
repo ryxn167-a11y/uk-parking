@@ -19,22 +19,29 @@ export interface UkLocalParts {
 const DAY_INDEX: Record<string, number> = {
   sun: 0,
   sunday: 0,
+  sundays: 0,
   mon: 1,
   monday: 1,
+  mondays: 1,
   tue: 2,
   tues: 2,
   tuesday: 2,
+  tuesdays: 2,
   wed: 3,
   weds: 3,
   wednesday: 3,
+  wednesdays: 3,
   thu: 4,
   thur: 4,
   thurs: 4,
   thursday: 4,
+  thursdays: 4,
   fri: 5,
   friday: 5,
+  fridays: 5,
   sat: 6,
   saturday: 6,
+  saturdays: 6,
 };
 
 const WEEKDAY_FMT = new Intl.DateTimeFormat('en-GB', {
@@ -94,16 +101,21 @@ export function formatUkDayTime(date: Date, referenceDate?: Date): string {
 }
 
 function expandDaySpec(spec: string): number[] {
-  const cleaned = spec.toLowerCase().trim();
+  const cleaned = spec
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!cleaned) return [];
   if (cleaned === 'daily' || cleaned === 'every day' || cleaned === 'all days') {
     return [0, 1, 2, 3, 4, 5, 6];
   }
 
   const days = new Set<number>();
-  const parts = cleaned.split(/\s*(?:&|,|\band\b)\s*/);
+  const parts = cleaned.split(/\s*(?:&|,|\band\b|\/)\s*/);
   for (const part of parts) {
-    const rangeMatch = part.match(/^([a-z]+)\s*[-–to]+\s*([a-z]+)$/);
+    const trimmed = part.trim();
+    const rangeMatch = trimmed.match(/^([a-z]+)\s*(?:-|–|\bto\b)\s*([a-z]+)$/);
     if (rangeMatch) {
       const start = DAY_INDEX[rangeMatch[1]];
       const end = DAY_INDEX[rangeMatch[2]];
@@ -117,32 +129,61 @@ function expandDaySpec(spec: string): number[] {
       }
       continue;
     }
-    const single = DAY_INDEX[part.trim()];
+    const single = DAY_INDEX[trimmed];
     if (single !== undefined) days.add(single);
   }
   return Array.from(days).sort((a, b) => a - b);
 }
 
-function parseTimeToMins(raw: string): number | null {
-  const m = raw.trim().match(/^(\d{1,2})[:.](\d{2})$/);
-  if (!m) return null;
-  const h = parseInt(m[1], 10);
-  const min = parseInt(m[2], 10);
-  if (h === 24 && min === 0) return 1440;
-  if (h < 0 || h > 23 || min < 0 || min > 59) return null;
-  return h * 60 + min;
+function parseTimeToken(raw: string): number | null {
+  const s = raw.toLowerCase().trim();
+  if (s === 'noon' || s === '12 noon' || s === 'midday') return 12 * 60;
+  if (s === 'midnight') return 24 * 60;
+
+  const m12 = s.match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)$/);
+  if (m12) {
+    let h = parseInt(m12[1], 10);
+    const min = m12[2] ? parseInt(m12[2], 10) : 0;
+    const ampm = m12[3];
+    if (h < 1 || h > 12 || min < 0 || min > 59) return null;
+    if (ampm === 'am') {
+      if (h === 12) h = 0;
+    } else if (h !== 12) {
+      h += 12;
+    }
+    return h * 60 + min;
+  }
+
+  const m24 = s.match(/^(\d{1,2})[:.](\d{2})$/);
+  if (m24) {
+    const h = parseInt(m24[1], 10);
+    const min = parseInt(m24[2], 10);
+    if (h === 24 && min === 0) return 1440;
+    if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+    return h * 60 + min;
+  }
+
+  return null;
 }
+
+const TIME_TOKEN_SRC = '(?:12\\s+noon|noon|midday|midnight|\\d{1,2}(?:[:.]\\d{2})?\\s*(?:am|pm)|\\d{1,2}[:.]\\d{2})';
+const TIME_RANGE_RE = new RegExp(`(${TIME_TOKEN_SRC})\\s*(?:-|–|\\bto\\b)\\s*(${TIME_TOKEN_SRC})`, 'gi');
 
 /**
  * Parses UK council & OSM operating-hour strings such as:
- * - "mon-fri 08:30-18:30"
  * - "mon-fri 08:30-18:30, sat 08:30-13:30"
+ * - "Monday - Friday 10am - noon"
+ * - "Monday to Saturday 8.30am to 6.30pm"
  * - "mon-fri 08:30-23:00 & sat-sun at any time"
  * - "at any time" / "24/7"
  */
 export function parseTimesOfOperation(raw: string | undefined | null): ScheduleWindow[] {
   if (!raw) return [];
-  const norm = raw.toLowerCase().replace(/\s+/g, ' ').trim();
+  const norm = raw
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!norm || norm === 'n/a' || norm === 'none' || norm === 'unknown') return [];
 
   if (
@@ -156,15 +197,17 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
   }
 
   const windows: ScheduleWindow[] = [];
-  // Split into clauses separated by comma, semicolon, or "&" when followed by a day token
-  const clauses = norm.split(/\s*(?:,|;|(?=&\s*(?:mon|tue|wed|thu|fri|sat|sun)))\s*/);
+  // Split into clauses separated by comma, semicolon, or "&" / "and" followed by a day name
+  const clauses = norm.split(
+    /\s*(?:,|;|(?=(?:&|\band\b)\s*(?:mon|tue|wed|thu|fri|sat|sun)))\s*/
+  );
 
   for (let clause of clauses) {
-    clause = clause.replace(/^&\s*/, '').trim();
+    clause = clause.replace(/^(?:&|\band\b)\s*/, '').trim();
     if (!clause) continue;
 
     // Pattern 1: "<days> at any time"
-    const anyTimeMatch = clause.match(/^([a-z\s,&-]+?)\s+at any time$/);
+    const anyTimeMatch = clause.match(/^([a-z\s,&/-]+?)\s+at any time$/);
     if (anyTimeMatch) {
       const days = expandDaySpec(anyTimeMatch[1]);
       if (days.length > 0) {
@@ -173,22 +216,22 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
       continue;
     }
 
-    // Pattern 2: "<days> HH:MM-HH:MM" (supports multiple time ranges per day group)
-    const timeRanges = [...clause.matchAll(/(\d{1,2}[:.]\d{2})\s*[-–to]+\s*(\d{1,2}[:.]\d{2})/g)];
+    // Pattern 2: "<days> <time>-<time>"
+    TIME_RANGE_RE.lastIndex = 0;
+    const timeRanges = [...clause.matchAll(TIME_RANGE_RE)];
     if (timeRanges.length > 0) {
       const firstIdx = timeRanges[0].index ?? 0;
-      const dayText = clause.slice(0, firstIdx).trim();
+      const dayText = clause.slice(0, firstIdx).replace(/[:,]+$/, '').trim();
       const days = dayText ? expandDaySpec(dayText) : [0, 1, 2, 3, 4, 5, 6];
       if (days.length === 0) continue;
 
       for (const match of timeRanges) {
-        const startMin = parseTimeToMins(match[1]);
-        const endMin = parseTimeToMins(match[2]);
+        const startMin = parseTimeToken(match[1]);
+        const endMin = parseTimeToken(match[2]);
         if (startMin === null || endMin === null) continue;
         if (endMin > startMin) {
           windows.push({ days, startMin, endMin });
         } else if (endMin < startMin) {
-          // Overnight control window (e.g., 22:00-06:00)
           windows.push({ days, startMin, endMin: 1440 });
           const nextDays = days.map((d) => (d + 1) % 7);
           windows.push({ days: nextDays, startMin: 0, endMin });
@@ -200,9 +243,17 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
   return windows;
 }
 
-export function isControlledAtInstant(windows: ScheduleWindow[], date: Date): boolean {
+export function isControlledAtInstant(
+  windows: ScheduleWindow[],
+  date: Date,
+  bankHolidays?: Map<string, string>,
+  bankHolidayFree = false
+): boolean {
   if (windows.length === 0) return false;
   const parts = getUkLocalParts(date);
+  if (bankHolidayFree && bankHolidays?.has(parts.dateKey)) {
+    return false;
+  }
   for (const w of windows) {
     if (w.days.includes(parts.dayOfWeek)) {
       if (parts.minutesOfDay >= w.startMin && parts.minutesOfDay < w.endMin) {
@@ -213,14 +264,12 @@ export function isControlledAtInstant(windows: ScheduleWindow[], date: Date): bo
   return false;
 }
 
-/**
- * Samples a stay interval in 15-minute increments to find whether any part overlaps
- * a controlled window, and also computes when the next restriction starts or ends.
- */
 function analyzeStay(
   windows: ScheduleWindow[],
   start: Date,
-  durationMins: number
+  durationMins: number,
+  bankHolidays: Map<string, string>,
+  bankHolidayFree: boolean
 ): {
   anyControlled: boolean;
   allControlled: boolean;
@@ -240,13 +289,12 @@ function analyzeStay(
 
   for (let i = 0; i < steps; i++) {
     const t = new Date(start.getTime() + i * stepMs);
-    const active = isControlledAtInstant(windows, t);
+    const active = isControlledAtInstant(windows, t, bankHolidays, bankHolidayFree);
     if (i === 0) startsControlled = active;
     if (active) anyControlled = true;
     else allControlled = false;
   }
 
-  // Look ahead up to 72 hours (in 15-min steps) to find next boundary transition
   const maxLookaheadSteps = 72 * 4;
   let freeUntil: Date | undefined;
   let restrictionEndsAt: Date | undefined;
@@ -254,7 +302,7 @@ function analyzeStay(
   if (!startsControlled) {
     for (let i = 1; i <= maxLookaheadSteps; i++) {
       const t = new Date(start.getTime() + i * stepMs);
-      if (isControlledAtInstant(windows, t)) {
+      if (isControlledAtInstant(windows, t, bankHolidays, bankHolidayFree)) {
         freeUntil = t;
         break;
       }
@@ -262,7 +310,7 @@ function analyzeStay(
   } else {
     for (let i = 1; i <= maxLookaheadSteps; i++) {
       const t = new Date(start.getTime() + i * stepMs);
-      if (!isControlledAtInstant(windows, t)) {
+      if (!isControlledAtInstant(windows, t, bankHolidays, bankHolidayFree)) {
         restrictionEndsAt = t;
         break;
       }
@@ -280,17 +328,29 @@ function classifyRestrictionKind(raw: string):
   | 'ev'
   | 'loading'
   | 'dedicated-other'
+  | 'free-uncontrolled'
   | 'free-general' {
   const r = raw.toLowerCase();
+  if (r === 'free-uncontrolled-street') return 'free-uncontrolled';
   if (r.includes('disabled') || r.includes('blue badge')) return 'disabled';
   if (r.includes('electric') || r.includes('ev charging') || r.includes('recharging')) return 'ev';
-  if (r.includes('solo motorcycle') || r.includes('bicycle') || r.includes('cycle') || r.includes('bus') || r.includes('taxi') || r.includes('car club') || r.includes('ambulance') || r.includes('doctor') || r.includes('diplomatic')) {
+  if (
+    r.includes('solo motorcycle') ||
+    r.includes('bicycle') ||
+    r.includes('cycle') ||
+    r.includes('bus') ||
+    r.includes('taxi') ||
+    r.includes('car club') ||
+    r.includes('ambulance') ||
+    r.includes('doctor') ||
+    r.includes('diplomatic')
+  ) {
     return 'dedicated-other';
   }
   if (r.includes('loading')) return 'loading';
   if (r.includes('paid-for') && r.includes('permit')) return 'paid-shared';
   if (r.includes('paid-for') || r.includes('pay and display') || r.includes('pay by phone')) return 'paid';
-  if (r.includes('permit') || r.includes('resident')) return 'permit';
+  if (r.includes('permit') || r.includes('resident') || r.includes('cpz')) return 'permit';
   if (r.includes('free')) return 'free-general';
   return 'permit';
 }
@@ -303,8 +363,11 @@ export function evaluateSpot(
   const startParts = getUkLocalParts(query.start);
   const bankHolidayName = bankHolidays.get(startParts.dateKey);
   const isBankHoliday = Boolean(bankHolidayName);
+  const bhFree = Boolean(spot.bankHolidayFree);
   const bhSuffix = isBankHoliday
-    ? ` Note: ${bankHolidayName} (UK Bank Holiday) — check local signs for holiday rules.`
+    ? bhFree
+      ? ` ${bankHolidayName} (UK Bank Holiday) — council confirms this zone is FREE on Bank Holidays.`
+      : ` Note: ${bankHolidayName} (UK Bank Holiday) — check local signs for holiday rules.`
     : '';
 
   // 1. Live bay suspension overrides everything
@@ -319,22 +382,40 @@ export function evaluateSpot(
     };
   }
 
-  // 2. Off-street car parks (TfL or OSM)
+  // 2. Uncontrolled residential street (outside CPZ!)
+  const kind = classifyRestrictionKind(spot.restrictionRaw);
+  if (kind === 'free-uncontrolled') {
+    return {
+      status: 'free',
+      badge: 'Free Street',
+      headline: 'Free all day — outside CPZ',
+      detail: `Confirmed outside council Controlled Parking Zones. Watch for junction double-yellow lines, driveways, and temporary signage.`,
+      isBankHoliday,
+      bankHolidayName,
+    };
+  }
+
+  // 3. Off-street car parks (TfL, Richmond Council, or OSM)
   if (spot.category === 'car-park') {
     if (spot.fee === 'no') {
       return {
         status: 'free',
         badge: 'Free Car Park',
         headline: 'Free off-street car park',
-        detail: `Marked free in ${spot.source === 'tfl' ? 'TfL' : 'OpenStreetMap'} data.${spot.maximumStay ? ` Max stay: ${spot.maximumStay}.` : ''}${bhSuffix}`,
+        detail: `Marked free in ${spot.source === 'tfl' ? 'TfL' : spot.source === 'richmond' ? 'Richmond Council' : 'OpenStreetMap'} data.${spot.maximumStay ? ` Max stay: ${spot.maximumStay}.` : ''}${bhSuffix}`,
         isBankHoliday,
         bankHolidayName,
       };
     }
-    if (spot.fee === 'yes' || spot.source === 'tfl') {
+    if (spot.fee === 'yes' || spot.source === 'tfl' || spot.source === 'richmond') {
       return {
         status: 'paid',
-        badge: spot.source === 'tfl' ? 'TfL Car Park' : 'Paid Car Park',
+        badge:
+          spot.source === 'tfl'
+            ? 'TfL Car Park'
+            : spot.source === 'richmond'
+              ? 'Council Car Park'
+              : 'Paid Car Park',
         headline: 'Paid off-street car park',
         detail: `${spot.tariff ? spot.tariff : 'Standard off-street tariff applies.'}${spot.timesOfOperation ? ` Hours: ${spot.timesOfOperation}.` : ''}${bhSuffix}`,
         isBankHoliday,
@@ -351,7 +432,7 @@ export function evaluateSpot(
     };
   }
 
-  // 3. Dedicated EV chargers from OSM
+  // 4. Dedicated EV chargers from OSM
   if (spot.category === 'ev' && spot.source === 'osm') {
     return {
       status: 'ev',
@@ -363,7 +444,7 @@ export function evaluateSpot(
     };
   }
 
-  // 4. Dedicated Blue Badge from OSM
+  // 5. Dedicated Blue Badge from OSM
   if (spot.category === 'disabled' && spot.source === 'osm') {
     return {
       status: 'disabled',
@@ -375,10 +456,9 @@ export function evaluateSpot(
     };
   }
 
-  // 5. Kerbside bays with formal restriction rules (Camden / future council adapters)
-  const kind = classifyRestrictionKind(spot.restrictionRaw);
+  // 6. Kerbside bays & street-level CPZ roads
   const windows = parseTimesOfOperation(spot.timesOfOperation);
-  const stay = analyzeStay(windows, query.start, query.durationMins);
+  const stay = analyzeStay(windows, query.start, query.durationMins, bankHolidays, bhFree);
   const durLabel =
     query.durationMins >= 60
       ? `${(query.durationMins / 60).toFixed(query.durationMins % 60 === 0 ? 0 : 1)}h`
@@ -417,13 +497,12 @@ export function evaluateSpot(
     };
   }
 
-  // No parseable schedule -> conservative unknown/paid/restricted fallback
   if (windows.length === 0) {
     if (kind === 'free-general') {
       return {
         status: 'free',
         badge: 'Free',
-        headline: 'Free parking bay',
+        headline: 'Free parking',
         detail: `No paid controls listed. Always verify street signs.${bhSuffix}`,
         isBankHoliday,
         bankHolidayName,
@@ -439,34 +518,42 @@ export function evaluateSpot(
     };
   }
 
-  // Outside controlled hours for the ENTIRE requested stay -> FREE!
+  const isStreetGuide = spot.category === 'street-zone';
+  const streetCaveat = isStreetGuide
+    ? ' Street-level CPZ guide — check signs for corner yellow lines or dedicated bays.'
+    : '';
+
+  // Outside controlled hours (or Bank Holiday free!) for ENTIRE stay -> FREE!
   if (!stay.anyControlled) {
     const untilText = stay.freeUntil
       ? ` Free until ${formatUkDayTime(stay.freeUntil, query.start)}.`
       : '';
     return {
       status: 'free',
-      badge: 'Free Now',
-      headline: `Free for your full ${durLabel} stay`,
-      detail: `Controls (${spot.timesOfOperation}) are inactive during your stay.${untilText}${bhSuffix}`,
+      badge: isBankHoliday && bhFree ? 'Free (Bank Hol)' : 'Free Now',
+      headline:
+        isBankHoliday && bhFree
+          ? `Free today — Bank Holiday exemption`
+          : `Free for your full ${durLabel} stay`,
+      detail: `Controls (${spot.timesOfOperation}) are inactive during your stay.${untilText}${bhSuffix}${streetCaveat}`,
       freeUntil: stay.freeUntil,
       isBankHoliday,
       bankHolidayName,
     };
   }
 
-  // Paid or shared paid/permit bay overlapping controlled hours
   if (kind === 'paid' || kind === 'paid-shared') {
-    const transitionText = !stay.startsControlled && stay.freeUntil
-      ? `Free at arrival, then paid from ${formatUkTime(stay.freeUntil)}.`
-      : stay.restrictionEndsAt
-        ? `Paid controls end ${formatUkDayTime(stay.restrictionEndsAt, query.start)}.`
-        : `Controlled: ${spot.timesOfOperation}.`;
+    const transitionText =
+      !stay.startsControlled && stay.freeUntil
+        ? `Free at arrival, then paid from ${formatUkTime(stay.freeUntil)}.`
+        : stay.restrictionEndsAt
+          ? `Paid controls end ${formatUkDayTime(stay.restrictionEndsAt, query.start)}.`
+          : `Controlled: ${spot.timesOfOperation}.`;
     return {
       status: 'paid',
       badge: 'Paid',
       headline: `Paid bay during your ${durLabel} stay`,
-      detail: `${transitionText}${spot.maximumStay && spot.maximumStay !== 'N/A' ? ` Max stay: ${spot.maximumStay}.` : ''}${bhSuffix}`,
+      detail: `${transitionText}${spot.maximumStay && spot.maximumStay !== 'N/A' ? ` Max stay: ${spot.maximumStay}.` : ''}${bhSuffix}${streetCaveat}`,
       freeUntil: !stay.startsControlled ? stay.freeUntil : undefined,
       restrictionEndsAt: stay.restrictionEndsAt,
       isBankHoliday,
@@ -474,7 +561,6 @@ export function evaluateSpot(
     };
   }
 
-  // Loading bay overlapping loading hours
   if (kind === 'loading') {
     const endsText = stay.restrictionEndsAt
       ? ` Loading hours end ${formatUkDayTime(stay.restrictionEndsAt, query.start)}.`
@@ -490,19 +576,19 @@ export function evaluateSpot(
     };
   }
 
-  // Resident / Permit holders only overlapping controlled hours
   const endsText = stay.restrictionEndsAt
     ? ` Free after ${formatUkDayTime(stay.restrictionEndsAt, query.start)}.`
     : '';
-  const freeAtStartNote = !stay.startsControlled && stay.freeUntil
-    ? `Free until ${formatUkTime(stay.freeUntil)}, then permit required.`
-    : `Controlled ${spot.timesOfOperation}.${endsText}`;
+  const freeAtStartNote =
+    !stay.startsControlled && stay.freeUntil
+      ? `Free until ${formatUkTime(stay.freeUntil)}, then CPZ controls apply.`
+      : `Controlled ${spot.timesOfOperation}.${endsText}`;
 
   return {
     status: 'restricted',
-    badge: 'Permit Only',
-    headline: 'Permit holders only during stay',
-    detail: `${freeAtStartNote}${bhSuffix}`,
+    badge: isStreetGuide ? `CPZ ${spot.cpz || 'Active'}` : 'Permit Only',
+    headline: isStreetGuide ? `CPZ controlled during your stay` : 'Permit holders only during stay',
+    detail: `${freeAtStartNote}${bhSuffix}${streetCaveat}`,
     freeUntil: !stay.startsControlled ? stay.freeUntil : undefined,
     restrictionEndsAt: stay.restrictionEndsAt,
     isBankHoliday,
@@ -510,9 +596,6 @@ export function evaluateSpot(
   };
 }
 
-/**
- * Evaluates whether a Controlled Parking Zone polygon is currently active.
- */
 export function isCpzActive(timesOfOperation: string, start: Date): boolean {
   const windows = parseTimesOfOperation(timesOfOperation);
   return isControlledAtInstant(windows, start);
