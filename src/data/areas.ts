@@ -75,8 +75,8 @@ async function fetchOneChunk(area: AreaMeta): Promise<AreaChunkData | null> {
 }
 
 /**
- * Loads ONLY the borough chunks overlapping `bbox` (capped to at most 4 chunks per search
- * so zooming out across all of London stays fast & light on mobile).
+ * Loads ONLY the borough chunks overlapping `bbox` (capped to at most 6 chunks per search
+ * so West London tri-points like Gunnersbury Park load seamlessly while keeping mobile fast).
  */
 export async function loadAreasForBBox(bbox: BBox): Promise<{
   matching: AreaMeta[];
@@ -84,8 +84,19 @@ export async function loadAreasForBBox(bbox: BBox): Promise<{
   tooWide: boolean;
 }> {
   const areas = await loadAreasIndex();
-  const matching = findIntersectingAreas(areas, bbox);
-  if (matching.length > 4) {
+  const centerLat = (bbox.south + bbox.north) / 2;
+  const centerLon = (bbox.west + bbox.east) / 2;
+  const matching = findIntersectingAreas(areas, bbox).sort((a, b) => {
+    const aLat = (a.bbox[0] + a.bbox[2]) / 2;
+    const aLon = (a.bbox[1] + a.bbox[3]) / 2;
+    const bLat = (b.bbox[0] + b.bbox[2]) / 2;
+    const bLon = (b.bbox[1] + b.bbox[3]) / 2;
+    const aDist = (aLat - centerLat) ** 2 + (aLon - centerLon) ** 2;
+    const bDist = (bLat - centerLat) ** 2 + (bLon - centerLon) ** 2;
+    return aDist - bDist;
+  });
+
+  if (matching.length > 6) {
     return { matching, loadedNow: [], tooWide: true };
   }
 

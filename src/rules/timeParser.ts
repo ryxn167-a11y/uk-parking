@@ -182,6 +182,7 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
   const norm = raw
     .toLowerCase()
     .replace(/\([^)]*\)/g, ' ')
+    .replace(/\bto(\d)/g, 'to $1')
     .replace(/\s+/g, ' ')
     .trim();
   if (!norm || norm === 'n/a' || norm === 'none' || norm === 'unknown') return [];
@@ -197,10 +198,20 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
   }
 
   const windows: ScheduleWindow[] = [];
-  // Split into clauses separated by comma, semicolon, or "&" / "and" followed by a day name
-  const clauses = norm.split(
-    /\s*(?:,|;|(?=(?:&|\band\b)\s*(?:mon|tue|wed|thu|fri|sat|sun)))\s*/
-  );
+  let lastDays: number[] = [0, 1, 2, 3, 4, 5, 6];
+
+  // Split into clauses separated by comma, semicolon, or sentence break; then split
+  // "<days> <time> and <days> <time>" WITHOUT splitting "<day> and <day> <time>".
+  const rawClauses = norm.split(/\s*(?:,|;|\.\s+)\s*/);
+  const clauses: string[] = [];
+  for (const rc of rawClauses) {
+    const subParts = rc.split(
+      /(?<=(?:am|pm|noon|midday|midnight|any time|\d{2}))\s+(?:(?:&|\band\b)\s+)?(?=(?:mon(?:day)?s?|tue(?:s(?:day)?)?s?|wed(?:s|nesday)?s?|thu(?:r(?:s(?:day)?)?)?s?|fri(?:day)?s?|sat(?:urday)?s?|sun(?:day)?s?)\b)/
+    );
+    for (const sp of subParts) {
+      if (sp.trim()) clauses.push(sp.trim());
+    }
+  }
 
   for (let clause of clauses) {
     clause = clause.replace(/^(?:&|\band\b)\s*/, '').trim();
@@ -211,19 +222,38 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
     if (anyTimeMatch) {
       const days = expandDaySpec(anyTimeMatch[1]);
       if (days.length > 0) {
+        lastDays = days;
         windows.push({ days, startMin: 0, endMin: 1440 });
       }
       continue;
     }
 
-    // Pattern 2: "<days> <time>-<time>"
+    // Pattern 2: "<days> <time>-<time>" (supports "and <time>-<time>" inheriting previous days)
     TIME_RANGE_RE.lastIndex = 0;
     const timeRanges = [...clause.matchAll(TIME_RANGE_RE)];
     if (timeRanges.length > 0) {
       const firstIdx = timeRanges[0].index ?? 0;
-      const dayText = clause.slice(0, firstIdx).replace(/[:,]+$/, '').trim();
-      const days = dayText ? expandDaySpec(dayText) : [0, 1, 2, 3, 4, 5, 6];
-      if (days.length === 0) continue;
+      const dayText = clause
+        .slice(0, firstIdx)
+        .replace(/[:,]+$/g, '')
+        .replace(/\b(?:from|between|on|operating|hours|days)\b/g, ' ')
+        .replace(/\band\s*$/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      let days: number[];
+      if (dayText) {
+        const parsedDays = expandDaySpec(dayText);
+        if (parsedDays.length > 0) {
+          days = parsedDays;
+          lastDays = parsedDays;
+        } else {
+          // Non-day filler words only (e.g. "and", "between") -> inherit lastDays
+          days = lastDays;
+        }
+      } else {
+        days = lastDays;
+      }
 
       for (const match of timeRanges) {
         const startMin = parseTimeToken(match[1]);

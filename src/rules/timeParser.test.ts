@@ -43,6 +43,59 @@ describe('parseTimesOfOperation', () => {
     const w = parseTimesOfOperation('at any time');
     expect(w).toEqual([{ days: [0, 1, 2, 3, 4, 5, 6], startMin: 0, endMin: 1440 }]);
   });
+
+  it('parses Ealing Zone GP Gunnersbury Park multi-window schedule with "from"', () => {
+    const w = parseTimesOfOperation('Monday to Friday from 9am to 10am and 2pm to 3pm.');
+    expect(w).toEqual([
+      { days: [1, 2, 3, 4, 5], startMin: 540, endMin: 600 },
+      { days: [1, 2, 3, 4, 5], startMin: 840, endMin: 900 },
+    ]);
+  });
+
+  it('parses Ealing Zone F typo "to10am" and inherits days across comma-separated windows', () => {
+    const w = parseTimesOfOperation('Monday to Friday from 9am to10am, 3pm to 4pm and 6pm to 7pm');
+    expect(w).toEqual([
+      { days: [1, 2, 3, 4, 5], startMin: 540, endMin: 600 },
+      { days: [1, 2, 3, 4, 5], startMin: 900, endMin: 960 },
+      { days: [1, 2, 3, 4, 5], startMin: 1080, endMin: 1140 },
+    ]);
+  });
+
+  it('parses Hounslow Brentford East weekday and weekend windows', () => {
+    const w = parseTimesOfOperation('Monday to Friday 9am to 11am and 5pm to 7pm, Saturday and Sunday 2pm to 4pm');
+    expect(w).toEqual([
+      { days: [1, 2, 3, 4, 5], startMin: 540, endMin: 660 },
+      { days: [1, 2, 3, 4, 5], startMin: 1020, endMin: 1140 },
+      { days: [0, 6], startMin: 840, endMin: 960 },
+    ]);
+  });
+
+  it('parses space-separated multi-day Ealing town-centre schedule', () => {
+    const w = parseTimesOfOperation(
+      'Monday to Thursday from 8:30am to 7:30pm Friday and Saturday from 8:30am to 11pm Sunday from 10am to 4pm'
+    );
+    expect(w).toEqual([
+      { days: [1, 2, 3, 4], startMin: 510, endMin: 1170 },
+      { days: [5, 6], startMin: 510, endMin: 1380 },
+      { days: [0], startMin: 600, endMin: 960 },
+    ]);
+  });
+
+  it('parses space-separated weekday + Sunday Ealing schedule', () => {
+    const w = parseTimesOfOperation('Monday to Saturday from 10am to 8pm Sunday from 2pm to 8pm');
+    expect(w).toEqual([
+      { days: [1, 2, 3, 4, 5, 6], startMin: 600, endMin: 1200 },
+      { days: [0], startMin: 840, endMin: 1200 },
+    ]);
+  });
+
+  it('parses Hounslow Gunnersbury Estate canonical multi-window schedule', () => {
+    const w = parseTimesOfOperation('Mon-Fri 09:30-11:30, 15:30-17:30');
+    expect(w).toEqual([
+      { days: [1, 2, 3, 4, 5], startMin: 570, endMin: 690 },
+      { days: [1, 2, 3, 4, 5], startMin: 930, endMin: 1050 },
+    ]);
+  });
 });
 
 describe('evaluateSpot', () => {
@@ -133,6 +186,42 @@ describe('evaluateSpot', () => {
     const suspendedBay: ParkingSpot = { ...baseBay, suspended: true };
     const res = evaluateSpot(suspendedBay, { start: new Date('2026-01-11T12:00:00Z'), durationMins: 60 }, noHolidays);
     expect(res.status).toBe('suspended');
+  });
+
+  it('evaluates Ealing Zone GP Gunnersbury Park restrictions accurately across windows', () => {
+    const gpStreet: ParkingSpot = {
+      id: 'ealing-gp-1',
+      source: 'ealing',
+      category: 'street-zone',
+      name: "Pope's Lane",
+      subtitle: 'Ealing Zone GP Gunnersbury Park',
+      lat: 51.497,
+      lon: -0.29,
+      restrictionRaw: 'cpz-controlled',
+      cpz: 'EA-GP',
+      timesOfOperation: 'Monday to Friday from 9am to 10am and 2pm to 3pm.',
+      bankHolidayFree: true,
+    };
+
+    // Tuesday 09:15 for 1h -> RESTRICTED
+    expect(evaluateSpot(gpStreet, { start: new Date('2026-01-06T09:15:00Z'), durationMins: 60 }, noHolidays).status).toBe('restricted');
+    // Tuesday 11:00 for 2h -> FREE (until 14:00)
+    const midday = evaluateSpot(gpStreet, { start: new Date('2026-01-06T11:00:00Z'), durationMins: 120 }, noHolidays);
+    expect(midday.status).toBe('free');
+    expect(midday.freeUntil).toBeDefined();
+    // Tuesday 14:15 for 1h -> RESTRICTED
+    expect(evaluateSpot(gpStreet, { start: new Date('2026-01-06T14:15:00Z'), durationMins: 60 }, noHolidays).status).toBe('restricted');
+    // Saturday 09:30 for 2h -> FREE
+    expect(evaluateSpot(gpStreet, { start: new Date('2026-01-10T09:30:00Z'), durationMins: 120 }, noHolidays).status).toBe('free');
+
+    // Zone F typo schedule is NOT active on Saturday 15:30
+    const zoneFStreet: ParkingSpot = {
+      ...gpStreet,
+      id: 'ealing-f-1',
+      cpz: 'EA-F',
+      timesOfOperation: 'Monday to Friday from 9am to10am, 3pm to 4pm and 6pm to 7pm',
+    };
+    expect(evaluateSpot(zoneFStreet, { start: new Date('2026-01-10T15:30:00Z'), durationMins: 60 }, noHolidays).status).toBe('free');
   });
 
   it('keeps Blue Badge and EV bays distinct even outside hours', () => {

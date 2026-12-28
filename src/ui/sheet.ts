@@ -4,6 +4,8 @@ import { formatUkDayTime } from '../rules/timeParser';
 const SOURCE_LABELS: Record<string, string> = {
   camden: 'Camden Official',
   richmond: 'Richmond Council + OSM',
+  ealing: 'Ealing Council + OSM',
+  hounslow: 'Hounslow Council + OSM',
   'hammersmith-fulham': 'H&F Council + OSM',
   rbkc: 'Kensington & Chelsea + OSM',
   kingston: 'Kingston Council + OSM',

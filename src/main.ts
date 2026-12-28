@@ -372,7 +372,7 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
 
   setStatus('Searching this area…', true);
 
-  const { matching, loadedNow, tooWide } = await loadAreasForBBox(bbox);
+  const { loadedNow, tooWide } = await loadAreasForBBox(bbox);
   if (signal.aborted) return;
 
   if (tooWide) {
@@ -398,8 +398,30 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
     );
   }
 
-  // Only hit public Overpass when user explicitly searches outside covered London street chunks (or zoomed close)
-  if (matching.length === 0 && zoom >= 13.0) {
+  // Render borough chunks immediately before waiting on any extra live API call
+  recomputeAndRenderMap();
+
+  const countInViewBySource = () => {
+    const counts = new Map<string, number>();
+    let total = 0;
+    let filtered = 0;
+    for (const s of state.allSpotsById.values()) {
+      if (s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east) {
+        total++;
+        counts.set(s.source, (counts.get(s.source) ?? 0) + 1);
+        const ev = state.lastEvalById.get(s.id);
+        if (ev && matchesFilter({ spot: s, status: ev.status, badge: ev.badge }, state.activeFilter)) {
+          filtered++;
+        }
+      }
+    }
+    return { total, filtered, counts };
+  };
+
+  let viewStats = countInViewBySource();
+
+  // Only hit public Overpass when current viewport has sparse coverage (< 10 spots)
+  if (viewStats.total < 10 && zoom >= 13.0) {
     extraTasks.push(
       fetchOsmParking(bbox, signal)
         .then((osm) => {
@@ -409,28 +431,31 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
     );
   }
 
-  // Render borough chunks immediately before waiting on any extra live API call
-  recomputeAndRenderMap();
-
   if (extraTasks.length > 0) {
     await Promise.all(extraTasks);
     if (signal.aborted) return;
     recomputeAndRenderMap();
+    viewStats = countInViewBySource();
   }
 
-  // Count rendered street/bay features inside current screen
-  let inViewCount = 0;
-  for (const s of state.allSpotsById.values()) {
-    if (s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east) {
-      inViewCount++;
-    }
-  }
+  // Only show borough names that actually contributed >= 1 street/spot inside the current viewport
+  const areaNameById = new Map(state.areasIndex.map((a) => [a.id, a.name]));
+  const contributingBoroughs = Array.from(viewStats.counts.entries())
+    .filter(([src]) => src !== 'osm' && src !== 'tfl')
+    .sort((a, b) => b[1] - a[1])
+    .map(([src]) => areaNameById.get(src) || src.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
 
-  if (loadedNow.length > 0) {
-    const names = loadedNow.map((c) => c.name).slice(0, 2).join(' & ');
-    setStatus(`${names} · ${inViewCount} streets/spots in view`, false);
-  } else if (state.osmSpots.length > 0) {
-    setStatus(`UK OSM · ${inViewCount} car parks & EV (no street CPZ here yet)`, false);
+  if (state.activeFilter !== 'all' && viewStats.filtered === 0 && viewStats.total > 0) {
+    const label = contributingBoroughs.length > 0 ? contributingBoroughs.slice(0, 2).join(' & ') : 'This area';
+    const filterName = state.activeFilter === 'free' ? 'Free' : state.activeFilter === 'paid' ? 'Paid' : state.activeFilter;
+    setStatus(`${label} · 0 ${filterName} now (${viewStats.total} spots — tap All or slide time)`, false);
+  } else if (contributingBoroughs.length > 0) {
+    const names = contributingBoroughs.slice(0, 2).join(' & ');
+    setStatus(`${names} · ${viewStats.filtered} streets/spots in view`, false);
+  } else if (loadedNow.length > 0 && viewStats.total === 0) {
+    setStatus('No street data inside this view · pan slightly or zoom out', false);
+  } else if (state.osmSpots.length > 0 && viewStats.total > 0) {
+    setStatus(`UK OSM · ${viewStats.filtered} car parks & EV (no street CPZ here yet)`, false);
   } else {
     setStatus('No CPZ street layer here yet · try nearby borough or zoom in', false);
   }

@@ -58,6 +58,20 @@
       "coverage": "borough-cpz"
     },
     {
+      "id": "ealing",
+      "name": "Ealing",
+      "file": "./data/areas/ealing.json",
+      "bbox": [
+        51.4905,
+        -0.4196,
+        51.5597,
+        -0.2452
+      ],
+      "streetCount": 1867,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "hammersmith-fulham",
       "name": "Hammersmith & Fulham",
       "file": "./data/areas/hammersmith-fulham.json",
@@ -97,6 +111,20 @@
       ],
       "streetCount": 1577,
       "cpzCount": 73,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hounslow",
+      "name": "Hounslow",
+      "file": "./data/areas/hounslow.json",
+      "bbox": [
+        51.4206,
+        -0.4615,
+        51.5029,
+        -0.2434
+      ],
+      "streetCount": 1500,
+      "cpzCount": 0,
       "coverage": "street-cpz"
     },
     {
