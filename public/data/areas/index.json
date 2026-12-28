@@ -30,6 +30,48 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "bexley",
+      "name": "Bexley",
+      "file": "./data/areas/bexley.json",
+      "bbox": [
+        51.4085,
+        0.0746,
+        51.5155,
+        0.2237
+      ],
+      "streetCount": 1671,
+      "cpzCount": 22,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "brent",
+      "name": "Brent",
+      "file": "./data/areas/brent.json",
+      "bbox": [
+        51.5276,
+        -0.3356,
+        51.6004,
+        -0.1915
+      ],
+      "streetCount": 1447,
+      "cpzCount": 71,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bromley",
+      "name": "Bromley",
+      "file": "./data/areas/bromley.json",
+      "bbox": [
+        51.2894,
+        -0.0811,
+        51.4443,
+        0.1624
+      ],
+      "streetCount": 2795,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "camden",
       "name": "Camden (HD Kerbside)",
       "file": "./data/areas/camden.json",
@@ -58,6 +100,20 @@
       "coverage": "borough-cpz"
     },
     {
+      "id": "croydon",
+      "name": "Croydon",
+      "file": "./data/areas/croydon.json",
+      "bbox": [
+        51.2868,
+        -0.1619,
+        51.4232,
+        0.0033
+      ],
+      "streetCount": 2398,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "ealing",
       "name": "Ealing",
       "file": "./data/areas/ealing.json",
@@ -69,6 +125,48 @@
       ],
       "streetCount": 1867,
       "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "enfield",
+      "name": "Enfield",
+      "file": "./data/areas/enfield.json",
+      "bbox": [
+        51.6056,
+        -0.1859,
+        51.6919,
+        -0.0089
+      ],
+      "streetCount": 1941,
+      "cpzCount": 25,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "greenwich",
+      "name": "Greenwich",
+      "file": "./data/areas/greenwich.json",
+      "bbox": [
+        51.4237,
+        -0.0264,
+        51.5136,
+        0.1242
+      ],
+      "streetCount": 1642,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hackney",
+      "name": "Hackney",
+      "file": "./data/areas/hackney.json",
+      "bbox": [
+        51.5198,
+        -0.1045,
+        51.5778,
+        -0.0165
+      ],
+      "streetCount": 1062,
+      "cpzCount": 32,
       "coverage": "street-cpz"
     },
     {
@@ -111,6 +209,34 @@
       ],
       "streetCount": 1577,
       "cpzCount": 73,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "havering",
+      "name": "Havering",
+      "file": "./data/areas/havering.json",
+      "bbox": [
+        51.4841,
+        0.1382,
+        51.6317,
+        0.334
+      ],
+      "streetCount": 2066,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hillingdon",
+      "name": "Hillingdon",
+      "file": "./data/areas/hillingdon.json",
+      "bbox": [
+        51.4533,
+        -0.5104,
+        51.6318,
+        -0.3759
+      ],
+      "streetCount": 2218,
+      "cpzCount": 81,
       "coverage": "street-cpz"
     },
     {
@@ -184,6 +310,20 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "lewisham",
+      "name": "Lewisham",
+      "file": "./data/areas/lewisham.json",
+      "bbox": [
+        51.4135,
+        -0.0751,
+        51.4935,
+        0.039
+      ],
+      "streetCount": 1507,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "merton",
       "name": "Merton",
       "file": "./data/areas/merton.json",
@@ -212,6 +352,20 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "redbridge",
+      "name": "Redbridge",
+      "file": "./data/areas/redbridge.json",
+      "bbox": [
+        51.5436,
+        0.0087,
+        51.629,
+        0.1495
+      ],
+      "streetCount": 1541,
+      "cpzCount": 41,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "richmond",
       "name": "Richmond upon Thames",
       "file": "./data/areas/richmond.json",
@@ -226,6 +380,34 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "southwark",
+      "name": "Southwark",
+      "file": "./data/areas/southwark.json",
+      "bbox": [
+        51.4206,
+        -0.1115,
+        51.5099,
+        -0.0294
+      ],
+      "streetCount": 1620,
+      "cpzCount": 37,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sutton",
+      "name": "Sutton",
+      "file": "./data/areas/sutton.json",
+      "bbox": [
+        51.3215,
+        -0.2454,
+        51.3934,
+        -0.1169
+      ],
+      "streetCount": 1407,
+      "cpzCount": 10,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "tower-hamlets",
       "name": "Tower Hamlets",
       "file": "./data/areas/tower-hamlets.json",
@@ -237,6 +419,34 @@
       ],
       "streetCount": 1401,
       "cpzCount": 16,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "waltham-forest",
+      "name": "Waltham Forest",
+      "file": "./data/areas/waltham-forest.json",
+      "bbox": [
+        51.5499,
+        -0.0622,
+        51.6465,
+        0.0257
+      ],
+      "streetCount": 1423,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "wandsworth",
+      "name": "Wandsworth",
+      "file": "./data/areas/wandsworth.json",
+      "bbox": [
+        51.4177,
+        -0.2591,
+        51.4859,
+        -0.1264
+      ],
+      "streetCount": 1511,
+      "cpzCount": 0,
       "coverage": "street-cpz"
     },
     {

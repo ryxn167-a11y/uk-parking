@@ -137,7 +137,7 @@ function expandDaySpec(spec: string): number[] {
 
 function parseTimeToken(raw: string): number | null {
   const s = raw.toLowerCase().trim();
-  if (s === 'noon' || s === '12 noon' || s === 'midday') return 12 * 60;
+  if (s === 'noon' || s === '12 noon' || s === '12noon' || s === 'midday') return 12 * 60;
   if (s === 'midnight') return 24 * 60;
 
   const m12 = s.match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)$/);
@@ -166,7 +166,7 @@ function parseTimeToken(raw: string): number | null {
   return null;
 }
 
-const TIME_TOKEN_SRC = '(?:12\\s+noon|noon|midday|midnight|\\d{1,2}(?:[:.]\\d{2})?\\s*(?:am|pm)|\\d{1,2}[:.]\\d{2})';
+const TIME_TOKEN_SRC = '(?:12\\s*noon|noon|midday|midnight|\\d{1,2}(?:[:.]\\d{2})?\\s*(?:am|pm)|\\d{1,2}[:.]\\d{2})';
 const TIME_RANGE_RE = new RegExp(`(${TIME_TOKEN_SRC})\\s*(?:-|–|\\bto\\b)\\s*(${TIME_TOKEN_SRC})`, 'gi');
 
 /**
@@ -183,12 +183,22 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
     .toLowerCase()
     .replace(/\([^)]*\)/g, ' ')
     .replace(/\bto(\d)/g, 'to $1')
+    .replace(
+      /\b(\d{1,2}(?:[:.]\d{2})?)\s*(-|–|\bto\b)\s*(\d{1,2}(?:[:.]\d{2})?)\s*(am|pm)\b/g,
+      (_m, t1: string, sep: string, t2: string, ap: string) => {
+        const h1 = parseInt(t1.split(/[:.]/)[0], 10);
+        const h2 = parseInt(t2.split(/[:.]/)[0], 10);
+        const ap1 = ap === 'pm' && h1 > h2 && h1 < 12 ? 'am' : ap;
+        return `${t1}${ap1} ${sep} ${t2}${ap}`;
+      }
+    )
     .replace(/\s+/g, ' ')
     .trim();
   if (!norm || norm === 'n/a' || norm === 'none' || norm === 'unknown') return [];
 
   if (
     norm === 'at any time' ||
+    norm === 'at all times' ||
     norm === 'any time' ||
     norm === '24/7' ||
     norm === '24 hours' ||
@@ -206,7 +216,7 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
   const clauses: string[] = [];
   for (const rc of rawClauses) {
     const subParts = rc.split(
-      /(?<=(?:am|pm|noon|midday|midnight|any time|\d{2}))\s+(?:(?:&|\band\b)\s+)?(?=(?:mon(?:day)?s?|tue(?:s(?:day)?)?s?|wed(?:s|nesday)?s?|thu(?:r(?:s(?:day)?)?)?s?|fri(?:day)?s?|sat(?:urday)?s?|sun(?:day)?s?)\b)/
+      /(?<=(?:am|pm|noon|midday|midnight|any time|all times|\d{2}))\s+(?:(?:&|\band\b)\s+)?(?=(?:mon(?:day)?s?|tue(?:s(?:day)?)?s?|wed(?:s|nesday)?s?|thu(?:r(?:s(?:day)?)?)?s?|fri(?:day)?s?|sat(?:urday)?s?|sun(?:day)?s?)\b)/
     );
     for (const sp of subParts) {
       if (sp.trim()) clauses.push(sp.trim());
@@ -217,8 +227,8 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
     clause = clause.replace(/^(?:&|\band\b)\s*/, '').trim();
     if (!clause) continue;
 
-    // Pattern 1: "<days> at any time"
-    const anyTimeMatch = clause.match(/^([a-z\s,&/-]+?)\s+at any time$/);
+    // Pattern 1: "<days> at any time" / "<days> at all times"
+    const anyTimeMatch = clause.match(/^([a-z\s,&/-]+?)\s+at (?:any|all) time(?:s)?$/);
     if (anyTimeMatch) {
       const days = expandDaySpec(anyTimeMatch[1]);
       if (days.length > 0) {
@@ -235,7 +245,7 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
       const firstIdx = timeRanges[0].index ?? 0;
       const dayText = clause
         .slice(0, firstIdx)
-        .replace(/[:,]+$/g, '')
+        .replace(/[:,]+\s*$/g, '')
         .replace(/\b(?:from|between|on|operating|hours|days)\b/g, ' ')
         .replace(/\band\s*$/g, ' ')
         .replace(/\s+/g, ' ')
@@ -266,6 +276,11 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
           const nextDays = days.map((d) => (d + 1) % 7);
           windows.push({ days: nextDays, startMin: 0, endMin });
         }
+      }
+    } else {
+      const onlyDays = expandDaySpec(clause.replace(/[:,]+$/g, ''));
+      if (onlyDays.length > 0) {
+        lastDays = onlyDays;
       }
     }
   }

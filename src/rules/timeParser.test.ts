@@ -96,6 +96,21 @@ describe('parseTimesOfOperation', () => {
       { days: [1, 2, 3, 4, 5], startMin: 930, endMin: 1050 },
     ]);
   });
+
+  it('parses "at all times", "12noon", shared-meridian ranges, and dot-time canonical hours', () => {
+    expect(parseTimesOfOperation('Mon-Sun at all times')).toEqual([
+      { days: [0, 1, 2, 3, 4, 5, 6], startMin: 0, endMin: 1440 },
+    ]);
+    expect(parseTimesOfOperation('Monday to Friday, 10 am to 12noon')).toEqual([
+      { days: [1, 2, 3, 4, 5], startMin: 600, endMin: 720 },
+    ]);
+    expect(parseTimesOfOperation('Monday to Friday: 2 - 4pm')).toEqual([
+      { days: [1, 2, 3, 4, 5], startMin: 840, endMin: 960 },
+    ]);
+    expect(parseTimesOfOperation('Mon-Fri 10:30-11:30')).toEqual([
+      { days: [1, 2, 3, 4, 5], startMin: 630, endMin: 690 },
+    ]);
+  });
 });
 
 describe('evaluateSpot', () => {
