@@ -1,4 +1,4 @@
-export type ParkingSource = 'camden' | 'richmond' | 'tfl' | 'osm';
+export type ParkingSource = string;
 
 export type ParkingCategory =
   | 'on-street'

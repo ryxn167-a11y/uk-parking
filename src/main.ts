@@ -1,10 +1,18 @@
 import './styles.css';
 import type { ActiveTimer, BBox, CpzZone, EvaluationResult, FilterKey, ParkingSpot, SearchResult } from './types';
 import { loadUkBankHolidays } from './data/bankHolidays';
-import { fetchCamdenBays, intersectsCamden, loadCamdenCpzs, loadCamdenSuspensions } from './data/camden';
+import { fetchCamdenBays, intersectsCamden, loadCamdenSuspensions } from './data/camden';
 import { loadTflCarParks } from './data/tfl';
 import { fetchOsmParking } from './data/osm';
 import { QUICK_PLACES, searchUkLocation } from './data/search';
+import {
+  findIntersectingAreas,
+  getAllLoadedChunks,
+  isAreaLoaded,
+  loadAreasForBBox,
+  loadAreasIndex,
+} from './data/areas';
+import type { AreaMeta } from './data/areas';
 import { evaluateSpot } from './rules/timeParser';
 import { MapController } from './ui/mapController';
 import type { EvaluatedSpotEntry } from './ui/mapController';
@@ -14,14 +22,13 @@ import { formatCountdown, loadSavedTimer, renderTimerSheet, saveTimer } from './
 import type { TimerDraft } from './ui/timer';
 
 const state = {
+  areasIndex: [] as AreaMeta[],
   bankHolidays: new Map<string, string>(),
   cpzZones: [] as CpzZone[],
   cpzVisible: false,
   tflSpots: [] as ParkingSpot[],
-  camdenSpots: [] as ParkingSpot[],
+  camdenLiveSpots: [] as ParkingSpot[],
   camdenSuspensions: [] as ParkingSpot[],
-  richmondStreets: [] as ParkingSpot[],
-  richmondCarParks: [] as ParkingSpot[],
   osmSpots: [] as ParkingSpot[],
   allSpotsById: new Map<string, ParkingSpot>(),
   lastEvalById: new Map<string, EvaluationResult>(),
@@ -30,11 +37,15 @@ const state = {
   activeTimer: loadSavedTimer() as ActiveTimer | null,
   timerDraft: null as TimerDraft | null,
   lastBBox: null as BBox | null,
-  lastZoom: 15.0,
+  lastZoom: 14.8,
+  lastSearchedCenter: null as { lat: number; lon: number } | null,
+  autoSearchNextMove: true,
 };
 
 const statusTextEl = document.getElementById('status-text')!;
 const statusSpinnerEl = document.getElementById('status-spinner')!;
+const searchAreaBtnEl = document.getElementById('search-area-btn') as HTMLButtonElement;
+const searchAreaLabelEl = document.getElementById('search-area-label')!;
 const backdropEl = document.getElementById('sheet-backdrop')!;
 const detailSheetEl = document.getElementById('detail-sheet')!;
 const detailContentEl = document.getElementById('detail-sheet-content')!;
@@ -47,7 +58,6 @@ const timerFabDotEl = document.getElementById('timer-fab-dot')!;
 const toastEl = document.getElementById('toast')!;
 
 let viewportAbort: AbortController | null = null;
-let viewportDebounce: number | null = null;
 let toastTimer: number | null = null;
 let currentSearchItems: SearchResult[] = QUICK_PLACES;
 
@@ -61,6 +71,23 @@ function showToast(message: string): void {
 function setStatus(text: string, loading = false): void {
   statusTextEl.textContent = text;
   statusSpinnerEl.classList.toggle('hidden', !loading);
+}
+
+function hideSearchAreaPrompt(): void {
+  searchAreaBtnEl.classList.add('hidden');
+}
+
+function showSearchAreaPrompt(bbox: BBox): void {
+  const matching = findIntersectingAreas(state.areasIndex, bbox);
+  const unloaded = matching.filter((a) => !isAreaLoaded(a.id));
+  if (unloaded.length === 1) {
+    searchAreaLabelEl.textContent = `Search ${unloaded[0].name}`;
+  } else if (unloaded.length > 1 && unloaded.length <= 3) {
+    searchAreaLabelEl.textContent = `Search this area (${unloaded.length} boroughs)`;
+  } else {
+    searchAreaLabelEl.textContent = 'Search this area';
+  }
+  searchAreaBtnEl.classList.remove('hidden');
 }
 
 function closeAllSheets(): void {
@@ -160,7 +187,8 @@ function openTimerSheet(): void {
     },
     onLocateCar: () => {
       if (state.activeTimer) {
-        mapCtrl.flyTo(state.activeTimer.lat, state.activeTimer.lon, 17);
+        state.autoSearchNextMove = true;
+        mapCtrl.flyTo(state.activeTimer.lat, state.activeTimer.lon, 16.5);
       }
     },
     onNotify: (msg) => showToast(msg),
@@ -208,27 +236,67 @@ function matchesFilter(entry: EvaluatedSpotEntry, filter: FilterKey): boolean {
   return true;
 }
 
+function inPaddedBox(spot: ParkingSpot, bbox: BBox | null, padFactor = 0.45): boolean {
+  if (!bbox) return true;
+  const latPad = (bbox.north - bbox.south) * padFactor;
+  const lonPad = (bbox.east - bbox.west) * padFactor;
+  return (
+    spot.lat >= bbox.south - latPad &&
+    spot.lat <= bbox.north + latPad &&
+    spot.lon >= bbox.west - lonPad &&
+    spot.lon <= bbox.east + lonPad
+  );
+}
+
 function recomputeAndRenderMap(): void {
   const query = timeSlider.getQuery();
+  const bbox = state.lastBBox;
   const merged = new Map<string, ParkingSpot>();
+  const cpzMerged = new Map<string, CpzZone>();
 
-  for (const s of state.tflSpots) merged.set(s.id, s);
-  for (const s of state.richmondCarParks) merged.set(s.id, s);
-  for (const s of state.osmSpots) merged.set(s.id, s);
-  for (const s of state.richmondStreets) merged.set(s.id, s);
-  for (const s of state.camdenSpots) merged.set(s.id, s);
+  // Always include TfL & OSM spots in/near viewport
+  for (const s of state.tflSpots) {
+    if (inPaddedBox(s, bbox, 1.0)) merged.set(s.id, s);
+  }
+  for (const s of state.osmSpots) {
+    if (inPaddedBox(s, bbox, 0.5)) merged.set(s.id, s);
+  }
+
+  // Include ONLY loaded borough chunks' spots within padded viewport so Time Slider stays 60fps across all London!
+  for (const chunk of getAllLoadedChunks()) {
+    for (const s of chunk.spots) {
+      if (inPaddedBox(s, bbox, 0.45)) merged.set(s.id, s);
+    }
+    for (const s of chunk.suspensions ?? []) {
+      const bayId = s.id.replace('camden-susp-', 'camden-');
+      if (!merged.has(bayId) && inPaddedBox(s, bbox, 0.45)) merged.set(s.id, s);
+    }
+    for (const z of chunk.cpzZones ?? []) {
+      cpzMerged.set(z.id, z);
+    }
+  }
+
+  // Merge any freshly-fetched live Camden bays & suspensions
+  for (const s of state.camdenLiveSpots) {
+    if (inPaddedBox(s, bbox, 0.45)) merged.set(s.id, s);
+  }
   for (const s of state.camdenSuspensions) {
     const bayId = s.id.replace('camden-susp-', 'camden-');
-    if (!merged.has(bayId)) merged.set(s.id, s);
+    if (!merged.has(bayId) && inPaddedBox(s, bbox, 0.45)) merged.set(s.id, s);
+  }
+
+  // Keep currently selected spot in map so detail sheet never loses it
+  if (state.selectedSpotId && state.allSpotsById.has(state.selectedSpotId) && !merged.has(state.selectedSpotId)) {
+    merged.set(state.selectedSpotId, state.allSpotsById.get(state.selectedSpotId)!);
   }
 
   state.allSpotsById = merged;
+  state.cpzZones = Array.from(cpzMerged.values());
 
   const visibleEntries: EvaluatedSpotEntry[] = [];
   let freeCount = 0;
   let paidCount = 0;
   let restrCount = 0;
-  const bbox = state.lastBBox;
 
   for (const spot of merged.values()) {
     const ev = evaluateSpot(spot, query, state.bankHolidays);
@@ -279,63 +347,60 @@ function recomputeAndRenderMap(): void {
   }
 }
 
-function updateViewportStatus(bbox: BBox): void {
-  const inViewRichmond = state.richmondStreets.filter(
-    (s) => s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east
-  ).length;
-  const inViewCamden = state.camdenSpots.filter(
-    (s) => s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east
-  ).length;
-
-  if (inViewRichmond > 0) {
-    setStatus(`Richmond Streets · ${inViewRichmond} streets in view`, false);
-  } else if (inViewCamden > 0) {
-    setStatus(
-      `Camden HD · ${inViewCamden} bays in view${state.osmSpots.length > 0 ? ` + ${state.osmSpots.length} OSM` : ''}`,
-      false
-    );
-  } else if (state.osmSpots.length > 0) {
-    setStatus(`UK-wide OSM · ${state.osmSpots.length} car parks & EV`, false);
-  } else {
-    setStatus('Pan or zoom in to inspect parking', false);
-  }
-}
-
-async function refreshViewportData(bbox: BBox, zoom: number): Promise<void> {
+/**
+ * On-demand area search: triggered on startup, destination search, GPS locate,
+ * or explicitly when the user taps the Google Maps-style "Search this area" button.
+ */
+async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
   state.lastBBox = bbox;
   state.lastZoom = zoom;
+  state.lastSearchedCenter = {
+    lat: (bbox.south + bbox.north) / 2,
+    lon: (bbox.west + bbox.east) / 2,
+  };
+  hideSearchAreaPrompt();
 
   if (viewportAbort) viewportAbort.abort();
   viewportAbort = new AbortController();
   const signal = viewportAbort.signal;
 
-  const inCamden = intersectsCamden(bbox);
-  const needCamden = inCamden && zoom >= 13.4;
-  const needOsm = zoom >= 13.2;
+  if (zoom < 12.2) {
+    setStatus('Zoom in slightly to load street-by-street parking', false);
+    recomputeAndRenderMap();
+    return;
+  }
 
-  recomputeAndRenderMap();
-  updateViewportStatus(bbox);
+  setStatus('Searching this area…', true);
 
-  if (!needCamden && !needOsm) return;
+  const { matching, loadedNow, tooWide } = await loadAreasForBBox(bbox);
+  if (signal.aborted) return;
 
-  const tasks: Promise<void>[] = [];
+  if (tooWide) {
+    setStatus('Zoom in closer to search street-by-street', false);
+    recomputeAndRenderMap();
+    return;
+  }
 
-  if (needCamden) {
-    tasks.push(
+  // Also fetch live Camden bays when searching inside Camden, and OSM car parks/EV when outside covered boroughs (or zoomed in)
+  const extraTasks: Promise<void>[] = [];
+
+  if (intersectsCamden(bbox) && zoom >= 13.8) {
+    extraTasks.push(
       fetchCamdenBays(bbox, signal)
         .then((bays) => {
           if (!signal.aborted && bays.length > 0) {
-            const merged = new Map(state.camdenSpots.map((b) => [b.id, b]));
-            for (const b of bays) merged.set(b.id, b);
-            state.camdenSpots = Array.from(merged.values());
+            const m = new Map(state.camdenLiveSpots.map((b) => [b.id, b]));
+            for (const b of bays) m.set(b.id, b);
+            state.camdenLiveSpots = Array.from(m.values());
           }
         })
         .catch(() => undefined)
     );
   }
 
-  if (needOsm) {
-    tasks.push(
+  // Only hit public Overpass when user explicitly searches outside covered London street chunks (or zoomed close)
+  if (matching.length === 0 && zoom >= 13.0) {
+    extraTasks.push(
       fetchOsmParking(bbox, signal)
         .then((osm) => {
           if (!signal.aborted && osm.length > 0) state.osmSpots = osm;
@@ -344,11 +409,31 @@ async function refreshViewportData(bbox: BBox, zoom: number): Promise<void> {
     );
   }
 
-  await Promise.all(tasks);
-  if (signal.aborted) return;
-
+  // Render borough chunks immediately before waiting on any extra live API call
   recomputeAndRenderMap();
-  updateViewportStatus(bbox);
+
+  if (extraTasks.length > 0) {
+    await Promise.all(extraTasks);
+    if (signal.aborted) return;
+    recomputeAndRenderMap();
+  }
+
+  // Count rendered street/bay features inside current screen
+  let inViewCount = 0;
+  for (const s of state.allSpotsById.values()) {
+    if (s.lat >= bbox.south && s.lat <= bbox.north && s.lon >= bbox.west && s.lon <= bbox.east) {
+      inViewCount++;
+    }
+  }
+
+  if (loadedNow.length > 0) {
+    const names = loadedNow.map((c) => c.name).slice(0, 2).join(' & ');
+    setStatus(`${names} · ${inViewCount} streets/spots in view`, false);
+  } else if (state.osmSpots.length > 0) {
+    setStatus(`UK OSM · ${inViewCount} car parks & EV (no street CPZ here yet)`, false);
+  } else {
+    setStatus('No CPZ street layer here yet · try nearby borough or zoom in', false);
+  }
 }
 
 // Initialize controllers
@@ -359,15 +444,43 @@ const timeSlider = new TimeSliderController(() => {
 const mapCtrl = new MapController(document.getElementById('map')!, {
   onSpotClick: (spotId) => openDetailSheet(spotId),
   onMoveEnd: (bbox, zoom) => {
-    if (viewportDebounce) window.clearTimeout(viewportDebounce);
-    viewportDebounce = window.setTimeout(() => {
-      void refreshViewportData(bbox, zoom);
-    }, 240);
+    state.lastBBox = bbox;
+    state.lastZoom = zoom;
+
+    if (state.autoSearchNextMove) {
+      state.autoSearchNextMove = false;
+      void searchCurrentArea(bbox, zoom);
+      return;
+    }
+
+    // Re-evaluate already-loaded data for the new viewport at 60fps with ZERO network calls
+    recomputeAndRenderMap();
+
+    // Show Google Maps-style "Search this area" button if user panned away or entered an unloaded borough
+    const centerLat = (bbox.south + bbox.north) / 2;
+    const centerLon = (bbox.west + bbox.east) / 2;
+    const movedFar =
+      !state.lastSearchedCenter ||
+      Math.hypot(centerLat - state.lastSearchedCenter.lat, centerLon - state.lastSearchedCenter.lon) > 0.004;
+    const hasUnloadedBorough = findIntersectingAreas(state.areasIndex, bbox).some((a) => !isAreaLoaded(a.id));
+
+    if ((movedFar || hasUnloadedBorough) && zoom >= 12.2) {
+      showSearchAreaPrompt(bbox);
+    }
   },
 });
 
-// Start centered on Richmond Town / Kew so street-by-street free parking shines immediately
+// Start centered on Richmond Town / Kew
 mapCtrl.map.jumpTo({ center: [-0.2995, 51.4635], zoom: 14.8 });
+
+// Wire "Search this area" pill button
+searchAreaBtnEl.addEventListener('click', () => {
+  const b = mapCtrl.map.getBounds();
+  void searchCurrentArea(
+    { south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() },
+    mapCtrl.map.getZoom()
+  );
+});
 
 // Wire Filters & CPZ Toggle
 document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]').forEach((chip) => {
@@ -381,18 +494,16 @@ document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]').forEach((chip
 });
 
 const cpzToggleBtn = document.getElementById('cpz-toggle') as HTMLButtonElement;
-cpzToggleBtn.addEventListener('click', async () => {
+cpzToggleBtn.addEventListener('click', () => {
   state.cpzVisible = !state.cpzVisible;
   cpzToggleBtn.classList.toggle('active', state.cpzVisible);
   cpzToggleBtn.setAttribute('aria-pressed', String(state.cpzVisible));
-  if (state.cpzVisible && state.cpzZones.length === 0) {
-    setStatus('Loading CPZ zones…', true);
-    state.cpzZones = await loadCamdenCpzs();
-  }
   if (state.cpzVisible) {
-    setStatus(`Showing ${state.cpzZones.length} CPZ zones (Camden + H&F)`, false);
-  } else if (state.lastBBox) {
-    updateViewportStatus(state.lastBBox);
+    if (state.cpzZones.length > 0) {
+      setStatus(`Showing ${state.cpzZones.length} CPZ zone overlays`, false);
+    } else {
+      showToast('CPZ polygon overlays are available in Camden, H&F, RBKC, Kingston, Merton, Lambeth & more');
+    }
   }
   recomputeAndRenderMap();
 });
@@ -419,8 +530,8 @@ document.getElementById('locate-btn')?.addEventListener('click', () => {
     (pos) => {
       const { latitude, longitude } = pos.coords;
       mapCtrl.setUserLocation(latitude, longitude);
-      mapCtrl.flyTo(latitude, longitude, 15.8);
-      setStatus('Centred on your location', false);
+      state.autoSearchNextMove = true;
+      mapCtrl.flyTo(latitude, longitude, 15.6);
     },
     () => {
       setStatus('Location permission denied', false);
@@ -442,7 +553,8 @@ function selectSearchItem(pick: SearchResult): void {
   searchResultsEl.classList.add('hidden');
   searchInput.blur();
   mapCtrl.setDestinationPin({ lat: pick.lat, lon: pick.lon, label: pick.label });
-  mapCtrl.flyTo(pick.lat, pick.lon, pick.zoom ?? 15.5);
+  state.autoSearchNextMove = true;
+  mapCtrl.flyTo(pick.lat, pick.lon, pick.zoom ?? 15.4);
 }
 
 function renderSearchDropdown(items: SearchResult[]): void {
@@ -514,72 +626,45 @@ document.addEventListener('click', (e) => {
   }
 });
 
-interface LondonSnapshot {
+interface CoreLondonData {
   bankHolidays?: [string, string][];
-  camdenBays?: ParkingSpot[];
-  cpzZones?: CpzZone[];
-  suspensions?: ParkingSpot[];
   tflCarParks?: ParkingSpot[];
 }
 
-interface RichmondSnapshot {
-  streets?: ParkingSpot[];
-  carParks?: ParkingSpot[];
-  hfCpzs?: CpzZone[];
-}
-
-async function hydrateSnapshots(): Promise<void> {
-  const [londonRes, richmondRes] = await Promise.all([
-    fetch('./data/london-snapshot.json').then((r) => (r.ok ? (r.json() as Promise<LondonSnapshot>) : null)).catch(() => null),
-    fetch('./data/richmond-data.json').then((r) => (r.ok ? (r.json() as Promise<RichmondSnapshot>) : null)).catch(() => null),
-  ]);
-
-  const cpzMerged = new Map<string, CpzZone>(state.cpzZones.map((z) => [z.id, z]));
-
-  if (londonRes) {
-    if (londonRes.bankHolidays?.length) {
-      state.bankHolidays = new Map(londonRes.bankHolidays);
-      timeSlider.setBankHolidays(state.bankHolidays);
-    }
-    if (londonRes.camdenBays?.length) {
-      const merged = new Map(londonRes.camdenBays.map((b) => [b.id, b]));
-      for (const existing of state.camdenSpots) merged.set(existing.id, existing);
-      state.camdenSpots = Array.from(merged.values());
-    }
-    for (const z of londonRes.cpzZones ?? []) cpzMerged.set(z.id, z);
-    if (londonRes.suspensions?.length && state.camdenSuspensions.length === 0) {
-      state.camdenSuspensions = londonRes.suspensions;
-    }
-    if (londonRes.tflCarParks?.length && state.tflSpots.length === 0) {
-      state.tflSpots = londonRes.tflCarParks;
-    }
-  }
-
-  if (richmondRes) {
-    if (richmondRes.streets?.length) state.richmondStreets = richmondRes.streets;
-    if (richmondRes.carParks?.length) state.richmondCarParks = richmondRes.carParks;
-    for (const z of richmondRes.hfCpzs ?? []) cpzMerged.set(z.id, z);
-  }
-
-  state.cpzZones = Array.from(cpzMerged.values());
-  recomputeAndRenderMap();
-  if (state.lastBBox) updateViewportStatus(state.lastBBox);
-  else setStatus(`Richmond (${state.richmondStreets.length} streets) + Camden ready`, false);
-}
-
-// Bootstrap bundled snapshots immediately, then sync fresh live feeds in background
 async function bootstrap(): Promise<void> {
   syncTimerUi();
   window.setInterval(syncTimerUi, 1000);
 
-  await hydrateSnapshots();
+  // Load ONLY tiny index (~3KB) + core London metadata (~20KB) on startup!
+  const [areas, core] = await Promise.all([
+    loadAreasIndex(),
+    fetch('./data/core-london.json')
+      .then((r) => (r.ok ? (r.json() as Promise<CoreLondonData>) : null))
+      .catch(() => null),
+  ]);
 
+  state.areasIndex = areas;
+  if (core?.bankHolidays?.length) {
+    state.bankHolidays = new Map(core.bankHolidays);
+    timeSlider.setBankHolidays(state.bankHolidays);
+  }
+  if (core?.tflCarParks?.length) {
+    state.tflSpots = core.tflCarParks;
+  }
+
+  // Trigger initial area search once index is ready
+  const b = mapCtrl.map.getBounds();
+  await searchCurrentArea(
+    { south: b.getSouth(), west: b.getWest(), north: b.getNorth(), east: b.getEast() },
+    mapCtrl.map.getZoom()
+  );
+
+  // Refresh live Bank Holidays, TfL Car Parks, and Camden suspensions quietly in background
   const [holidays, tfl, suspensions] = await Promise.all([
     loadUkBankHolidays(),
     loadTflCarParks(),
     loadCamdenSuspensions(),
   ]);
-
   if (holidays.size > 0) {
     state.bankHolidays = holidays;
     timeSlider.setBankHolidays(holidays);

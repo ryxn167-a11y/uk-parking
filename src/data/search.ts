@@ -1,13 +1,14 @@
 import type { SearchResult } from '../types';
 
 export const QUICK_PLACES: SearchResult[] = [
-  { label: 'Richmond Town Centre', sublabel: 'Street-by-Street CPZ · TW9', lat: 51.4613, lon: -0.3037, zoom: 15.5 },
-  { label: 'Kew Gardens / South Kew', sublabel: 'Street-by-Street CPZ · TW9', lat: 51.477, lon: -0.2855, zoom: 15.5 },
-  { label: 'Twickenham & St Margarets', sublabel: 'Street-by-Street CPZ · TW1', lat: 51.4485, lon: -0.326, zoom: 15.3 },
-  { label: 'East Sheen & Barnes', sublabel: 'Street-by-Street CPZ · SW14 / SW13', lat: 51.4655, lon: -0.264, zoom: 15.2 },
-  { label: 'Gunnersbury Park', sublabel: 'Hounslow / Chiswick · TW8', lat: 51.496, lon: -0.2903, zoom: 15.4 },
+  { label: 'Richmond Town Centre', sublabel: 'Street-by-Street · TW9', lat: 51.4613, lon: -0.3037, zoom: 15.4 },
+  { label: 'Kew Gardens / South Kew', sublabel: 'Street-by-Street · TW9', lat: 51.477, lon: -0.2855, zoom: 15.4 },
+  { label: 'Kingston upon Thames', sublabel: 'Street-by-Street · KT1', lat: 51.4123, lon: -0.3007, zoom: 15.2 },
+  { label: 'Wimbledon (Merton)', sublabel: 'Street-by-Street · SW19', lat: 51.4214, lon: -0.2064, zoom: 15.2 },
+  { label: 'Hammersmith & Fulham', sublabel: 'Street-by-Street · W6', lat: 51.4927, lon: -0.2239, zoom: 15.2 },
   { label: 'Camden & Fitzrovia', sublabel: 'HD Kerbside Bays · W1T / NW1', lat: 51.5245, lon: -0.1378, zoom: 16 },
-  { label: 'Hammersmith & Chiswick', sublabel: 'CPZ Zones · W6 / W4', lat: 51.4927, lon: -0.2239, zoom: 15 },
+  { label: 'Brixton (Lambeth)', sublabel: 'Street-by-Street · SW2 / SW9', lat: 51.4613, lon: -0.1156, zoom: 15.2 },
+  { label: 'Gunnersbury Park', sublabel: 'Hounslow / Chiswick · TW8', lat: 51.496, lon: -0.2903, zoom: 15.2 },
 ];
 
 const UK_POSTCODE_RE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;

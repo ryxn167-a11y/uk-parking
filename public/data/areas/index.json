@@ -1,0 +1,229 @@
+{
+  "generatedAt": "2026-12-28",
+  "areas": [
+    {
+      "id": "barking-dagenham",
+      "name": "Barking & Dagenham",
+      "file": "./data/areas/barking-dagenham.json",
+      "bbox": [
+        51.5088,
+        0.0667,
+        51.5994,
+        0.1902
+      ],
+      "streetCount": 1172,
+      "cpzCount": 64,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "barnet",
+      "name": "Barnet",
+      "file": "./data/areas/barnet.json",
+      "bbox": [
+        51.5552,
+        -0.3056,
+        51.6702,
+        -0.1291
+      ],
+      "streetCount": 2529,
+      "cpzCount": 58,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "camden",
+      "name": "Camden (HD Kerbside)",
+      "file": "./data/areas/camden.json",
+      "bbox": [
+        51.512,
+        -0.218,
+        51.576,
+        -0.102
+      ],
+      "streetCount": 1600,
+      "cpzCount": 53,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "city-of-london",
+      "name": "City of London",
+      "file": "./data/areas/city-of-london.json",
+      "bbox": [
+        51.5069,
+        -0.1138,
+        51.5233,
+        -0.0728
+      ],
+      "streetCount": 298,
+      "cpzCount": 0,
+      "coverage": "borough-cpz"
+    },
+    {
+      "id": "hammersmith-fulham",
+      "name": "Hammersmith & Fulham",
+      "file": "./data/areas/hammersmith-fulham.json",
+      "bbox": [
+        51.4639,
+        -0.2551,
+        51.5327,
+        -0.1776
+      ],
+      "streetCount": 878,
+      "cpzCount": 33,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "haringey",
+      "name": "Haringey",
+      "file": "./data/areas/haringey.json",
+      "bbox": [
+        51.5646,
+        -0.1713,
+        51.6112,
+        -0.0414
+      ],
+      "streetCount": 1307,
+      "cpzCount": 50,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "harrow",
+      "name": "Harrow",
+      "file": "./data/areas/harrow.json",
+      "bbox": [
+        51.5531,
+        -0.404,
+        51.6405,
+        -0.2671
+      ],
+      "streetCount": 1577,
+      "cpzCount": 73,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "islington",
+      "name": "Islington",
+      "file": "./data/areas/islington.json",
+      "bbox": [
+        51.5185,
+        -0.1425,
+        51.5755,
+        -0.0763
+      ],
+      "streetCount": 984,
+      "cpzCount": 0,
+      "coverage": "borough-cpz"
+    },
+    {
+      "id": "rbkc",
+      "name": "Kensington & Chelsea",
+      "file": "./data/areas/rbkc.json",
+      "bbox": [
+        51.4772,
+        -0.2288,
+        51.5303,
+        -0.1498
+      ],
+      "streetCount": 832,
+      "cpzCount": 10,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kingston",
+      "name": "Kingston upon Thames",
+      "file": "./data/areas/kingston.json",
+      "bbox": [
+        51.3263,
+        -0.3308,
+        51.4373,
+        -0.2387
+      ],
+      "streetCount": 1120,
+      "cpzCount": 34,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lambeth",
+      "name": "Lambeth",
+      "file": "./data/areas/lambeth.json",
+      "bbox": [
+        51.411,
+        -0.1512,
+        51.5099,
+        -0.0783
+      ],
+      "streetCount": 1457,
+      "cpzCount": 23,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "merton",
+      "name": "Merton",
+      "file": "./data/areas/merton.json",
+      "bbox": [
+        51.3802,
+        -0.2542,
+        51.4415,
+        -0.1241
+      ],
+      "streetCount": 1322,
+      "cpzCount": 73,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "newham",
+      "name": "Newham",
+      "file": "./data/areas/newham.json",
+      "bbox": [
+        51.496,
+        -0.0213,
+        51.564,
+        0.0998
+      ],
+      "streetCount": 1764,
+      "cpzCount": 41,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "richmond",
+      "name": "Richmond upon Thames",
+      "file": "./data/areas/richmond.json",
+      "bbox": [
+        51.3914,
+        -0.3929,
+        51.4897,
+        -0.2218
+      ],
+      "streetCount": 409,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "tower-hamlets",
+      "name": "Tower Hamlets",
+      "file": "./data/areas/tower-hamlets.json",
+      "bbox": [
+        51.4845,
+        -0.0802,
+        51.5447,
+        0.0099
+      ],
+      "streetCount": 1401,
+      "cpzCount": 16,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "westminster",
+      "name": "Westminster",
+      "file": "./data/areas/westminster.json",
+      "bbox": [
+        51.4838,
+        -0.2161,
+        51.5398,
+        -0.1111
+      ],
+      "streetCount": 1344,
+      "cpzCount": 0,
+      "coverage": "borough-cpz"
+    }
+  ]
+}

@@ -93,11 +93,21 @@
         <div class="status-row">
           <div id="map-status-pill" class="status-pill" aria-live="polite">
             <span class="status-spinner hidden" id="status-spinner"></span>
-            <span id="status-text">Loading London bays…</span>
+            <span id="status-text">Loading London areas…</span>
           </div>
           <button id="active-timer-pill" class="active-timer-pill hidden" type="button" aria-label="View active parking timer">
             <span class="pulse-dot"></span>
             <span id="active-timer-pill-text">00:00</span>
+          </button>
+        </div>
+
+        <div class="search-area-wrap">
+          <button id="search-area-btn" class="search-area-btn hidden" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <span id="search-area-label">Search this area</span>
           </button>
         </div>
       </header>

@@ -1,59 +1,40 @@
-# UK Parking — Time-Aware Kerbside & Car Park Finder
+# UK Parking — Street-by-Street Free Parking & Car Park Finder
 
-A zero-backend, zero-token, mobile-first Progressive Web App (PWA) inspired by AppyParking+, powered entirely by **free, publicly available UK government, council, TfL, and OpenStreetMap data**.
+A fast, zero-backend, zero-token, mobile-first Progressive Web App (PWA) inspired by AppyParking+, powered by **public UK council, TfL, GOV.UK, and OpenStreetMap data**.
 
-## Features (v1)
+## Features
 
-- **Time Slider & Instant Free/Paid Colour Coding:** Scrub arrival day (`Today` to +6 days), arrival time (`00:00`–`23:45` in 15-minute steps, UK `Europe/London` time), and stay duration (`30m`–`Overnight`). Kerbside bays recolour locally at 60fps:
-  - **Green** — Free for your entire stay (including permit & paid bays outside controlled hours)
-  - **Amber** — Paid / pay-by-phone during your stay
-  - **Red** — Permit holders only, loading, restricted, or **live bay suspension**
-  - **Blue** — Blue Badge / disabled bay
-  - **Teal** — EV charging bay
-- **London HD Kerbside + UK-Wide Coverage:**
-  - **London Borough of Camden** official kerbside bay geometries (`7hiv-3r9k`), **53 Controlled Parking Zone (CPZ) polygons** (`vf6e-iymu`), and **live bay suspensions** (`av3b-8trg`)
-  - **TfL Station Car Parks** (`58` Greater London locations)
-  - **UK-wide OpenStreetMap** off-street car parks & EV chargers via Overpass
-  - **UK Postcode & Place Search** via Postcodes.io + GPS "Locate Me"
-  - **UK Bank Holiday Awareness** via GOV.UK Bank Holidays API
+- **Street-by-Street Free On-Street Parking Across 16 Greater London Boroughs (19,994 streets/bays + 528 CPZ polygons):**
+  - **On-Demand Chunked Loading (`public/data/areas/`):** Only downloads the tiny 1–2 borough chunks covering your current viewport (~50–200 KB gzipped), keeping mobile startup & panning instant.
+  - **Google Maps-Style `"Search this area"` Button:** Pan freely without mid-drag stutter or network spam; tap **"Search this area"** (or search any destination) to load street-by-street parking for that viewport.
+  - **Covered Boroughs:** Richmond upon Thames, Camden (HD kerbside bays + live bay suspensions), Hammersmith & Fulham, Kensington & Chelsea (RBKC), Kingston upon Thames, Merton, Lambeth, Barnet, Haringey, Harrow, Newham, Barking & Dagenham, Tower Hamlets, Islington, City of London, and Westminster — plus **58 TfL Station Car Parks**, **25 Richmond Council Car Parks**, and UK-wide OpenStreetMap car parks & EV chargers.
+- **Google Maps-Style POI, Landmark & Postcode Search:**
+  - Powered by **Photon (OpenStreetMap)** + **Postcodes.io** (zero API keys / zero tokens) — search parks (`Gunnersbury Park`, `Kew Gardens`), stations, streets, shops, or postcodes with a destination pin on the map.
+- **Time Slider & Instant Free/Paid Colour Coding:**
+  - Scrub arrival day (`Today`–`+6 days`), arrival time (`00:00`–`23:45` UK time), and stay duration (`30m`–`Overnight`).
+  - Automatic **GOV.UK Bank Holiday** free-exemption handling + live `Free / Paid / Restr.` counts.
 - **Mobile Parking Timer & Find My Car:**
-  - Drops a saved car pin on the map with live ticking countdown persisted in `localStorage`
-  - Auto-suggests **"Until restriction starts"** when parking in a free-until bay
-  - **1-tap Phone Calendar Alert (`.ics`)** download with a 15-minute prior reminder so lock-screen alerts fire reliably on iOS and Android
-  - **Walk Back to Car** directions link & copyable RingGo/PayByPhone location codes
-
-## Tech Stack
-
-- **Vite + TypeScript** (strict mode, lightweight modular architecture)
-- **MapLibre GL JS** + **OpenStreetMap** raster basemap
-- **Vanilla CSS** mobile-first design system
-- **Vitest** unit tests for the UK schedule parser & restriction engine
-- **Offline-first London snapshot** (`public/data/london-snapshot.json`) refreshed via `scripts/refresh-snapshot.mjs` + GitHub Actions
+  - Saved car pin on the map, live ticking countdown persisted in `localStorage`, auto-suggested *"Until restriction starts"* preset, **1-tap Phone Alert (`.ics`)** calendar reminder download, and **Walk to Car** directions.
 
 ## Local Development
 
 ```bash
 npm install
 npm run dev
-```
-
-Run tests and production build:
-
-```bash
 npm test
 npm run build
 ```
 
-Refresh the bundled London open-data snapshot manually:
+To rebuild all 16 Greater London borough chunks from Geofabrik + live council APIs:
 
 ```bash
-node scripts/refresh-snapshot.mjs
+python3 scripts/build-london-chunks.py
 ```
 
 ## Installing on Mobile (PWA)
 
-Once deployed on GitHub Pages:
-- **iPhone (Safari):** Open the site → tap **Share** → **Add to Home Screen**.
-- **Android (Chrome):** Open the site → tap **Menu (⋮)** → **Install app** / **Add to Home screen**.
+Open **https://ryxn167-a11y.github.io/uk-parking/** on your phone:
+- **iPhone (Safari):** Tap **Share** → **Add to Home Screen**
+- **Android (Chrome):** Tap **⋮** → **Install app**
 
-> **Disclaimer:** Data is sourced from public council, TfL, GOV.UK, and OpenStreetMap feeds. Always check physical street signage and temporary yellow suspension boards before leaving your vehicle.
+> **Disclaimer:** Data is compiled from public council, TfL, GOV.UK, and OpenStreetMap sources. Always check physical street signs, corner yellow lines, and temporary suspension boards before leaving your vehicle.

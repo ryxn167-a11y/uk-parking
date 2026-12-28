@@ -1,12 +1,30 @@
 import type { EvaluationResult, ParkingSpot } from '../types';
 import { formatUkDayTime } from '../rules/timeParser';
 
-const SOURCE_LABELS: Record<ParkingSpot['source'], string> = {
+const SOURCE_LABELS: Record<string, string> = {
   camden: 'Camden Official',
   richmond: 'Richmond Council + OSM',
+  'hammersmith-fulham': 'H&F Council + OSM',
+  rbkc: 'Kensington & Chelsea + OSM',
+  kingston: 'Kingston Council + OSM',
+  merton: 'Merton Council + OSM',
+  lambeth: 'Lambeth Council + OSM',
+  barnet: 'Barnet CPZ + OSM',
+  haringey: 'Haringey CPZ + OSM',
+  harrow: 'Harrow CPZ + OSM',
+  newham: 'Newham Council + OSM',
+  'barking-dagenham': 'Barking & Dagenham + OSM',
+  'tower-hamlets': 'Tower Hamlets + OSM',
+  islington: 'Islington CPZ + OSM',
+  'city-of-london': 'City of London + OSM',
+  westminster: 'Westminster + OSM',
   tfl: 'TfL Official',
   osm: 'OpenStreetMap',
 };
+
+function formatSourceLabel(source: string): string {
+  return SOURCE_LABELS[source] || source.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 function escapeHtml(str: string): string {
   return str
@@ -28,7 +46,7 @@ export function renderDetailSheet(
 ): void {
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lon}`;
   const tagClass = `tag-${evaluation.status}`;
-  const sourceBadge = SOURCE_LABELS[spot.source];
+  const sourceBadge = formatSourceLabel(spot.source);
 
   const specs: Array<{ label: string; value: string; copyable?: string }> = [];
   if (spot.timesOfOperation) {
