@@ -20,6 +20,7 @@ import { TimeSliderController } from './ui/timeSlider';
 import { renderDetailSheet } from './ui/sheet';
 import { formatCountdown, loadSavedTimer, renderTimerSheet, saveTimer } from './ui/timer';
 import type { TimerDraft } from './ui/timer';
+import { snapPointToGeometry, type GoogleMapsLinks, type LatLon } from './utils/navigation';
 
 const state = {
   areasIndex: [] as AreaMeta[],
@@ -34,6 +35,8 @@ const state = {
   lastEvalById: new Map<string, EvaluationResult>(),
   activeFilter: 'all' as FilterKey,
   selectedSpotId: null as string | null,
+  selectedPoint: null as LatLon | null,
+  destination: null as { lat: number; lon: number; label: string } | null,
   activeTimer: loadSavedTimer() as ActiveTimer | null,
   timerDraft: null as TimerDraft | null,
   lastBBox: null as BBox | null,
@@ -65,7 +68,31 @@ function showToast(message: string): void {
   toastEl.textContent = message;
   toastEl.classList.remove('hidden');
   if (toastTimer) window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toastEl.classList.add('hidden'), 3000);
+  toastTimer = window.setTimeout(() => toastEl.classList.add('hidden'), 3200);
+}
+
+async function shareParkingLocation(links: GoogleMapsLinks): Promise<void> {
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({
+        title: links.shareTitle,
+        text: links.shareText,
+        url: links.openPinUrl,
+      });
+      showToast('Location shared');
+      return;
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+    }
+  }
+
+  const clipPayload = `${links.shareTitle}\n${links.openPinUrl}`;
+  try {
+    await navigator.clipboard.writeText(clipPayload);
+    showToast(`Copied Google Maps link (${links.coordText})`);
+  } catch {
+    showToast(`Pin: ${links.coordText}`);
+  }
 }
 
 function setStatus(text: string, loading = false): void {
@@ -92,6 +119,7 @@ function showSearchAreaPrompt(bbox: BBox): void {
 
 function closeAllSheets(): void {
   state.selectedSpotId = null;
+  state.selectedPoint = null;
   detailSheetEl.classList.add('hidden');
   detailSheetEl.setAttribute('aria-hidden', 'true');
   timerSheetEl.classList.add('hidden');
@@ -101,11 +129,56 @@ function closeAllSheets(): void {
   recomputeAndRenderMap();
 }
 
-function openDetailSheet(spotId: string): void {
+function renderCurrentDetailSheet(spot: ParkingSpot, evaluation: EvaluationResult): void {
+  renderDetailSheet(
+    detailContentEl,
+    spot,
+    evaluation,
+    {
+      onClose: closeAllSheets,
+      onParkHere: (selectedSpot, ev, point) => {
+        state.timerDraft = {
+          spotId: selectedSpot.id,
+          label: selectedSpot.name,
+          lat: point.lat,
+          lon: point.lon,
+          suggestedEndAt: ev.freeUntil,
+          cashlessCode: selectedSpot.cashlessCode,
+        };
+        openTimerSheet();
+      },
+      onCopyCode: (code) => {
+        navigator.clipboard?.writeText(code).catch(() => undefined);
+        showToast(`Copied pay-by-phone code: ${code}`);
+      },
+      onShareLocation: (links) => {
+        void shareParkingLocation(links);
+      },
+      onGoogleMapsOpened: (mode, name) => {
+        showToast(
+          mode === 'drive'
+            ? `Launching Google Maps drive to ${name}`
+            : `Opening ${name} in Google Maps (saved to Recents)`
+        );
+      },
+    },
+    {
+      targetPoint: state.selectedPoint,
+      destination: state.destination,
+    }
+  );
+}
+
+function openDetailSheet(spotId: string, clicked?: LatLon): void {
   const spot = state.allSpotsById.get(spotId);
   if (!spot) return;
 
   state.selectedSpotId = spotId;
+  state.selectedPoint = snapPointToGeometry(clicked, spot.lineGeometry, {
+    lat: spot.lat,
+    lon: spot.lon,
+  });
+
   const evaluation = evaluateSpot(spot, timeSlider.getQuery(), state.bankHolidays);
   state.lastEvalById.set(spotId, evaluation);
 
@@ -116,25 +189,7 @@ function openDetailSheet(spotId: string): void {
   backdropEl.classList.remove('hidden');
   timeDockEl.classList.add('dock-hidden');
 
-  renderDetailSheet(detailContentEl, spot, evaluation, {
-    onClose: closeAllSheets,
-    onParkHere: (selectedSpot, ev) => {
-      state.timerDraft = {
-        spotId: selectedSpot.id,
-        label: selectedSpot.name,
-        lat: selectedSpot.lat,
-        lon: selectedSpot.lon,
-        suggestedEndAt: ev.freeUntil,
-        cashlessCode: selectedSpot.cashlessCode,
-      };
-      openTimerSheet();
-    },
-    onCopyCode: (code) => {
-      navigator.clipboard?.writeText(code).catch(() => undefined);
-      showToast(`Copied pay-by-phone code: ${code}`);
-    },
-  });
-
+  renderCurrentDetailSheet(spot, evaluation);
   recomputeAndRenderMap();
 }
 
@@ -317,7 +372,7 @@ function recomputeAndRenderMap(): void {
     }
   }
 
-  mapCtrl.updateSpots(visibleEntries, state.selectedSpotId);
+  mapCtrl.updateSpots(visibleEntries, state.selectedSpotId, state.selectedPoint);
   mapCtrl.updateCpzZones(state.cpzZones, query.start, state.cpzVisible);
   timeSlider.updateCounts(freeCount, paidCount, restrCount);
 
@@ -325,24 +380,7 @@ function recomputeAndRenderMap(): void {
     const spot = state.allSpotsById.get(state.selectedSpotId);
     const ev = state.lastEvalById.get(state.selectedSpotId);
     if (spot && ev) {
-      renderDetailSheet(detailContentEl, spot, ev, {
-        onClose: closeAllSheets,
-        onParkHere: (selectedSpot, evaluation) => {
-          state.timerDraft = {
-            spotId: selectedSpot.id,
-            label: selectedSpot.name,
-            lat: selectedSpot.lat,
-            lon: selectedSpot.lon,
-            suggestedEndAt: evaluation.freeUntil,
-            cashlessCode: selectedSpot.cashlessCode,
-          };
-          openTimerSheet();
-        },
-        onCopyCode: (code) => {
-          navigator.clipboard?.writeText(code).catch(() => undefined);
-          showToast(`Copied pay-by-phone code: ${code}`);
-        },
-      });
+      renderCurrentDetailSheet(spot, ev);
     }
   }
 }
@@ -467,7 +505,7 @@ const timeSlider = new TimeSliderController(() => {
 });
 
 const mapCtrl = new MapController(document.getElementById('map')!, {
-  onSpotClick: (spotId) => openDetailSheet(spotId),
+  onSpotClick: (spotId, clicked) => openDetailSheet(spotId, clicked),
   onMoveEnd: (bbox, zoom) => {
     state.lastBBox = bbox;
     state.lastZoom = zoom;
@@ -577,7 +615,8 @@ function selectSearchItem(pick: SearchResult): void {
   searchClear.classList.remove('hidden');
   searchResultsEl.classList.add('hidden');
   searchInput.blur();
-  mapCtrl.setDestinationPin({ lat: pick.lat, lon: pick.lon, label: pick.label });
+  state.destination = { lat: pick.lat, lon: pick.lon, label: pick.label };
+  mapCtrl.setDestinationPin(state.destination);
   state.autoSearchNextMove = true;
   mapCtrl.flyTo(pick.lat, pick.lon, pick.zoom ?? 15.4);
 }
@@ -640,6 +679,7 @@ searchClear.addEventListener('click', () => {
   searchInput.value = '';
   searchClear.classList.add('hidden');
   searchResultsEl.classList.add('hidden');
+  state.destination = null;
   mapCtrl.setDestinationPin(null);
   searchInput.focus();
 });

@@ -1,5 +1,11 @@
 import type { EvaluationResult, ParkingSpot } from '../types';
 import { formatUkDayTime } from '../rules/timeParser';
+import {
+  buildGoogleMapsLinks,
+  estimateWalk,
+  type GoogleMapsLinks,
+  type LatLon,
+} from '../utils/navigation';
 
 const SOURCE_LABELS: Record<string, string> = {
   camden: 'Camden Official',
@@ -51,17 +57,36 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
+export interface DetailSheetContext {
+  targetPoint?: LatLon | null;
+  destination?: { lat: number; lon: number; label: string } | null;
+}
+
 export function renderDetailSheet(
   container: HTMLElement,
   spot: ParkingSpot,
   evaluation: EvaluationResult,
   callbacks: {
     onClose: () => void;
-    onParkHere: (spot: ParkingSpot, evaluation: EvaluationResult) => void;
+    onParkHere: (spot: ParkingSpot, evaluation: EvaluationResult, point: LatLon) => void;
     onCopyCode: (code: string) => void;
-  }
+    onShareLocation: (links: GoogleMapsLinks) => void;
+    onGoogleMapsOpened?: (mode: 'pin' | 'drive', spotName: string) => void;
+  },
+  context: DetailSheetContext = {}
 ): void {
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lon}`;
+  const targetPoint: LatLon = context.targetPoint ?? { lat: spot.lat, lon: spot.lon };
+  const walk = context.destination ? estimateWalk(targetPoint, context.destination) : null;
+  const mapsLinks = buildGoogleMapsLinks({
+    lat: targetPoint.lat,
+    lon: targetPoint.lon,
+    name: spot.name,
+    subtitle: spot.subtitle,
+    statusBadge: evaluation.badge,
+    destinationLabel: context.destination?.label,
+    walkSummary: walk?.summary,
+  });
+
   const tagClass = `tag-${evaluation.status}`;
   const sourceBadge = formatSourceLabel(spot.source);
 
@@ -94,6 +119,17 @@ export function renderDetailSheet(
         </div>
         <h2 class="sheet-title">${escapeHtml(spot.name)}</h2>
         <p class="sheet-type">${escapeHtml(spot.subtitle)}</p>
+        ${
+          walk && context.destination
+            ? `<div class="walk-to-dest-pill" id="walk-to-dest-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                  <circle cx="13" cy="4.5" r="1.8" />
+                  <path d="M9.5 21 11.2 14l2.3 2.2V21M10.8 9.2l2.4-1.2 2.3 2.6 2.5.4M11.2 14l1-4.8-3 1.4-1 2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>${escapeHtml(walk.summary)} to <strong>${escapeHtml(context.destination.label)}</strong></span>
+              </div>`
+            : ''
+        }
       </div>
       <button class="sheet-close" id="detail-close-btn" type="button" aria-label="Close details">✕</button>
     </div>
@@ -140,21 +176,68 @@ export function renderDetailSheet(
         : ''
     }
 
-    <p class="disclaimer-note">Public open data — always verify the physical street signplate before leaving your vehicle.</p>
-
     <div class="sheet-actions two-col">
-      <button id="park-here-btn" class="btn-primary" type="button">
-        ${evaluation.status === 'suspended' ? 'Set Timer Anyway' : 'Park Here & Timer'}
-      </button>
-      <a class="btn-secondary" href="${directionsUrl}" target="_blank" rel="noopener noreferrer">
-        Directions
+      <a
+        id="open-gmaps-pin-btn"
+        class="btn-primary btn-with-icon"
+        href="${mapsLinks.openPinUrl}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 1 1 13 0c0 5.6-6.5 11-6.5 11Z" stroke-linejoin="round" />
+          <circle cx="12" cy="10" r="2.3" />
+        </svg>
+        <span>Open in Maps</span>
+      </a>
+      <a
+        id="drive-gmaps-btn"
+        class="btn-drive btn-with-icon"
+        href="${mapsLinks.driveUrl}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 3 4.5 20.5 12 16.5l7.5 4L12 3Z" stroke-linejoin="round" />
+        </svg>
+        <span>Drive Now</span>
       </a>
     </div>
+
+    <div class="sheet-actions two-col sheet-actions-secondary">
+      <button id="share-location-btn" class="btn-secondary btn-with-icon" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <circle cx="18" cy="5" r="2.5" />
+          <circle cx="6" cy="12" r="2.5" />
+          <circle cx="18" cy="19" r="2.5" />
+          <path d="m8.3 13.3 7.4 4.4M15.7 6.3 8.3 10.7" stroke-linecap="round" />
+        </svg>
+        <span>Share Pin</span>
+      </button>
+      <button id="park-here-btn" class="btn-secondary btn-with-icon" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <circle cx="12" cy="13" r="7.5" />
+          <path d="M12 9.5V13l2.3 1.4M9.5 2.5h5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>${evaluation.status === 'suspended' ? 'Set Timer' : 'Park & Timer'}</span>
+      </button>
+    </div>
+
+    <p class="auto-tip-note">Opens exact pin in Google Maps &amp; saves to Recents for Android Auto. Always check physical street signs.</p>
   `;
 
   container.querySelector('#detail-close-btn')?.addEventListener('click', callbacks.onClose);
+  container.querySelector('#open-gmaps-pin-btn')?.addEventListener('click', () => {
+    callbacks.onGoogleMapsOpened?.('pin', spot.name);
+  });
+  container.querySelector('#drive-gmaps-btn')?.addEventListener('click', () => {
+    callbacks.onGoogleMapsOpened?.('drive', spot.name);
+  });
+  container.querySelector('#share-location-btn')?.addEventListener('click', () => {
+    callbacks.onShareLocation(mapsLinks);
+  });
   container.querySelector('#park-here-btn')?.addEventListener('click', () => {
-    callbacks.onParkHere(spot, evaluation);
+    callbacks.onParkHere(spot, evaluation, targetPoint);
   });
   container.querySelectorAll<HTMLButtonElement>('.copy-code-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

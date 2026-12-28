@@ -29,17 +29,18 @@ export class MapController {
   readonly map: maplibregl.Map;
   private ready = false;
   private pendingSync: (() => void) | null = null;
-  private onSpotClick: (spotId: string) => void;
+  private onSpotClick: (spotId: string, clicked?: { lat: number; lon: number }) => void;
   private onMoveEnd: (bbox: BBox, zoom: number) => void;
   private carMarker: maplibregl.Marker | null = null;
   private userMarker: maplibregl.Marker | null = null;
   private destMarker: maplibregl.Marker | null = null;
   private selectedId: string | null = null;
+  private selectedPoint: { lat: number; lon: number } | null = null;
 
   constructor(
     container: HTMLElement,
     opts: {
-      onSpotClick: (spotId: string) => void;
+      onSpotClick: (spotId: string, clicked?: { lat: number; lon: number }) => void;
       onMoveEnd: (bbox: BBox, zoom: number) => void;
     }
   ) {
@@ -267,16 +268,18 @@ export class MapController {
     });
 
     // Click handlers for bays & points
-    const handleClick = (e: maplibregl.MapLayerMouseEvent) => {
+    const handleClick = (e: maplibregl.MapLayerMouseEvent, fromLineLayer: boolean) => {
       const feature = e.features?.[0];
       const spotId = feature?.properties?.id as string | undefined;
       if (spotId) {
-        this.onSpotClick(spotId);
+        const clicked =
+          fromLineLayer && e.lngLat ? { lat: e.lngLat.lat, lon: e.lngLat.lng } : undefined;
+        this.onSpotClick(spotId, clicked);
       }
     };
 
     for (const layerId of ['bay-lines-hit', 'bay-dots-circle', 'spot-points-circle']) {
-      this.map.on('click', layerId, handleClick);
+      this.map.on('click', layerId, (e) => handleClick(e, layerId === 'bay-lines-hit'));
       this.map.on('mouseenter', layerId, () => {
         this.map.getCanvas().style.cursor = 'pointer';
       });
@@ -286,8 +289,13 @@ export class MapController {
     }
   }
 
-  updateSpots(entries: EvaluatedSpotEntry[], selectedId: string | null): void {
+  updateSpots(
+    entries: EvaluatedSpotEntry[],
+    selectedId: string | null,
+    selectedPoint: { lat: number; lon: number } | null = null
+  ): void {
     this.selectedId = selectedId;
+    this.selectedPoint = selectedPoint;
     const run = () => {
       const lineFeatures: GeoFeature[] = [];
       const bayDotFeatures: GeoFeature[] = [];
@@ -312,9 +320,11 @@ export class MapController {
             },
           });
           if (isSelected || status === 'suspended') {
+            const markerLon = isSelected && this.selectedPoint ? this.selectedPoint.lon : spot.lon;
+            const markerLat = isSelected && this.selectedPoint ? this.selectedPoint.lat : spot.lat;
             pointFeatures.push({
               type: 'Feature',
-              geometry: { type: 'Point', coordinates: [spot.lon, spot.lat] },
+              geometry: { type: 'Point', coordinates: [markerLon, markerLat] },
               properties: {
                 id: spot.id,
                 color,
