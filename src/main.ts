@@ -47,6 +47,7 @@ const state = {
 
 const statusTextEl = document.getElementById('status-text')!;
 const statusSpinnerEl = document.getElementById('status-spinner')!;
+const uncoveredBannerEl = document.getElementById('uncovered-banner')!;
 const searchAreaBtnEl = document.getElementById('search-area-btn') as HTMLButtonElement;
 const searchAreaLabelEl = document.getElementById('search-area-label')!;
 const backdropEl = document.getElementById('sheet-backdrop')!;
@@ -100,6 +101,10 @@ function setStatus(text: string, loading = false): void {
   statusSpinnerEl.classList.toggle('hidden', !loading);
 }
 
+function setUncoveredNotice(show: boolean): void {
+  uncoveredBannerEl.classList.toggle('hidden', !show);
+}
+
 function hideSearchAreaPrompt(): void {
   searchAreaBtnEl.classList.add('hidden');
 }
@@ -107,10 +112,11 @@ function hideSearchAreaPrompt(): void {
 function showSearchAreaPrompt(bbox: BBox): void {
   const matching = findIntersectingAreas(state.areasIndex, bbox);
   const unloaded = matching.filter((a) => !isAreaLoaded(a.id));
-  if (unloaded.length === 1) {
-    searchAreaLabelEl.textContent = `Search ${unloaded[0].name}`;
-  } else if (unloaded.length > 1 && unloaded.length <= 3) {
-    searchAreaLabelEl.textContent = `Search this area (${unloaded.length} boroughs)`;
+  const uniqueNames = Array.from(new Set(unloaded.map((a) => a.name)));
+  if (uniqueNames.length === 1) {
+    searchAreaLabelEl.textContent = `Search ${uniqueNames[0]}`;
+  } else if (uniqueNames.length > 1 && uniqueNames.length <= 3) {
+    searchAreaLabelEl.textContent = `Search this area (${uniqueNames.length} councils)`;
   } else {
     searchAreaLabelEl.textContent = 'Search this area';
   }
@@ -403,6 +409,7 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
   const signal = viewportAbort.signal;
 
   if (zoom < 12.2) {
+    setUncoveredNotice(false);
     setStatus('Zoom in slightly to load street-by-street parking', false);
     recomputeAndRenderMap();
     return;
@@ -410,10 +417,11 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
 
   setStatus('Searching this area…', true);
 
-  const { loadedNow, tooWide } = await loadAreasForBBox(bbox);
+  const { matching, loadedNow, tooWide } = await loadAreasForBBox(bbox);
   if (signal.aborted) return;
 
   if (tooWide) {
+    setUncoveredNotice(false);
     setStatus('Zoom in closer to search street-by-street', false);
     recomputeAndRenderMap();
     return;
@@ -476,12 +484,24 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
     viewStats = countInViewBySource();
   }
 
-  // Only show borough names that actually contributed >= 1 street/spot inside the current viewport
-  const areaNameById = new Map(state.areasIndex.map((a) => [a.id, a.name]));
-  const contributingBoroughs = Array.from(viewStats.counts.entries())
-    .filter(([src]) => src !== 'osm' && src !== 'tfl')
-    .sort((a, b) => b[1] - a[1])
-    .map(([src]) => areaNameById.get(src) || src.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()));
+  // Only show council names that actually contributed >= 1 street/spot inside the current viewport (deduped across sub-tiles)
+  const areaNameById = new Map<string, string>();
+  for (const a of state.areasIndex) {
+    areaNameById.set(a.id, a.name);
+    const baseId = a.id.replace(/-\d+$/, '');
+    if (!areaNameById.has(baseId)) areaNameById.set(baseId, a.name);
+  }
+  const contributingBoroughs = Array.from(
+    new Set(
+      Array.from(viewStats.counts.entries())
+        .filter(([src]) => src !== 'osm' && src !== 'tfl')
+        .sort((a, b) => b[1] - a[1])
+        .map(([src]) => areaNameById.get(src) || src.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()))
+    )
+  );
+
+  const isUncovered = matching.length === 0 && contributingBoroughs.length === 0;
+  setUncoveredNotice(isUncovered);
 
   if (state.activeFilter !== 'all' && viewStats.filtered === 0 && viewStats.total > 0) {
     const label = contributingBoroughs.length > 0 ? contributingBoroughs.slice(0, 2).join(' & ') : 'This area';
@@ -493,9 +513,9 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
   } else if (loadedNow.length > 0 && viewStats.total === 0) {
     setStatus('No street data inside this view · pan slightly or zoom out', false);
   } else if (state.osmSpots.length > 0 && viewStats.total > 0) {
-    setStatus(`UK OSM · ${viewStats.filtered} car parks & EV (no street CPZ here yet)`, false);
+    setStatus(`Car parks & EV only · ${viewStats.filtered} in view`, false);
   } else {
-    setStatus('No CPZ street layer here yet · try nearby borough or zoom in', false);
+    setStatus('No street CPZ pack here yet · zoom in for car parks', false);
   }
 }
 

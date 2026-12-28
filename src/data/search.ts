@@ -167,8 +167,26 @@ export async function searchUkLocation(
     }
   }
 
-  // Include matching quick presets if not already covered
-  for (const preset of QUICK_PLACES) {
+const UK_CITY_PRESETS: SearchResult[] = [
+  { label: 'Portsmouth', sublabel: 'Street-by-Street · Hampshire Coast · PO1', lat: 50.7989, lon: -1.0912, zoom: 15.2 },
+  { label: 'Bristol', sublabel: 'Street-by-Street + RPZ · BS1', lat: 51.4545, lon: -2.5879, zoom: 15.2 },
+  { label: 'Oxford', sublabel: 'Street-by-Street · Oxfordshire · OX1', lat: 51.752, lon: -1.2577, zoom: 15.2 },
+  { label: 'Manchester', sublabel: 'Street-by-Street · M1', lat: 53.4808, lon: -2.2426, zoom: 15.2 },
+  { label: 'Leeds', sublabel: 'Street-by-Street · LS1', lat: 53.7997, lon: -1.5492, zoom: 15.2 },
+  { label: 'Cardiff', sublabel: 'Street-by-Street · Wales · CF10', lat: 51.4816, lon: -3.1791, zoom: 15.2 },
+  { label: 'York', sublabel: 'Street-by-Street · YO1', lat: 53.9591, lon: -1.0815, zoom: 15.2 },
+  { label: 'Newcastle upon Tyne', sublabel: 'Street-by-Street · NE1', lat: 54.9783, lon: -1.6178, zoom: 15.2 },
+  { label: 'Bournemouth', sublabel: 'Street-by-Street · BCP · BH1', lat: 50.7192, lon: -1.8808, zoom: 15.2 },
+  { label: 'Plymouth', sublabel: 'Street-by-Street · PL1', lat: 50.3755, lon: -4.1427, zoom: 15.2 },
+  { label: 'Winchester', sublabel: 'Street-by-Street · Hampshire · SO23', lat: 51.0632, lon: -1.308, zoom: 15.2 },
+  { label: 'Canterbury', sublabel: 'Street-by-Street · Kent · CT1', lat: 51.2802, lon: 1.0789, zoom: 15.2 },
+  { label: 'Guildford', sublabel: 'Street-by-Street · Surrey · GU1', lat: 51.2362, lon: -0.5704, zoom: 15.2 },
+  { label: 'Brighton', sublabel: 'Car Parks & EV · East Sussex · BN1', lat: 50.8225, lon: -0.1372, zoom: 15.0 },
+  { label: 'Edinburgh', sublabel: 'Car Parks & EV · Scotland · EH1', lat: 55.9533, lon: -3.1883, zoom: 15.0 },
+];
+
+  // Include matching quick & UK city presets if not already covered
+  for (const preset of [...QUICK_PLACES, ...UK_CITY_PRESETS]) {
     if (preset.label.toLowerCase().includes(lower) || preset.sublabel.toLowerCase().includes(lower)) {
       results.push(preset);
     }

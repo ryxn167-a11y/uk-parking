@@ -44,6 +44,230 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "bolton-1",
+      "name": "Bolton",
+      "file": "./data/areas/bolton-1.json",
+      "bbox": [
+        53.52988,
+        -2.57184,
+        53.58029,
+        -2.43677
+      ],
+      "streetCount": 935,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bolton-2",
+      "name": "Bolton",
+      "file": "./data/areas/bolton-2.json",
+      "bbox": [
+        53.5763,
+        -2.60608,
+        53.63869,
+        -2.43665
+      ],
+      "streetCount": 935,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bolton-3",
+      "name": "Bolton",
+      "file": "./data/areas/bolton-3.json",
+      "bbox": [
+        53.52836,
+        -2.44062,
+        53.5787,
+        -2.35144
+      ],
+      "streetCount": 935,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bolton-4",
+      "name": "Bolton",
+      "file": "./data/areas/bolton-4.json",
+      "bbox": [
+        53.57471,
+        -2.44054,
+        53.63322,
+        -2.3721
+      ],
+      "streetCount": 936,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bcp-1",
+      "name": "Bournemouth, Christchurch & Poole",
+      "file": "./data/areas/bcp-1.json",
+      "bbox": [
+        50.68152,
+        -2.03556,
+        50.73973,
+        -1.88851
+      ],
+      "streetCount": 901,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bcp-2",
+      "name": "Bournemouth, Christchurch & Poole",
+      "file": "./data/areas/bcp-2.json",
+      "bbox": [
+        50.73574,
+        -2.01387,
+        50.79286,
+        -1.88822
+      ],
+      "streetCount": 901,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bcp-3",
+      "name": "Bournemouth, Christchurch & Poole",
+      "file": "./data/areas/bcp-3.json",
+      "bbox": [
+        50.71366,
+        -1.89219,
+        50.78651,
+        -1.81599
+      ],
+      "streetCount": 901,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bcp-4",
+      "name": "Bournemouth, Christchurch & Poole",
+      "file": "./data/areas/bcp-4.json",
+      "bbox": [
+        50.71692,
+        -1.81998,
+        50.76699,
+        -1.68353
+      ],
+      "streetCount": 902,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-1",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-1.json",
+      "bbox": [
+        53.75308,
+        -1.95845,
+        53.82058,
+        -1.80343
+      ],
+      "streetCount": 938,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-2",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-2.json",
+      "bbox": [
+        53.72743,
+        -1.80741,
+        53.81965,
+        -1.77177
+      ],
+      "streetCount": 939,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-3",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-3.json",
+      "bbox": [
+        53.72665,
+        -1.77576,
+        53.7843,
+        -1.66158
+      ],
+      "streetCount": 939,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-4",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-4.json",
+      "bbox": [
+        53.78037,
+        -1.77559,
+        53.82045,
+        -1.70193
+      ],
+      "streetCount": 939,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-5",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-5.json",
+      "bbox": [
+        53.8172,
+        -2.00013,
+        53.86715,
+        -1.82852
+      ],
+      "streetCount": 938,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-6",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-6.json",
+      "bbox": [
+        53.86316,
+        -1.98098,
+        53.9527,
+        -1.8285
+      ],
+      "streetCount": 939,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-7",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-7.json",
+      "bbox": [
+        53.81662,
+        -1.8323,
+        53.84263,
+        -1.70198
+      ],
+      "streetCount": 939,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bradford-8",
+      "name": "Bradford",
+      "file": "./data/areas/bradford-8.json",
+      "bbox": [
+        53.83868,
+        -1.83246,
+        53.93931,
+        -1.69788
+      ],
+      "streetCount": 939,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "brent",
       "name": "Brent",
       "file": "./data/areas/brent.json",
@@ -55,6 +279,62 @@
       ],
       "streetCount": 1447,
       "cpzCount": 71,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bristol-1",
+      "name": "Bristol",
+      "file": "./data/areas/bristol-1.json",
+      "bbox": [
+        51.39829,
+        -2.63451,
+        51.47091,
+        -2.58489
+      ],
+      "streetCount": 992,
+      "cpzCount": 16,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bristol-2",
+      "name": "Bristol",
+      "file": "./data/areas/bristol-2.json",
+      "bbox": [
+        51.46696,
+        -2.7043,
+        51.51667,
+        -2.58474
+      ],
+      "streetCount": 993,
+      "cpzCount": 6,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bristol-3",
+      "name": "Bristol",
+      "file": "./data/areas/bristol-3.json",
+      "bbox": [
+        51.3982,
+        -2.5887,
+        51.4629,
+        -2.51573
+      ],
+      "streetCount": 993,
+      "cpzCount": 7,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "bristol-4",
+      "name": "Bristol",
+      "file": "./data/areas/bristol-4.json",
+      "bbox": [
+        51.45893,
+        -2.5887,
+        51.50364,
+        -2.50979
+      ],
+      "streetCount": 993,
+      "cpzCount": 7,
       "coverage": "street-cpz"
     },
     {
@@ -72,6 +352,118 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "buckinghamshire-1",
+      "name": "Buckinghamshire",
+      "file": "./data/areas/buckinghamshire-1.json",
+      "bbox": [
+        51.55451,
+        -0.92559,
+        51.70619,
+        -0.69951
+      ],
+      "streetCount": 1612,
+      "cpzCount": 18,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "buckinghamshire-2",
+      "name": "Buckinghamshire",
+      "file": "./data/areas/buckinghamshire-2.json",
+      "bbox": [
+        51.49303,
+        -0.70348,
+        51.70623,
+        -0.48384
+      ],
+      "streetCount": 1612,
+      "cpzCount": 20,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "buckinghamshire-3",
+      "name": "Buckinghamshire",
+      "file": "./data/areas/buckinghamshire-3.json",
+      "bbox": [
+        51.70224,
+        -1.1133,
+        51.8224,
+        -0.56917
+      ],
+      "streetCount": 1612,
+      "cpzCount": 24,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "buckinghamshire-4",
+      "name": "Buckinghamshire",
+      "file": "./data/areas/buckinghamshire-4.json",
+      "bbox": [
+        51.81846,
+        -1.12937,
+        52.06079,
+        -0.55671
+      ],
+      "streetCount": 1613,
+      "cpzCount": 10,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "caerphilly-1",
+      "name": "Caerphilly",
+      "file": "./data/areas/caerphilly-1.json",
+      "bbox": [
+        51.55725,
+        -3.29636,
+        51.65118,
+        -3.07144
+      ],
+      "streetCount": 1211,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "caerphilly-2",
+      "name": "Caerphilly",
+      "file": "./data/areas/caerphilly-2.json",
+      "bbox": [
+        51.64721,
+        -3.30231,
+        51.78366,
+        -3.11643
+      ],
+      "streetCount": 1212,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "calderdale-1",
+      "name": "Calderdale",
+      "file": "./data/areas/calderdale-1.json",
+      "bbox": [
+        53.62965,
+        -2.15752,
+        53.77674,
+        -1.87598
+      ],
+      "streetCount": 1660,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "calderdale-2",
+      "name": "Calderdale",
+      "file": "./data/areas/calderdale-2.json",
+      "bbox": [
+        53.6549,
+        -1.87991,
+        53.76507,
+        -1.73227
+      ],
+      "streetCount": 1661,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "camden",
       "name": "Camden (HD Kerbside)",
       "file": "./data/areas/camden.json",
@@ -84,6 +476,90 @@
       "streetCount": 1600,
       "cpzCount": 53,
       "coverage": "hd-bays"
+    },
+    {
+      "id": "cardiff-1",
+      "name": "Cardiff",
+      "file": "./data/areas/cardiff-1.json",
+      "bbox": [
+        51.45069,
+        -3.33274,
+        51.55086,
+        -3.18806
+      ],
+      "streetCount": 1790,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "cardiff-2",
+      "name": "Cardiff",
+      "file": "./data/areas/cardiff-2.json",
+      "bbox": [
+        51.44635,
+        -3.19203,
+        51.54833,
+        -3.08509
+      ],
+      "streetCount": 1790,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "cheshire-east-1",
+      "name": "Cheshire East",
+      "file": "./data/areas/cheshire-east-1.json",
+      "bbox": [
+        52.9702,
+        -2.70677,
+        53.10781,
+        -2.31568
+      ],
+      "streetCount": 1485,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "cheshire-east-2",
+      "name": "Cheshire East",
+      "file": "./data/areas/cheshire-east-2.json",
+      "bbox": [
+        53.10387,
+        -2.66724,
+        53.38139,
+        -2.31617
+      ],
+      "streetCount": 1486,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "cheshire-east-3",
+      "name": "Cheshire East",
+      "file": "./data/areas/cheshire-east-3.json",
+      "bbox": [
+        53.08633,
+        -2.31942,
+        53.26718,
+        -2.02543
+      ],
+      "streetCount": 1485,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "cheshire-east-4",
+      "name": "Cheshire East",
+      "file": "./data/areas/cheshire-east-4.json",
+      "bbox": [
+        53.2632,
+        -2.3165,
+        53.36648,
+        -2.0098
+      ],
+      "streetCount": 1486,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
     },
     {
       "id": "city-of-london",
@@ -114,6 +590,146 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "cumberland-1",
+      "name": "Cumberland",
+      "file": "./data/areas/cumberland-1.json",
+      "bbox": [
+        54.19343,
+        -3.60713,
+        54.69152,
+        -3.04597
+      ],
+      "streetCount": 1663,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "cumberland-2",
+      "name": "Cumberland",
+      "file": "./data/areas/cumberland-2.json",
+      "bbox": [
+        54.6878,
+        -3.52171,
+        55.06881,
+        -2.57286
+      ],
+      "streetCount": 1663,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-1",
+      "name": "Devon",
+      "file": "./data/areas/devon-1.json",
+      "bbox": [
+        50.21512,
+        -4.1993,
+        50.48206,
+        -3.59149
+      ],
+      "streetCount": 1394,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-2",
+      "name": "Devon",
+      "file": "./data/areas/devon-2.json",
+      "bbox": [
+        50.47817,
+        -4.32401,
+        50.71144,
+        -3.59133
+      ],
+      "streetCount": 1394,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-3",
+      "name": "Devon",
+      "file": "./data/areas/devon-3.json",
+      "bbox": [
+        50.33534,
+        -3.59532,
+        50.63945,
+        -3.31227
+      ],
+      "streetCount": 1394,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-4",
+      "name": "Devon",
+      "file": "./data/areas/devon-4.json",
+      "bbox": [
+        50.63552,
+        -3.58958,
+        50.7179,
+        -3.00224
+      ],
+      "streetCount": 1395,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-5",
+      "name": "Devon",
+      "file": "./data/areas/devon-5.json",
+      "bbox": [
+        50.73258,
+        -4.51173,
+        51.21282,
+        -4.06648
+      ],
+      "streetCount": 1394,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-6",
+      "name": "Devon",
+      "file": "./data/areas/devon-6.json",
+      "bbox": [
+        50.71392,
+        -4.06981,
+        51.2338,
+        -3.54422
+      ],
+      "streetCount": 1395,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-7",
+      "name": "Devon",
+      "file": "./data/areas/devon-7.json",
+      "bbox": [
+        50.71391,
+        -3.54802,
+        51.01536,
+        -3.45795
+      ],
+      "streetCount": 1394,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "devon-8",
+      "name": "Devon",
+      "file": "./data/areas/devon-8.json",
+      "bbox": [
+        50.71401,
+        -3.46195,
+        51.00793,
+        -2.92953
+      ],
+      "streetCount": 1395,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "ealing",
       "name": "Ealing",
       "file": "./data/areas/ealing.json",
@@ -124,6 +740,62 @@
         -0.2452
       ],
       "streetCount": 1867,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "east-riding-1",
+      "name": "East Riding",
+      "file": "./data/areas/east-riding-1.json",
+      "bbox": [
+        53.66563,
+        -1.07768,
+        53.76728,
+        -0.43317
+      ],
+      "streetCount": 1320,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "east-riding-2",
+      "name": "East Riding",
+      "file": "./data/areas/east-riding-2.json",
+      "bbox": [
+        53.76337,
+        -0.93457,
+        54.09114,
+        -0.43322
+      ],
+      "streetCount": 1320,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "east-riding-3",
+      "name": "East Riding",
+      "file": "./data/areas/east-riding-3.json",
+      "bbox": [
+        53.64728,
+        -0.43716,
+        53.84556,
+        0.11974
+      ],
+      "streetCount": 1320,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "east-riding-4",
+      "name": "East Riding",
+      "file": "./data/areas/east-riding-4.json",
+      "bbox": [
+        53.84169,
+        -0.43717,
+        54.14681,
+        -0.08286
+      ],
+      "streetCount": 1320,
       "cpzCount": 0,
       "coverage": "street-cpz"
     },
@@ -139,6 +811,118 @@
       ],
       "streetCount": 1941,
       "cpzCount": 25,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-1",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-1.json",
+      "bbox": [
+        51.60792,
+        -2.67513,
+        51.8216,
+        -2.35087
+      ],
+      "streetCount": 1013,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-2",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-2.json",
+      "bbox": [
+        51.58331,
+        -2.35481,
+        51.8218,
+        -2.18795
+      ],
+      "streetCount": 1013,
+      "cpzCount": 3,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-3",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-3.json",
+      "bbox": [
+        51.81787,
+        -2.62692,
+        52.00667,
+        -2.23902
+      ],
+      "streetCount": 1013,
+      "cpzCount": 5,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-4",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-4.json",
+      "bbox": [
+        51.82609,
+        -2.24295,
+        51.95839,
+        -2.188
+      ],
+      "streetCount": 1014,
+      "cpzCount": 4,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-5",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-5.json",
+      "bbox": [
+        51.60163,
+        -2.1919,
+        51.89452,
+        -2.08197
+      ],
+      "streetCount": 1013,
+      "cpzCount": 4,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-6",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-6.json",
+      "bbox": [
+        51.64073,
+        -2.08592,
+        51.89453,
+        -1.67507
+      ],
+      "streetCount": 1014,
+      "cpzCount": 14,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-7",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-7.json",
+      "bbox": [
+        51.89055,
+        -2.19178,
+        52.03568,
+        -2.06947
+      ],
+      "streetCount": 1013,
+      "cpzCount": 12,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "gloucestershire-8",
+      "name": "Gloucestershire",
+      "file": "./data/areas/gloucestershire-8.json",
+      "bbox": [
+        51.89053,
+        -2.07346,
+        52.09822,
+        -1.63323
+      ],
+      "streetCount": 1014,
+      "cpzCount": 6,
       "coverage": "street-cpz"
     },
     {
@@ -170,6 +954,20 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "halton",
+      "name": "Halton",
+      "file": "./data/areas/halton.json",
+      "bbox": [
+        53.30624,
+        -2.82159,
+        53.39843,
+        -2.60984
+      ],
+      "streetCount": 1718,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "hammersmith-fulham",
       "name": "Hammersmith & Fulham",
       "file": "./data/areas/hammersmith-fulham.json",
@@ -181,6 +979,230 @@
       ],
       "streetCount": 878,
       "cpzCount": 33,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-1",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-1.json",
+      "bbox": [
+        50.71825,
+        -1.84977,
+        50.932,
+        -1.56109
+      ],
+      "streetCount": 1249,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-10",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-10.json",
+      "bbox": [
+        50.77566,
+        -1.04646,
+        50.88174,
+        -0.92983
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-11",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-11.json",
+      "bbox": [
+        50.8778,
+        -1.19188,
+        51.15874,
+        -0.99105
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-12",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-12.json",
+      "bbox": [
+        50.87965,
+        -0.99501,
+        51.15877,
+        -0.74436
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-13",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-13.json",
+      "bbox": [
+        51.15483,
+        -1.19167,
+        51.27276,
+        -0.94467
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-14",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-14.json",
+      "bbox": [
+        51.26882,
+        -1.18786,
+        51.37586,
+        -0.94415
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-15",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-15.json",
+      "bbox": [
+        51.1587,
+        -0.948,
+        51.28739,
+        -0.73059
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-16",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-16.json",
+      "bbox": [
+        51.28345,
+        -0.9465,
+        51.3571,
+        -0.73538
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-2",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-2.json",
+      "bbox": [
+        50.74365,
+        -1.56488,
+        50.93195,
+        -1.3888
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-3",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-3.json",
+      "bbox": [
+        50.79237,
+        -1.39276,
+        50.8655,
+        -1.18802
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-4",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-4.json",
+      "bbox": [
+        50.8615,
+        -1.35871,
+        50.9321,
+        -1.18822
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-5",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-5.json",
+      "bbox": [
+        50.92811,
+        -1.91153,
+        51.02795,
+        -1.37111
+      ],
+      "streetCount": 1249,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-6",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-6.json",
+      "bbox": [
+        51.02404,
+        -1.68029,
+        51.37056,
+        -1.37127
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-7",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-7.json",
+      "bbox": [
+        50.92814,
+        -1.37511,
+        51.04788,
+        -1.18914
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-8",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-8.json",
+      "bbox": [
+        51.04402,
+        -1.37427,
+        51.36866,
+        -1.18836
+      ],
+      "streetCount": 1250,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hampshire-9",
+      "name": "Hampshire",
+      "file": "./data/areas/hampshire-9.json",
+      "bbox": [
+        50.77796,
+        -1.19189,
+        50.88171,
+        -1.04251
+      ],
+      "streetCount": 1249,
+      "cpzCount": 0,
       "coverage": "street-cpz"
     },
     {
@@ -226,6 +1248,146 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "herefordshire-1",
+      "name": "Herefordshire",
+      "file": "./data/areas/herefordshire-1.json",
+      "bbox": [
+        51.85124,
+        -2.99735,
+        52.05868,
+        -2.41737
+      ],
+      "streetCount": 990,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "herefordshire-2",
+      "name": "Herefordshire",
+      "file": "./data/areas/herefordshire-2.json",
+      "bbox": [
+        52.05478,
+        -3.12492,
+        52.36891,
+        -2.33707
+      ],
+      "streetCount": 991,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-1",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-1.json",
+      "bbox": [
+        51.6111,
+        -0.54455,
+        51.7443,
+        -0.39302
+      ],
+      "streetCount": 1415,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-2",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-2.json",
+      "bbox": [
+        51.61402,
+        -0.39701,
+        51.74431,
+        -0.26311
+      ],
+      "streetCount": 1415,
+      "cpzCount": 15,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-3",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-3.json",
+      "bbox": [
+        51.74032,
+        -0.70993,
+        51.96827,
+        -0.38754
+      ],
+      "streetCount": 1415,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-4",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-4.json",
+      "bbox": [
+        51.74036,
+        -0.38957,
+        52.00366,
+        -0.26315
+      ],
+      "streetCount": 1415,
+      "cpzCount": 49,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-5",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-5.json",
+      "bbox": [
+        51.6407,
+        -0.26703,
+        51.8232,
+        -0.08574
+      ],
+      "streetCount": 1415,
+      "cpzCount": 7,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-6",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-6.json",
+      "bbox": [
+        51.68077,
+        -0.08969,
+        51.82285,
+        0.15876
+      ],
+      "streetCount": 1415,
+      "cpzCount": 3,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-7",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-7.json",
+      "bbox": [
+        51.81924,
+        -0.26688,
+        52.05235,
+        -0.16148
+      ],
+      "streetCount": 1415,
+      "cpzCount": 9,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hertfordshire-8",
+      "name": "Hertfordshire",
+      "file": "./data/areas/hertfordshire-8.json",
+      "bbox": [
+        51.81924,
+        -0.16546,
+        52.06492,
+        0.18879
+      ],
+      "streetCount": 1415,
+      "cpzCount": 11,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "hillingdon",
       "name": "Hillingdon",
       "file": "./data/areas/hillingdon.json",
@@ -250,6 +1412,34 @@
         -0.2434
       ],
       "streetCount": 1500,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hull-1",
+      "name": "Hull",
+      "file": "./data/areas/hull-1.json",
+      "bbox": [
+        53.72027,
+        -0.42392,
+        53.81226,
+        -0.34111
+      ],
+      "streetCount": 1224,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "hull-2",
+      "name": "Hull",
+      "file": "./data/areas/hull-2.json",
+      "bbox": [
+        53.736,
+        -0.3451,
+        53.81326,
+        -0.24708
+      ],
+      "streetCount": 1224,
       "cpzCount": 0,
       "coverage": "street-cpz"
     },
@@ -282,6 +1472,230 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "kent-1",
+      "name": "Kent",
+      "file": "./data/areas/kent-1.json",
+      "bbox": [
+        51.11231,
+        0.04825,
+        51.28667,
+        0.27057
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-10",
+      "name": "Kent",
+      "file": "./data/areas/kent-10.json",
+      "bbox": [
+        51.13344,
+        0.74453,
+        51.27569,
+        1.10249
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-11",
+      "name": "Kent",
+      "file": "./data/areas/kent-11.json",
+      "bbox": [
+        51.0693,
+        1.10049,
+        51.14422,
+        1.33277
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-12",
+      "name": "Kent",
+      "file": "./data/areas/kent-12.json",
+      "bbox": [
+        51.14028,
+        1.10004,
+        51.27572,
+        1.40682
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-13",
+      "name": "Kent",
+      "file": "./data/areas/kent-13.json",
+      "bbox": [
+        51.27236,
+        0.74401,
+        51.44378,
+        1.02034
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-14",
+      "name": "Kent",
+      "file": "./data/areas/kent-14.json",
+      "bbox": [
+        51.27173,
+        1.01649,
+        51.37442,
+        1.12774
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-15",
+      "name": "Kent",
+      "file": "./data/areas/kent-15.json",
+      "bbox": [
+        51.27177,
+        1.12378,
+        51.39289,
+        1.38713
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-16",
+      "name": "Kent",
+      "file": "./data/areas/kent-16.json",
+      "bbox": [
+        51.32584,
+        1.38318,
+        51.39385,
+        1.44981
+      ],
+      "streetCount": 1084,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-2",
+      "name": "Kent",
+      "file": "./data/areas/kent-2.json",
+      "bbox": [
+        51.08882,
+        0.26657,
+        51.28609,
+        0.4186
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-3",
+      "name": "Kent",
+      "file": "./data/areas/kent-3.json",
+      "bbox": [
+        51.0076,
+        0.41541,
+        51.24637,
+        0.74667
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-4",
+      "name": "Kent",
+      "file": "./data/areas/kent-4.json",
+      "bbox": [
+        51.24243,
+        0.41472,
+        51.28661,
+        0.74352
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-5",
+      "name": "Kent",
+      "file": "./data/areas/kent-5.json",
+      "bbox": [
+        51.28267,
+        0.05485,
+        51.46628,
+        0.24019
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-6",
+      "name": "Kent",
+      "file": "./data/areas/kent-6.json",
+      "bbox": [
+        51.28319,
+        0.2362,
+        51.46336,
+        0.35417
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-7",
+      "name": "Kent",
+      "file": "./data/areas/kent-7.json",
+      "bbox": [
+        51.2829,
+        0.35018,
+        51.44758,
+        0.45377
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-8",
+      "name": "Kent",
+      "file": "./data/areas/kent-8.json",
+      "bbox": [
+        51.28267,
+        0.4502,
+        51.44213,
+        0.74799
+      ],
+      "streetCount": 1084,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "kent-9",
+      "name": "Kent",
+      "file": "./data/areas/kent-9.json",
+      "bbox": [
+        50.9166,
+        0.74591,
+        51.1374,
+        1.10104
+      ],
+      "streetCount": 1083,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "kingston",
       "name": "Kingston upon Thames",
       "file": "./data/areas/kingston.json",
@@ -310,6 +1724,482 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "lancashire-1",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-1.json",
+      "bbox": [
+        53.51471,
+        -3.04743,
+        53.73018,
+        -2.77045
+      ],
+      "streetCount": 1136,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-10",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-10.json",
+      "bbox": [
+        53.77658,
+        -2.98653,
+        53.9164,
+        -2.7262
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-11",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-11.json",
+      "bbox": [
+        53.91246,
+        -3.04702,
+        54.05665,
+        -2.73151
+      ],
+      "streetCount": 1136,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-12",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-12.json",
+      "bbox": [
+        54.05278,
+        -2.89465,
+        54.18135,
+        -2.72743
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-13",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-13.json",
+      "bbox": [
+        53.77657,
+        -2.72976,
+        53.82427,
+        -2.30351
+      ],
+      "streetCount": 1136,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-14",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-14.json",
+      "bbox": [
+        53.77664,
+        -2.30746,
+        53.82438,
+        -2.17575
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-15",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-15.json",
+      "bbox": [
+        53.82049,
+        -2.68215,
+        53.85803,
+        -2.12596
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-16",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-16.json",
+      "bbox": [
+        53.85409,
+        -2.72978,
+        54.19278,
+        -2.11531
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-2",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-2.json",
+      "bbox": [
+        53.51589,
+        -2.77441,
+        53.73032,
+        -2.67574
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-3",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-3.json",
+      "bbox": [
+        53.72642,
+        -3.055,
+        53.78057,
+        -2.74288
+      ],
+      "streetCount": 1136,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-4",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-4.json",
+      "bbox": [
+        53.72632,
+        -2.74684,
+        53.78055,
+        -2.67553
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-5",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-5.json",
+      "bbox": [
+        53.59395,
+        -2.67947,
+        53.68331,
+        -2.557
+      ],
+      "streetCount": 1136,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-6",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-6.json",
+      "bbox": [
+        53.67938,
+        -2.67942,
+        53.78054,
+        -2.40638
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-7",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-7.json",
+      "bbox": [
+        53.65647,
+        -2.4103,
+        53.78057,
+        -2.3158
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-8",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-8.json",
+      "bbox": [
+        53.63807,
+        -2.31977,
+        53.7803,
+        -2.16239
+      ],
+      "streetCount": 1137,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "lancashire-9",
+      "name": "Lancashire",
+      "file": "./data/areas/lancashire-9.json",
+      "bbox": [
+        53.77738,
+        -3.05091,
+        53.91639,
+        -2.98266
+      ],
+      "streetCount": 1136,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-1",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-1.json",
+      "bbox": [
+        53.71237,
+        -1.71257,
+        53.79085,
+        -1.55627
+      ],
+      "streetCount": 1401,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-2",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-2.json",
+      "bbox": [
+        53.78685,
+        -1.70945,
+        53.8123,
+        -1.55622
+      ],
+      "streetCount": 1402,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-3",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-3.json",
+      "bbox": [
+        53.80832,
+        -1.7793,
+        53.91912,
+        -1.62599
+      ],
+      "streetCount": 1401,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-4",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-4.json",
+      "bbox": [
+        53.8083,
+        -1.62989,
+        53.90521,
+        -1.55624
+      ],
+      "streetCount": 1402,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-5",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-5.json",
+      "bbox": [
+        53.71462,
+        -1.56016,
+        53.80767,
+        -1.49178
+      ],
+      "streetCount": 1401,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-6",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-6.json",
+      "bbox": [
+        53.72528,
+        -1.49578,
+        53.80767,
+        -1.30658
+      ],
+      "streetCount": 1402,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-7",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-7.json",
+      "bbox": [
+        53.80369,
+        -1.5602,
+        53.90622,
+        -1.49395
+      ],
+      "streetCount": 1402,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leeds-8",
+      "name": "Leeds",
+      "file": "./data/areas/leeds-8.json",
+      "bbox": [
+        53.80374,
+        -1.49769,
+        53.94387,
+        -1.32414
+      ],
+      "streetCount": 1402,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicester-1",
+      "name": "Leicester",
+      "file": "./data/areas/leicester-1.json",
+      "bbox": [
+        52.58009,
+        -1.20506,
+        52.63959,
+        -1.04579
+      ],
+      "streetCount": 1351,
+      "cpzCount": 11,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicester-2",
+      "name": "Leicester",
+      "file": "./data/areas/leicester-2.json",
+      "bbox": [
+        52.63559,
+        -1.20128,
+        52.68798,
+        -1.04609
+      ],
+      "streetCount": 1352,
+      "cpzCount": 6,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-1",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-1.json",
+      "bbox": [
+        52.41057,
+        -1.44627,
+        52.55908,
+        -1.19188
+      ],
+      "streetCount": 1238,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-2",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-2.json",
+      "bbox": [
+        52.5551,
+        -1.5531,
+        52.65269,
+        -1.19193
+      ],
+      "streetCount": 1239,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-3",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-3.json",
+      "bbox": [
+        52.39355,
+        -1.19587,
+        52.65283,
+        -1.08121
+      ],
+      "streetCount": 1238,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-4",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-4.json",
+      "bbox": [
+        52.44547,
+        -1.08517,
+        52.65212,
+        -0.74735
+      ],
+      "streetCount": 1239,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-5",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-5.json",
+      "bbox": [
+        52.64888,
+        -1.56216,
+        52.74817,
+        -1.2072
+      ],
+      "streetCount": 1238,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-6",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-6.json",
+      "bbox": [
+        52.74423,
+        -1.5593,
+        52.86646,
+        -1.20696
+      ],
+      "streetCount": 1239,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-7",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-7.json",
+      "bbox": [
+        52.64909,
+        -1.21092,
+        52.80996,
+        -1.09043
+      ],
+      "streetCount": 1239,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "leicestershire-8",
+      "name": "Leicestershire",
+      "file": "./data/areas/leicestershire-8.json",
+      "bbox": [
+        52.64899,
+        -1.09442,
+        52.9571,
+        -0.68238
+      ],
+      "streetCount": 1239,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "lewisham",
       "name": "Lewisham",
       "file": "./data/areas/lewisham.json",
@@ -320,6 +2210,62 @@
         0.039
       ],
       "streetCount": 1507,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "manchester-1",
+      "name": "Manchester",
+      "file": "./data/areas/manchester-1.json",
+      "bbox": [
+        53.35896,
+        -2.32142,
+        53.46307,
+        -2.23662
+      ],
+      "streetCount": 1469,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "manchester-2",
+      "name": "Manchester",
+      "file": "./data/areas/manchester-2.json",
+      "bbox": [
+        53.36651,
+        -2.24056,
+        53.46336,
+        -2.14842
+      ],
+      "streetCount": 1469,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "manchester-3",
+      "name": "Manchester",
+      "file": "./data/areas/manchester-3.json",
+      "bbox": [
+        53.45937,
+        -2.26736,
+        53.49357,
+        -2.14803
+      ],
+      "streetCount": 1469,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "manchester-4",
+      "name": "Manchester",
+      "file": "./data/areas/manchester-4.json",
+      "bbox": [
+        53.48962,
+        -2.26696,
+        53.54177,
+        -2.15395
+      ],
+      "streetCount": 1469,
       "cpzCount": 0,
       "coverage": "street-cpz"
     },
@@ -338,6 +2284,34 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "newcastle-1",
+      "name": "Newcastle upon Tyne",
+      "file": "./data/areas/newcastle-1.json",
+      "bbox": [
+        54.96122,
+        -1.76948,
+        55.05806,
+        -1.64236
+      ],
+      "streetCount": 1563,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "newcastle-2",
+      "name": "Newcastle upon Tyne",
+      "file": "./data/areas/newcastle-2.json",
+      "bbox": [
+        54.95973,
+        -1.64628,
+        55.0526,
+        -1.53404
+      ],
+      "streetCount": 1564,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "newham",
       "name": "Newham",
       "file": "./data/areas/newham.json",
@@ -349,6 +2323,314 @@
       ],
       "streetCount": 1764,
       "cpzCount": 41,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "newport-1",
+      "name": "Newport",
+      "file": "./data/areas/newport-1.json",
+      "bbox": [
+        51.51365,
+        -3.12211,
+        51.62313,
+        -2.99151
+      ],
+      "streetCount": 1017,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "newport-2",
+      "name": "Newport",
+      "file": "./data/areas/newport-2.json",
+      "bbox": [
+        51.54382,
+        -2.99545,
+        51.62766,
+        -2.81431
+      ],
+      "streetCount": 1017,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-1",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-1.json",
+      "bbox": [
+        51.98822,
+        -1.30115,
+        52.22667,
+        -0.91017
+      ],
+      "streetCount": 1205,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-2",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-2.json",
+      "bbox": [
+        52.22269,
+        -1.24613,
+        52.28358,
+        -0.91016
+      ],
+      "streetCount": 1205,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-3",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-3.json",
+      "bbox": [
+        52.04573,
+        -0.91407,
+        52.25216,
+        -0.66741
+      ],
+      "streetCount": 1205,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-4",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-4.json",
+      "bbox": [
+        52.24819,
+        -0.91409,
+        52.28365,
+        -0.53544
+      ],
+      "streetCount": 1206,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-5",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-5.json",
+      "bbox": [
+        52.27966,
+        -1.24829,
+        52.52509,
+        -0.74168
+      ],
+      "streetCount": 1205,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-6",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-6.json",
+      "bbox": [
+        52.28212,
+        -0.74561,
+        52.52017,
+        -0.70163
+      ],
+      "streetCount": 1206,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-7",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-7.json",
+      "bbox": [
+        52.27969,
+        -0.70554,
+        52.3663,
+        -0.4765
+      ],
+      "streetCount": 1205,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "northamptonshire-8",
+      "name": "Northamptonshire",
+      "file": "./data/areas/northamptonshire-8.json",
+      "bbox": [
+        52.36234,
+        -0.70553,
+        52.641,
+        -0.40005
+      ],
+      "streetCount": 1206,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-1",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-1.json",
+      "bbox": [
+        51.55482,
+        -1.67211,
+        51.74958,
+        -1.32951
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-2",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-2.json",
+      "bbox": [
+        51.56388,
+        -1.33325,
+        51.74974,
+        -1.24268
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-3",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-3.json",
+      "bbox": [
+        51.4779,
+        -1.2466,
+        51.6421,
+        -0.87916
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-4",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-4.json",
+      "bbox": [
+        51.63881,
+        -1.24664,
+        51.74987,
+        -0.89623
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-5",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-5.json",
+      "bbox": [
+        51.7459,
+        -1.6587,
+        51.87759,
+        -1.32328
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-6",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-6.json",
+      "bbox": [
+        51.8738,
+        -1.66157,
+        52.15013,
+        -1.32164
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-7",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-7.json",
+      "bbox": [
+        51.74589,
+        -1.32376,
+        51.82714,
+        -0.95982
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "oxfordshire-8",
+      "name": "Oxfordshire",
+      "file": "./data/areas/oxfordshire-8.json",
+      "bbox": [
+        51.82315,
+        -1.32554,
+        52.1205,
+        -1.06882
+      ],
+      "streetCount": 1143,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "pembrokeshire",
+      "name": "Pembrokeshire",
+      "file": "./data/areas/pembrokeshire.json",
+      "bbox": [
+        51.61169,
+        -5.27382,
+        52.09157,
+        -4.61166
+      ],
+      "streetCount": 1568,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "plymouth-1",
+      "name": "Plymouth",
+      "file": "./data/areas/plymouth-1.json",
+      "bbox": [
+        50.35911,
+        -4.20222,
+        50.43803,
+        -4.12672
+      ],
+      "streetCount": 1446,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "plymouth-2",
+      "name": "Plymouth",
+      "file": "./data/areas/plymouth-2.json",
+      "bbox": [
+        50.34563,
+        -4.1307,
+        50.44334,
+        -4.0192
+      ],
+      "streetCount": 1446,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "portsmouth",
+      "name": "Portsmouth",
+      "file": "./data/areas/portsmouth.json",
+      "bbox": [
+        50.7773,
+        -1.11889,
+        50.85848,
+        -1.02149
+      ],
+      "streetCount": 1491,
+      "cpzCount": 0,
       "coverage": "street-cpz"
     },
     {
@@ -380,6 +2662,188 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "sandwell-1",
+      "name": "Sandwell",
+      "file": "./data/areas/sandwell-1.json",
+      "bbox": [
+        52.46021,
+        -2.09647,
+        52.51866,
+        -1.94068
+      ],
+      "streetCount": 1517,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sandwell-2",
+      "name": "Sandwell",
+      "file": "./data/areas/sandwell-2.json",
+      "bbox": [
+        52.51473,
+        -2.08115,
+        52.56984,
+        -1.91977
+      ],
+      "streetCount": 1518,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sefton-1",
+      "name": "Sefton",
+      "file": "./data/areas/sefton-1.json",
+      "bbox": [
+        53.43884,
+        -3.05663,
+        53.50787,
+        -2.90439
+      ],
+      "streetCount": 1466,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sefton-2",
+      "name": "Sefton",
+      "file": "./data/areas/sefton-2.json",
+      "bbox": [
+        53.5039,
+        -3.09111,
+        53.68071,
+        -2.89732
+      ],
+      "streetCount": 1466,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-1",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-1.json",
+      "bbox": [
+        50.90437,
+        -3.5546,
+        51.08647,
+        -3.10234
+      ],
+      "streetCount": 947,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-2",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-2.json",
+      "bbox": [
+        50.83826,
+        -3.10625,
+        51.09385,
+        -2.93202
+      ],
+      "streetCount": 948,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-3",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-3.json",
+      "bbox": [
+        51.09017,
+        -3.65121,
+        51.30679,
+        -3.00178
+      ],
+      "streetCount": 948,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-4",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-4.json",
+      "bbox": [
+        51.1007,
+        -3.00575,
+        51.30142,
+        -2.93093
+      ],
+      "streetCount": 948,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-5",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-5.json",
+      "bbox": [
+        50.8453,
+        -2.93399,
+        51.1107,
+        -2.67653
+      ],
+      "streetCount": 947,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-6",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-6.json",
+      "bbox": [
+        50.90675,
+        -2.68051,
+        51.11079,
+        -2.3275
+      ],
+      "streetCount": 948,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-7",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-7.json",
+      "bbox": [
+        51.10694,
+        -2.93486,
+        51.32307,
+        -2.64881
+      ],
+      "streetCount": 948,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "somerset-8",
+      "name": "Somerset",
+      "file": "./data/areas/somerset-8.json",
+      "bbox": [
+        51.10754,
+        -2.65271,
+        51.30753,
+        -2.27181
+      ],
+      "streetCount": 948,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "southend",
+      "name": "Southend-on-Sea",
+      "file": "./data/areas/southend.json",
+      "bbox": [
+        51.52232,
+        0.62336,
+        51.57759,
+        0.804
+      ],
+      "streetCount": 1273,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "southwark",
       "name": "Southwark",
       "file": "./data/areas/southwark.json",
@@ -394,6 +2858,230 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "stockton-1",
+      "name": "Stockton-on-Tees",
+      "file": "./data/areas/stockton-1.json",
+      "bbox": [
+        54.50142,
+        -1.42023,
+        54.58243,
+        -1.28613
+      ],
+      "streetCount": 1070,
+      "cpzCount": 6,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "stockton-2",
+      "name": "Stockton-on-Tees",
+      "file": "./data/areas/stockton-2.json",
+      "bbox": [
+        54.57843,
+        -1.43008,
+        54.64509,
+        -1.22438
+      ],
+      "streetCount": 1070,
+      "cpzCount": 1,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "stoke-1",
+      "name": "Stoke-on-Trent",
+      "file": "./data/areas/stoke-1.json",
+      "bbox": [
+        52.95056,
+        -2.21664,
+        53.01512,
+        -2.08166
+      ],
+      "streetCount": 1712,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "stoke-2",
+      "name": "Stoke-on-Trent",
+      "file": "./data/areas/stoke-2.json",
+      "bbox": [
+        53.01117,
+        -2.23083,
+        53.09136,
+        -2.11837
+      ],
+      "streetCount": 1713,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sunderland-1",
+      "name": "Sunderland",
+      "file": "./data/areas/sunderland-1.json",
+      "bbox": [
+        54.80589,
+        -1.56309,
+        54.89331,
+        -1.43833
+      ],
+      "streetCount": 911,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sunderland-2",
+      "name": "Sunderland",
+      "file": "./data/areas/sunderland-2.json",
+      "bbox": [
+        54.80113,
+        -1.4422,
+        54.89333,
+        -1.35501
+      ],
+      "streetCount": 911,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sunderland-3",
+      "name": "Sunderland",
+      "file": "./data/areas/sunderland-3.json",
+      "bbox": [
+        54.88934,
+        -1.55922,
+        54.9335,
+        -1.41086
+      ],
+      "streetCount": 911,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "sunderland-4",
+      "name": "Sunderland",
+      "file": "./data/areas/sunderland-4.json",
+      "bbox": [
+        54.88933,
+        -1.41463,
+        54.94607,
+        -1.36167
+      ],
+      "streetCount": 912,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-1",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-1.json",
+      "bbox": [
+        51.07743,
+        -0.83048,
+        51.23742,
+        -0.46953
+      ],
+      "streetCount": 1592,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-2",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-2.json",
+      "bbox": [
+        51.23345,
+        -0.81004,
+        51.31188,
+        -0.47809
+      ],
+      "streetCount": 1593,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-3",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-3.json",
+      "bbox": [
+        51.30796,
+        -0.76553,
+        51.44345,
+        -0.56436
+      ],
+      "streetCount": 1592,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-4",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-4.json",
+      "bbox": [
+        51.30806,
+        -0.56826,
+        51.46726,
+        -0.46952
+      ],
+      "streetCount": 1593,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-5",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-5.json",
+      "bbox": [
+        51.10207,
+        -0.47348,
+        51.31298,
+        -0.18783
+      ],
+      "streetCount": 1592,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-6",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-6.json",
+      "bbox": [
+        51.13586,
+        -0.19181,
+        51.31302,
+        0.0432
+      ],
+      "streetCount": 1593,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-7",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-7.json",
+      "bbox": [
+        51.30965,
+        -0.47352,
+        51.45943,
+        -0.36673
+      ],
+      "streetCount": 1593,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "surrey-8",
+      "name": "Surrey",
+      "file": "./data/areas/surrey-8.json",
+      "bbox": [
+        51.30903,
+        -0.37064,
+        51.41202,
+        -0.02576
+      ],
+      "streetCount": 1593,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "sutton",
       "name": "Sutton",
       "file": "./data/areas/sutton.json",
@@ -405,6 +3093,48 @@
       ],
       "streetCount": 1407,
       "cpzCount": 10,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "swindon-1",
+      "name": "Swindon",
+      "file": "./data/areas/swindon-1.json",
+      "bbox": [
+        51.49464,
+        -1.85145,
+        51.56948,
+        -1.61368
+      ],
+      "streetCount": 1375,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "swindon-2",
+      "name": "Swindon",
+      "file": "./data/areas/swindon-2.json",
+      "bbox": [
+        51.56549,
+        -1.85042,
+        51.66879,
+        -1.7004
+      ],
+      "streetCount": 1376,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "thurrock",
+      "name": "Thurrock",
+      "file": "./data/areas/thurrock.json",
+      "bbox": [
+        51.45647,
+        0.22701,
+        51.55604,
+        0.47861
+      ],
+      "streetCount": 1458,
+      "cpzCount": 0,
       "coverage": "street-cpz"
     },
     {
@@ -450,6 +3180,118 @@
       "coverage": "street-cpz"
     },
     {
+      "id": "warwickshire-1",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-1.json",
+      "bbox": [
+        51.96813,
+        -1.92325,
+        52.20329,
+        -1.57658
+      ],
+      "streetCount": 955,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "warwickshire-2",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-2.json",
+      "bbox": [
+        52.19931,
+        -1.92353,
+        52.34403,
+        -1.57637
+      ],
+      "streetCount": 956,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "warwickshire-3",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-3.json",
+      "bbox": [
+        51.98591,
+        -1.58,
+        52.27804,
+        -1.24439
+      ],
+      "streetCount": 956,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "warwickshire-4",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-4.json",
+      "bbox": [
+        52.27404,
+        -1.58031,
+        52.34432,
+        -1.23241
+      ],
+      "streetCount": 956,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "warwickshire-5",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-5.json",
+      "bbox": [
+        52.34035,
+        -1.87422,
+        52.51829,
+        -1.46562
+      ],
+      "streetCount": 955,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "warwickshire-6",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-6.json",
+      "bbox": [
+        52.51429,
+        -1.78959,
+        52.67954,
+        -1.46564
+      ],
+      "streetCount": 956,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "warwickshire-7",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-7.json",
+      "bbox": [
+        52.34035,
+        -1.46942,
+        52.38506,
+        -1.17931
+      ],
+      "streetCount": 956,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "warwickshire-8",
+      "name": "Warwickshire",
+      "file": "./data/areas/warwickshire-8.json",
+      "bbox": [
+        52.3811,
+        -1.46962,
+        52.54896,
+        -1.21451
+      ],
+      "streetCount": 956,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
       "id": "westminster",
       "name": "Westminster",
       "file": "./data/areas/westminster.json",
@@ -462,6 +3304,62 @@
       "streetCount": 1344,
       "cpzCount": 0,
       "coverage": "borough-cpz"
+    },
+    {
+      "id": "wokingham-1",
+      "name": "Wokingham",
+      "file": "./data/areas/wokingham-1.json",
+      "bbox": [
+        51.3551,
+        -0.99723,
+        51.42445,
+        -0.7884
+      ],
+      "streetCount": 1077,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "wokingham-2",
+      "name": "Wokingham",
+      "file": "./data/areas/wokingham-2.json",
+      "bbox": [
+        51.42052,
+        -0.9495,
+        51.54834,
+        -0.80312
+      ],
+      "streetCount": 1077,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "york-1",
+      "name": "York",
+      "file": "./data/areas/york-1.json",
+      "bbox": [
+        53.8902,
+        -1.20773,
+        54.02272,
+        -1.08186
+      ],
+      "streetCount": 1257,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
+    },
+    {
+      "id": "york-2",
+      "name": "York",
+      "file": "./data/areas/york-2.json",
+      "bbox": [
+        53.88743,
+        -1.08585,
+        54.04729,
+        -0.92985
+      ],
+      "streetCount": 1257,
+      "cpzCount": 0,
+      "coverage": "street-cpz"
     }
   ]
 }

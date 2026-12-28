@@ -46,7 +46,13 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 
 function formatSourceLabel(source: string): string {
-  return SOURCE_LABELS[source] || source.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  if (SOURCE_LABELS[source]) return SOURCE_LABELS[source];
+  if (source === 'bcp') return 'BCP Council + OSM';
+  const pretty = source
+    .replace(/-\d+$/, '')
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return `${pretty} Council + OSM`;
 }
 
 function escapeHtml(str: string): string {

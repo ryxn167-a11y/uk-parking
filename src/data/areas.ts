@@ -75,8 +75,8 @@ async function fetchOneChunk(area: AreaMeta): Promise<AreaChunkData | null> {
 }
 
 /**
- * Loads ONLY the borough chunks overlapping `bbox` (capped to at most 6 chunks per search
- * so West London tri-points like Gunnersbury Park load seamlessly while keeping mobile fast).
+ * Loads ONLY the authority chunks/tiles overlapping `bbox` (capped to at most 10 chunks per search
+ * so multi-borough boundaries and tiled UK counties load seamlessly while keeping mobile fast).
  */
 export async function loadAreasForBBox(bbox: BBox): Promise<{
   matching: AreaMeta[];
@@ -96,7 +96,7 @@ export async function loadAreasForBBox(bbox: BBox): Promise<{
     return aDist - bDist;
   });
 
-  if (matching.length > 6) {
+  if (matching.length > 10) {
     return { matching, loadedNow: [], tooWide: true };
   }
 

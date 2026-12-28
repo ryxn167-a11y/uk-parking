@@ -93,12 +93,20 @@
         <div class="status-row">
           <div id="map-status-pill" class="status-pill" aria-live="polite">
             <span class="status-spinner hidden" id="status-spinner"></span>
-            <span id="status-text">Loading London areas…</span>
+            <span id="status-text">Loading UK areas…</span>
           </div>
           <button id="active-timer-pill" class="active-timer-pill hidden" type="button" aria-label="View active parking timer">
             <span class="pulse-dot"></span>
             <span id="active-timer-pill-text">00:00</span>
           </button>
+        </div>
+
+        <div id="uncovered-banner" class="uncovered-banner hidden" role="status" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M12 8v5M12 16.5h.01" stroke-linecap="round" />
+          </svg>
+          <span id="uncovered-banner-text">Street CPZ rules not added for this area yet — showing car parks &amp; EV only. Always check street signs.</span>
         </div>
 
         <div class="search-area-wrap">
