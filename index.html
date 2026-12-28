@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>UK Parking — Time-Aware Kerbside &amp; Car Park Finder</title>
+    <meta
+      name="description"
+      content="Find free and paid kerbside parking across London and the UK using live public council, TfL, and OpenStreetMap data. Time slider, CPZ zones, and mobile parking timer."
+    />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="UK Parking" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <h1 class="sr-only">UK Parking — Time-Aware Kerbside and Car Park Finder</h1>
+
+      <!-- Full-bleed MapLibre GL JS Canvas -->
+      <main id="map" aria-label="Interactive UK parking map"></main>
+
+      <!-- Floating Top Navigation & Filters -->
+      <header class="top-hud">
+        <div class="search-row">
+          <div class="search-box" id="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="UK postcode or area (e.g. WC1H, Camden)…"
+              aria-label="Search UK postcode or place"
+            />
+            <button id="search-clear" class="icon-btn-inline hidden" type="button" aria-label="Clear search">
+              ✕
+            </button>
+          </div>
+
+          <button id="locate-btn" class="fab-top" type="button" title="My Location" aria-label="Centre map on my location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-linecap="round" />
+              <circle cx="12" cy="12" r="7.5" stroke-opacity="0.35" />
+            </svg>
+          </button>
+
+          <button id="timer-open-btn" class="fab-top timer-fab" type="button" title="Parking Timer" aria-label="Open Parking Timer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 1.5M9.5 2h5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="timer-fab-dot" class="timer-dot hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div id="search-results" class="search-results hidden" role="listbox" aria-label="Search suggestions"></div>
+
+        <nav class="filter-strip" aria-label="Parking filters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip chip-free" data-filter="free" type="button">
+            <span class="dot dot-free"></span>Free
+          </button>
+          <button class="chip chip-paid" data-filter="paid" type="button">
+            <span class="dot dot-paid"></span>Paid
+          </button>
+          <button class="chip" data-filter="car-park" type="button">Car Parks</button>
+          <button class="chip" data-filter="ev" type="button">
+            <span class="dot dot-ev"></span>EV
+          </button>
+          <button class="chip" data-filter="disabled" type="button">
+            <span class="dot dot-disabled"></span>Blue Badge
+          </button>
+          <button id="cpz-toggle" class="chip chip-outline" type="button" aria-pressed="false">
+            CPZ Zones
+          </button>
+        </nav>
+
+        <div class="status-row">
+          <div id="map-status-pill" class="status-pill" aria-live="polite">
+            <span class="status-spinner hidden" id="status-spinner"></span>
+            <span id="status-text">Loading London bays…</span>
+          </div>
+          <button id="active-timer-pill" class="active-timer-pill hidden" type="button" aria-label="View active parking timer">
+            <span class="pulse-dot"></span>
+            <span id="active-timer-pill-text">00:00</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Bottom Time Slider Dock -->
+      <section id="time-dock" class="time-dock" aria-label="Parking time and duration selector">
+        <div class="dock-header">
+          <div class="dock-time-readout">
+            <span id="dock-datetime-label" class="dock-datetime">Today · Now</span>
+            <span id="dock-bh-badge" class="bh-badge hidden">Bank Holiday</span>
+          </div>
+          <div class="dock-counts" aria-label="Visible bay counts">
+            <span class="count-pill count-free"><strong id="count-free">0</strong> Free</span>
+            <span class="count-pill count-paid"><strong id="count-paid">0</strong> Paid</span>
+            <span class="count-pill count-restr"><strong id="count-restr">0</strong> Restr.</span>
+          </div>
+          <button id="dock-collapse-btn" class="dock-collapse-btn" type="button" aria-label="Toggle time controls" aria-expanded="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div id="dock-body" class="dock-body">
+          <div id="day-pills" class="day-pills" role="group" aria-label="Select arrival day"></div>
+
+          <div class="slider-row">
+            <label for="time-range" class="slider-label">Arrive</label>
+            <input id="time-range" type="range" min="0" max="95" step="1" value="48" aria-label="Arrival time of day" />
+            <span id="time-range-value" class="slider-value">12:00</span>
+          </div>
+
+          <div class="dock-footer">
+            <div class="duration-group" role="group" aria-label="Stay duration">
+              <span class="duration-label">Stay</span>
+              <button class="dur-pill" data-mins="30" type="button">30m</button>
+              <button class="dur-pill" data-mins="60" type="button">1h</button>
+              <button class="dur-pill active" data-mins="120" type="button">2h</button>
+              <button class="dur-pill" data-mins="240" type="button">4h</button>
+              <button class="dur-pill" data-mins="720" type="button">Overnight</button>
+            </div>
+            <div class="quick-time-group">
+              <button id="jump-now-btn" class="mini-btn" type="button">Now</button>
+              <button id="jump-eve-btn" class="mini-btn" type="button">18:30</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide-up Spot Detail Sheet -->
+      <div id="sheet-backdrop" class="sheet-backdrop hidden"></div>
+      <aside id="detail-sheet" class="bottom-sheet hidden" aria-label="Parking bay details" aria-hidden="true">
+        <div class="sheet-handle"></div>
+        <div id="detail-sheet-content"></div>
+      </aside>
+
+      <!-- Slide-up Parking Timer & Find My Car Sheet -->
+      <aside id="timer-sheet" class="bottom-sheet hidden" aria-label="Parking timer" aria-hidden="true">
+        <div class="sheet-handle"></div>
+        <div id="timer-sheet-content"></div>
+      </aside>
+
+      <!-- Subtle Toast Feedback -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
