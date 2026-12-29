@@ -297,7 +297,9 @@ export class MapController {
     this.selectedId = selectedId;
     this.selectedPoint = selectedPoint;
     const run = () => {
-      const lineFeatures: GeoFeature[] = [];
+      const zoneLineFeatures: GeoFeature[] = [];
+      const bayLineFeatures: GeoFeature[] = [];
+      const selectedLineFeatures: GeoFeature[] = [];
       const bayDotFeatures: GeoFeature[] = [];
       const pointFeatures: GeoFeature[] = [];
       const zoom = this.map.getZoom();
@@ -309,7 +311,7 @@ export class MapController {
         const showAsLine = spot.lineGeometry && (isStreet ? zoom >= 12.0 : zoom >= 14.2);
 
         if (showAsLine) {
-          lineFeatures.push({
+          const lineFeat: GeoFeature = {
             type: 'Feature',
             geometry: spot.lineGeometry as GeoFeature['geometry'],
             properties: {
@@ -318,7 +320,10 @@ export class MapController {
               color,
               selected: isSelected,
             },
-          });
+          };
+          if (isSelected) selectedLineFeatures.push(lineFeat);
+          else if (isStreet) zoneLineFeatures.push(lineFeat);
+          else bayLineFeatures.push(lineFeat);
           if (isSelected || status === 'suspended') {
             const markerLon = isSelected && this.selectedPoint ? this.selectedPoint.lon : spot.lon;
             const markerLat = isSelected && this.selectedPoint ? this.selectedPoint.lat : spot.lat;
@@ -333,7 +338,11 @@ export class MapController {
               },
             });
           }
-        } else if ((spot.source === 'camden' || isStreet) && spot.category !== 'suspended' && !isSelected) {
+        } else if (
+          (spot.source === 'camden' || spot.source === 'dft-dtro' || isStreet) &&
+          spot.category !== 'suspended' &&
+          !isSelected
+        ) {
           if (zoom >= 11.5) {
             bayDotFeatures.push({
               type: 'Feature',
@@ -367,6 +376,7 @@ export class MapController {
       const lineSrc = this.map.getSource('bay-lines') as maplibregl.GeoJSONSource | undefined;
       const dotSrc = this.map.getSource('bay-dots') as maplibregl.GeoJSONSource | undefined;
       const pointSrc = this.map.getSource('spot-points') as maplibregl.GeoJSONSource | undefined;
+      const lineFeatures = [...zoneLineFeatures, ...bayLineFeatures, ...selectedLineFeatures];
       lineSrc?.setData({ type: 'FeatureCollection', features: lineFeatures });
       dotSrc?.setData({ type: 'FeatureCollection', features: bayDotFeatures });
       pointSrc?.setData({ type: 'FeatureCollection', features: pointFeatures });

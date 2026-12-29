@@ -43,6 +43,7 @@ const SOURCE_LABELS: Record<string, string> = {
   wandsworth: 'Wandsworth Council + OSM',
   tfl: 'TfL Official',
   osm: 'OpenStreetMap',
+  'dft-dtro': 'DfT D-TRO Official',
 };
 
 function formatSourceLabel(source: string): string {
@@ -210,7 +211,7 @@ export function renderDetailSheet(
       </a>
     </div>
 
-    <div class="sheet-actions two-col sheet-actions-secondary">
+    <div class="sheet-actions three-col sheet-actions-secondary">
       <button id="share-location-btn" class="btn-secondary btn-with-icon" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
           <circle cx="18" cy="5" r="2.5" />
@@ -218,14 +219,28 @@ export function renderDetailSheet(
           <circle cx="18" cy="19" r="2.5" />
           <path d="m8.3 13.3 7.4 4.4M15.7 6.3 8.3 10.7" stroke-linecap="round" />
         </svg>
-        <span>Share Pin</span>
+        <span>Share</span>
       </button>
+      <a
+        id="street-view-btn"
+        class="btn-secondary btn-with-icon"
+        href="${mapsLinks.streetViewUrl}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <circle cx="12" cy="7" r="3" />
+          <path d="M5 19.5c0-3.2 3.1-5.5 7-5.5s7 2.3 7 5.5" stroke-linecap="round" />
+          <path d="M2 12c0 3 2.1 5.6 5.1 6.6M22 12c0 3-2.1 5.6-5.1 6.6" stroke-linecap="round" opacity="0.55" />
+        </svg>
+        <span>Street View</span>
+      </a>
       <button id="park-here-btn" class="btn-secondary btn-with-icon" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
           <circle cx="12" cy="13" r="7.5" />
           <path d="M12 9.5V13l2.3 1.4M9.5 2.5h5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span>${evaluation.status === 'suspended' ? 'Set Timer' : 'Park & Timer'}</span>
+        <span>${evaluation.status === 'suspended' ? 'Timer' : 'Park Timer'}</span>
       </button>
     </div>
 

@@ -1005,6 +1005,18 @@ body,
   grid-template-columns: 1fr 1fr;
 }
 
+.sheet-actions.three-col {
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.sheet-actions.three-col .btn-secondary {
+  padding: 0 8px;
+  font-size: 12.5px;
+  gap: 5px;
+  height: 44px;
+}
+
 .sheet-actions-secondary {
   margin-top: 9px;
 }

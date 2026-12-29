@@ -19,6 +19,7 @@ export interface GoogleMapsLinks {
   coordText: string;
   openPinUrl: string;
   driveUrl: string;
+  streetViewUrl: string;
   shareTitle: string;
   shareText: string;
 }
@@ -158,6 +159,7 @@ export function buildGoogleMapsLinks(opts: {
 
   const openPinUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
   const driveUrl = `https://www.google.com/maps/dir/?api=1&destination=${query}&travelmode=driving&dir_action=navigate`;
+  const streetViewUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}`;
 
   const shareTitle = opts.statusBadge ? `${opts.name} (${opts.statusBadge})` : opts.name;
   const textParts = [
@@ -174,6 +176,7 @@ export function buildGoogleMapsLinks(opts: {
     coordText,
     openPinUrl,
     driveUrl,
+    streetViewUrl,
     shareTitle,
     shareText: textParts.join(' · '),
   };

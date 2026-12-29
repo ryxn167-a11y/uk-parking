@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-29",
+  "overrides": {
+    "ealing-st-1120": {
+      "category": "on-street",
+      "subtitle": "Permit Holders Only · Zone GP (Sign Verified)",
+      "restrictionRaw": "Permit Holders Only",
+      "timesOfOperation": "Mon-Fri 08:00-17:00",
+      "cpz": "EA-GP",
+      "bankHolidayFree": true
+    }
+  }
+}

@@ -246,4 +246,88 @@ describe('evaluateSpot', () => {
     expect(evaluateSpot(disabledBay, sunday, noHolidays).status).toBe('disabled');
     expect(evaluateSpot(evBay, sunday, noHolidays).status).toBe('ev');
   });
+
+  it('refines freeUntil boundary to exact 14:00 (not 14:14) and labels street-zone free as Free (Zone Guide)', () => {
+    const gpStreet: ParkingSpot = {
+      id: 'ealing-gp-2',
+      source: 'ealing',
+      category: 'street-zone',
+      name: 'Almond Avenue',
+      subtitle: 'Ealing Zone GP Gunnersbury Park',
+      lat: 51.501,
+      lon: -0.292,
+      restrictionRaw: 'cpz-controlled',
+      cpz: 'EA-GP',
+      timesOfOperation: 'Monday to Friday from 9am to 10am and 2pm to 3pm.',
+      bankHolidayFree: true,
+    };
+
+    const res = evaluateSpot(gpStreet, { start: new Date('2026-01-06T10:59:00Z'), durationMins: 120 }, noHolidays);
+    expect(res.status).toBe('free');
+    expect(res.badge).toBe('Free (Zone Guide)');
+    expect(res.freeUntil?.toISOString()).toBe('2026-01-06T14:00:00.000Z');
+    expect(res.detail).toContain('today at 14:00');
+  });
+
+  it('catches mid-stay restriction start between 15-minute ticks', () => {
+    const gpStreet: ParkingSpot = {
+      id: 'ealing-gp-3',
+      source: 'ealing',
+      category: 'street-zone',
+      name: 'Olive Road',
+      subtitle: 'Ealing Zone GP Gunnersbury Park',
+      lat: 51.5,
+      lon: -0.291,
+      restrictionRaw: 'cpz-controlled',
+      cpz: 'EA-GP',
+      timesOfOperation: 'Monday to Friday from 9am to 10am and 2pm to 3pm.',
+    };
+    // 12:05 + 120m ends at 14:05, overlapping the 14:00 control start
+    const res = evaluateSpot(gpStreet, { start: new Date('2026-01-06T12:05:00Z'), durationMins: 120 }, noHolidays);
+    expect(res.status).toBe('restricted');
+    expect(res.freeUntil?.toISOString()).toBe('2026-01-06T14:00:00.000Z');
+  });
+
+  it('evaluates D-TRO No Waiting, No Stopping, and Limited Waiting rules', () => {
+    const noWait: ParkingSpot = {
+      id: 'dtro-nw-1',
+      source: 'dft-dtro',
+      category: 'on-street',
+      name: 'East Reach',
+      subtitle: 'No Waiting',
+      lat: 51.015,
+      lon: -3.097,
+      restrictionRaw: 'No Waiting (D-TRO)',
+      timesOfOperation: 'Daily 09:00-20:00',
+    };
+    const activeNw = evaluateSpot(noWait, { start: new Date('2026-01-06T10:00:00Z'), durationMins: 60 }, noHolidays);
+    expect(activeNw.status).toBe('restricted');
+    expect(activeNw.badge).toBe('No Waiting');
+    const freeNw = evaluateSpot(noWait, { start: new Date('2026-01-06T21:00:00Z'), durationMins: 60 }, noHolidays);
+    expect(freeNw.status).toBe('free');
+    expect(freeNw.badge).toBe('Free Now');
+
+    const noStop: ParkingSpot = { ...noWait, id: 'dtro-ns-1', restrictionRaw: 'No Stopping (D-TRO)' };
+    expect(evaluateSpot(noStop, { start: new Date('2026-01-06T10:00:00Z'), durationMins: 60 }, noHolidays).badge).toBe('No Stopping');
+
+    const limWait: ParkingSpot = {
+      id: 'dtro-lw-1',
+      source: 'dft-dtro',
+      category: 'on-street',
+      name: 'North Street',
+      subtitle: 'Limited Waiting',
+      lat: 51.016,
+      lon: -3.099,
+      restrictionRaw: 'Limited Waiting',
+      timesOfOperation: 'Mon-Fri 08:00-18:00',
+      maximumStay: '2 hours (no return 1 hour)',
+    };
+    const within = evaluateSpot(limWait, { start: new Date('2026-01-06T10:00:00Z'), durationMins: 90 }, noHolidays);
+    expect(within.status).toBe('free');
+    expect(within.badge).toBe('Free (Max 2h)');
+
+    const over = evaluateSpot(limWait, { start: new Date('2026-01-06T10:00:00Z'), durationMins: 180 }, noHolidays);
+    expect(over.status).toBe('restricted');
+    expect(over.badge).toBe('Limited Stay');
+  });
 });

@@ -61,6 +61,9 @@ describe('navigation utilities', () => {
     expect(links.driveUrl).toBe(
       'https://www.google.com/maps/dir/?api=1&destination=51.497123%2C-0.290457&travelmode=driving&dir_action=navigate'
     );
+    expect(links.streetViewUrl).toBe(
+      'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.497123,-0.290457'
+    );
     expect(links.shareTitle).toBe("Pope's Lane (Free Street)");
     expect(links.shareText).toContain("Pope's Lane");
     expect(links.shareText).toContain('~3 min walk (240 m) to Gunnersbury Park');

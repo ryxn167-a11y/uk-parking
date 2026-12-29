@@ -7,10 +7,15 @@ import { fetchOsmParking } from './data/osm';
 import { QUICK_PLACES, searchUkLocation } from './data/search';
 import {
   findIntersectingAreas,
+  findIntersectingDtroAreas,
   getAllLoadedChunks,
+  getAllLoadedDtroChunks,
   isAreaLoaded,
+  isDtroAreaLoaded,
   loadAreasForBBox,
   loadAreasIndex,
+  loadDtroIndex,
+  loadStreetOverrides,
 } from './data/areas';
 import type { AreaMeta } from './data/areas';
 import { evaluateSpot } from './rules/timeParser';
@@ -24,6 +29,8 @@ import { snapPointToGeometry, type GoogleMapsLinks, type LatLon } from './utils/
 
 const state = {
   areasIndex: [] as AreaMeta[],
+  dtroIndex: [] as AreaMeta[],
+  spotOverrides: {} as Record<string, Partial<ParkingSpot>>,
   bankHolidays: new Map<string, string>(),
   cpzZones: [] as CpzZone[],
   cpzVisible: false,
@@ -112,11 +119,16 @@ function hideSearchAreaPrompt(): void {
 function showSearchAreaPrompt(bbox: BBox): void {
   const matching = findIntersectingAreas(state.areasIndex, bbox);
   const unloaded = matching.filter((a) => !isAreaLoaded(a.id));
+  const unloadedDtro = findIntersectingDtroAreas(state.dtroIndex, bbox).filter(
+    (a) => !isDtroAreaLoaded(a.id)
+  );
   const uniqueNames = Array.from(new Set(unloaded.map((a) => a.name)));
   if (uniqueNames.length === 1) {
     searchAreaLabelEl.textContent = `Search ${uniqueNames[0]}`;
   } else if (uniqueNames.length > 1 && uniqueNames.length <= 3) {
     searchAreaLabelEl.textContent = `Search this area (${uniqueNames.length} councils)`;
+  } else if (unloadedDtro.length > 0) {
+    searchAreaLabelEl.textContent = 'Search D-TRO area';
   } else {
     searchAreaLabelEl.textContent = 'Search this area';
   }
@@ -323,14 +335,30 @@ function recomputeAndRenderMap(): void {
     if (inPaddedBox(s, bbox, 0.5)) merged.set(s.id, s);
   }
 
-  // Include ONLY loaded borough chunks' spots within padded viewport so Time Slider stays 60fps across all London!
+  // Include ONLY loaded borough chunks' spots within padded viewport so Time Slider stays 60fps across the UK!
   for (const chunk of getAllLoadedChunks()) {
     for (const s of chunk.spots) {
-      if (inPaddedBox(s, bbox, 0.45)) merged.set(s.id, s);
+      if (inPaddedBox(s, bbox, 0.45)) {
+        const override = state.spotOverrides[s.id];
+        merged.set(s.id, override ? { ...s, ...override } : s);
+      }
     }
     for (const s of chunk.suspensions ?? []) {
       const bayId = s.id.replace('camden-susp-', 'camden-');
       if (!merged.has(bayId) && inPaddedBox(s, bbox, 0.45)) merged.set(s.id, s);
+    }
+    for (const z of chunk.cpzZones ?? []) {
+      cpzMerged.set(z.id, z);
+    }
+  }
+
+  // Overlay loaded national DfT D-TRO tiles on top of council zone estimates
+  for (const chunk of getAllLoadedDtroChunks()) {
+    for (const s of chunk.spots) {
+      if (inPaddedBox(s, bbox, 0.45)) {
+        const override = state.spotOverrides[s.id];
+        merged.set(s.id, override ? { ...s, ...override } : s);
+      }
     }
     for (const z of chunk.cpzZones ?? []) {
       cpzMerged.set(z.id, z);
@@ -417,7 +445,7 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
 
   setStatus('Searching this area…', true);
 
-  const { matching, loadedNow, tooWide } = await loadAreasForBBox(bbox);
+  const { matching, loadedNow, dtroMatching, dtroLoadedNow, tooWide } = await loadAreasForBBox(bbox);
   if (signal.aborted) return;
 
   if (tooWide) {
@@ -496,11 +524,15 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
       Array.from(viewStats.counts.entries())
         .filter(([src]) => src !== 'osm' && src !== 'tfl')
         .sort((a, b) => b[1] - a[1])
-        .map(([src]) => areaNameById.get(src) || src.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()))
+        .map(([src]) =>
+          src === 'dft-dtro'
+            ? 'DfT D-TRO'
+            : areaNameById.get(src) || src.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+        )
     )
   );
 
-  const isUncovered = matching.length === 0 && contributingBoroughs.length === 0;
+  const isUncovered = matching.length === 0 && dtroMatching.length === 0 && contributingBoroughs.length === 0;
   setUncoveredNotice(isUncovered);
 
   if (state.activeFilter !== 'all' && viewStats.filtered === 0 && viewStats.total > 0) {
@@ -510,7 +542,7 @@ async function searchCurrentArea(bbox: BBox, zoom: number): Promise<void> {
   } else if (contributingBoroughs.length > 0) {
     const names = contributingBoroughs.slice(0, 2).join(' & ');
     setStatus(`${names} · ${viewStats.filtered} streets/spots in view`, false);
-  } else if (loadedNow.length > 0 && viewStats.total === 0) {
+  } else if ((loadedNow.length > 0 || dtroLoadedNow.length > 0) && viewStats.total === 0) {
     setStatus('No street data inside this view · pan slightly or zoom out', false);
   } else if (state.osmSpots.length > 0 && viewStats.total > 0) {
     setStatus(`Car parks & EV only · ${viewStats.filtered} in view`, false);
@@ -545,7 +577,9 @@ const mapCtrl = new MapController(document.getElementById('map')!, {
     const movedFar =
       !state.lastSearchedCenter ||
       Math.hypot(centerLat - state.lastSearchedCenter.lat, centerLon - state.lastSearchedCenter.lon) > 0.004;
-    const hasUnloadedBorough = findIntersectingAreas(state.areasIndex, bbox).some((a) => !isAreaLoaded(a.id));
+    const hasUnloadedBorough =
+      findIntersectingAreas(state.areasIndex, bbox).some((a) => !isAreaLoaded(a.id)) ||
+      findIntersectingDtroAreas(state.dtroIndex, bbox).some((a) => !isDtroAreaLoaded(a.id));
 
     if ((movedFar || hasUnloadedBorough) && zoom >= 12.2) {
       showSearchAreaPrompt(bbox);
@@ -720,15 +754,19 @@ async function bootstrap(): Promise<void> {
   syncTimerUi();
   window.setInterval(syncTimerUi, 1000);
 
-  // Load ONLY tiny index (~3KB) + core London metadata (~20KB) on startup!
-  const [areas, core] = await Promise.all([
+  // Load ONLY tiny indices + verified overrides + core London metadata on startup!
+  const [areas, dtroAreas, overrides, core] = await Promise.all([
     loadAreasIndex(),
+    loadDtroIndex(),
+    loadStreetOverrides(),
     fetch('./data/core-london.json')
       .then((r) => (r.ok ? (r.json() as Promise<CoreLondonData>) : null))
       .catch(() => null),
   ]);
 
   state.areasIndex = areas;
+  state.dtroIndex = dtroAreas;
+  state.spotOverrides = overrides;
   if (core?.bankHolidays?.length) {
     state.bankHolidays = new Map(core.bankHolidays);
     timeSlider.setBankHolidays(state.bankHolidays);

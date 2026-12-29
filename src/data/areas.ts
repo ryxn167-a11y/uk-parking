@@ -20,7 +20,10 @@ export interface AreaChunkData {
 }
 
 let indexCache: AreaMeta[] | null = null;
+let dtroIndexCache: AreaMeta[] | null = null;
+let overridesCache: Record<string, Partial<ParkingSpot>> | null = null;
 const loadedChunks = new Map<string, AreaChunkData>();
+const loadedDtroChunks = new Map<string, AreaChunkData>();
 const inflightChunks = new Map<string, Promise<AreaChunkData | null>>();
 
 export async function loadAreasIndex(): Promise<AreaMeta[]> {
@@ -36,6 +39,32 @@ export async function loadAreasIndex(): Promise<AreaMeta[]> {
   }
 }
 
+export async function loadDtroIndex(): Promise<AreaMeta[]> {
+  if (dtroIndexCache) return dtroIndexCache;
+  try {
+    const res = await fetch('./data/dtro/index.json');
+    if (!res.ok) return [];
+    const json = (await res.json()) as { areas?: AreaMeta[] };
+    dtroIndexCache = json.areas ?? [];
+    return dtroIndexCache;
+  } catch {
+    return [];
+  }
+}
+
+export async function loadStreetOverrides(): Promise<Record<string, Partial<ParkingSpot>>> {
+  if (overridesCache) return overridesCache;
+  try {
+    const res = await fetch('./data/overrides.json');
+    if (!res.ok) return {};
+    const json = (await res.json()) as { overrides?: Record<string, Partial<ParkingSpot>> };
+    overridesCache = json.overrides ?? {};
+    return overridesCache;
+  } catch {
+    return {};
+  }
+}
+
 export function bboxIntersects(a: BBox, b: [number, number, number, number]): boolean {
   const [south, west, north, east] = b;
   return !(a.east < west || a.west > east || a.north < south || a.south > north);
@@ -45,48 +74,56 @@ export function findIntersectingAreas(areas: AreaMeta[], bbox: BBox): AreaMeta[]
   return areas.filter((a) => bboxIntersects(bbox, a.bbox));
 }
 
+export function findIntersectingDtroAreas(dtroAreas: AreaMeta[], bbox: BBox): AreaMeta[] {
+  return dtroAreas.filter((a) => bboxIntersects(bbox, a.bbox));
+}
+
 export function isAreaLoaded(id: string): boolean {
   return loadedChunks.has(id);
+}
+
+export function isDtroAreaLoaded(id: string): boolean {
+  return loadedDtroChunks.has(id);
 }
 
 export function getAllLoadedChunks(): AreaChunkData[] {
   return Array.from(loadedChunks.values());
 }
 
-async function fetchOneChunk(area: AreaMeta): Promise<AreaChunkData | null> {
-  if (loadedChunks.has(area.id)) return loadedChunks.get(area.id)!;
-  const existingPromise = inflightChunks.get(area.id);
+export function getAllLoadedDtroChunks(): AreaChunkData[] {
+  return Array.from(loadedDtroChunks.values());
+}
+
+async function fetchOneChunk(
+  area: AreaMeta,
+  targetCache: Map<string, AreaChunkData>,
+  keyPrefix: string
+): Promise<AreaChunkData | null> {
+  if (targetCache.has(area.id)) return targetCache.get(area.id)!;
+  const inflightKey = `${keyPrefix}:${area.id}`;
+  const existingPromise = inflightChunks.get(inflightKey);
   if (existingPromise) return existingPromise;
 
   const p = fetch(area.file)
     .then(async (res) => {
       if (!res.ok) return null;
       const chunk = (await res.json()) as AreaChunkData;
-      loadedChunks.set(area.id, chunk);
+      targetCache.set(area.id, chunk);
       return chunk;
     })
     .catch(() => null)
     .finally(() => {
-      inflightChunks.delete(area.id);
+      inflightChunks.delete(inflightKey);
     });
 
-  inflightChunks.set(area.id, p);
+  inflightChunks.set(inflightKey, p);
   return p;
 }
 
-/**
- * Loads ONLY the authority chunks/tiles overlapping `bbox` (capped to at most 10 chunks per search
- * so multi-borough boundaries and tiled UK counties load seamlessly while keeping mobile fast).
- */
-export async function loadAreasForBBox(bbox: BBox): Promise<{
-  matching: AreaMeta[];
-  loadedNow: AreaChunkData[];
-  tooWide: boolean;
-}> {
-  const areas = await loadAreasIndex();
+function sortByCenterDistance(areas: AreaMeta[], bbox: BBox): AreaMeta[] {
   const centerLat = (bbox.south + bbox.north) / 2;
   const centerLon = (bbox.west + bbox.east) / 2;
-  const matching = findIntersectingAreas(areas, bbox).sort((a, b) => {
+  return areas.sort((a, b) => {
     const aLat = (a.bbox[0] + a.bbox[2]) / 2;
     const aLon = (a.bbox[1] + a.bbox[3]) / 2;
     const bLat = (b.bbox[0] + b.bbox[2]) / 2;
@@ -95,12 +132,32 @@ export async function loadAreasForBBox(bbox: BBox): Promise<{
     const bDist = (bLat - centerLat) ** 2 + (bLon - centerLon) ** 2;
     return aDist - bDist;
   });
+}
 
-  if (matching.length > 10) {
-    return { matching, loadedNow: [], tooWide: true };
+/**
+ * Loads ONLY the authority chunks/tiles AND DfT D-TRO tiles overlapping `bbox`
+ * (capped to at most 10 council chunks + 10 D-TRO tiles per search so mobile stays fast).
+ */
+export async function loadAreasForBBox(bbox: BBox): Promise<{
+  matching: AreaMeta[];
+  loadedNow: AreaChunkData[];
+  dtroMatching: AreaMeta[];
+  dtroLoadedNow: AreaChunkData[];
+  tooWide: boolean;
+}> {
+  const [areas, dtroAreas] = await Promise.all([loadAreasIndex(), loadDtroIndex()]);
+  const matching = sortByCenterDistance(findIntersectingAreas(areas, bbox), bbox);
+  const dtroMatching = sortByCenterDistance(findIntersectingDtroAreas(dtroAreas, bbox), bbox);
+
+  if (matching.length > 10 || dtroMatching.length > 10) {
+    return { matching, loadedNow: [], dtroMatching, dtroLoadedNow: [], tooWide: true };
   }
 
-  const fetched = await Promise.all(matching.map((a) => fetchOneChunk(a)));
-  const loadedNow = fetched.filter((c): c is AreaChunkData => c !== null);
-  return { matching, loadedNow, tooWide: false };
+  const [fetchedCouncil, fetchedDtro] = await Promise.all([
+    Promise.all(matching.map((a) => fetchOneChunk(a, loadedChunks, 'council'))),
+    Promise.all(dtroMatching.map((a) => fetchOneChunk(a, loadedDtroChunks, 'dtro'))),
+  ]);
+  const loadedNow = fetchedCouncil.filter((c): c is AreaChunkData => c !== null);
+  const dtroLoadedNow = fetchedDtro.filter((c): c is AreaChunkData => c !== null);
+  return { matching, loadedNow, dtroMatching, dtroLoadedNow, tooWide: false };
 }

@@ -309,6 +309,30 @@ export function isControlledAtInstant(
   return false;
 }
 
+function refineTransitionMinute(
+  windows: ScheduleWindow[],
+  lowMs: number,
+  highMs: number,
+  targetActive: boolean,
+  bankHolidays: Map<string, string>,
+  bankHolidayFree: boolean
+): Date {
+  // Binary-search within the single 15-min crossing interval to exact 1-minute precision (<= 4 steps)
+  let lo = lowMs;
+  let hi = highMs;
+  for (let i = 0; i < 4 && hi - lo > 60_000; i++) {
+    const mid = Math.floor((lo + hi) / 120_000) * 60_000;
+    if (mid <= lo || mid >= hi) break;
+    const active = isControlledAtInstant(windows, new Date(mid), bankHolidays, bankHolidayFree);
+    if (active === targetActive) {
+      hi = mid;
+    } else {
+      lo = mid;
+    }
+  }
+  return new Date(Math.round(hi / 60_000) * 60_000);
+}
+
 function analyzeStay(
   windows: ScheduleWindow[],
   start: Date,
@@ -326,6 +350,8 @@ function analyzeStay(
     return { anyControlled: false, allControlled: false, startsControlled: false };
   }
 
+  const startMs = Math.floor(start.getTime() / 60_000) * 60_000;
+  const endMs = startMs + durationMins * 60_000;
   const stepMs = 15 * 60_000;
   const steps = Math.max(1, Math.ceil(durationMins / 15));
   let anyControlled = false;
@@ -333,8 +359,8 @@ function analyzeStay(
   let startsControlled = false;
 
   for (let i = 0; i < steps; i++) {
-    const t = new Date(start.getTime() + i * stepMs);
-    const active = isControlledAtInstant(windows, t, bankHolidays, bankHolidayFree);
+    const tMs = Math.min(startMs + i * stepMs, Math.max(startMs, endMs - 60_000));
+    const active = isControlledAtInstant(windows, new Date(tMs), bankHolidays, bankHolidayFree);
     if (i === 0) startsControlled = active;
     if (active) anyControlled = true;
     else allControlled = false;
@@ -346,29 +372,87 @@ function analyzeStay(
 
   if (!startsControlled) {
     for (let i = 1; i <= maxLookaheadSteps; i++) {
-      const t = new Date(start.getTime() + i * stepMs);
-      if (isControlledAtInstant(windows, t, bankHolidays, bankHolidayFree)) {
-        freeUntil = t;
+      const tMs = startMs + i * stepMs;
+      if (isControlledAtInstant(windows, new Date(tMs), bankHolidays, bankHolidayFree)) {
+        freeUntil = refineTransitionMinute(
+          windows,
+          tMs - stepMs,
+          tMs,
+          true,
+          bankHolidays,
+          bankHolidayFree
+        );
         break;
       }
     }
+    if (freeUntil && freeUntil.getTime() < endMs) {
+      anyControlled = true;
+      allControlled = false;
+    }
   } else {
     for (let i = 1; i <= maxLookaheadSteps; i++) {
-      const t = new Date(start.getTime() + i * stepMs);
-      if (!isControlledAtInstant(windows, t, bankHolidays, bankHolidayFree)) {
-        restrictionEndsAt = t;
+      const tMs = startMs + i * stepMs;
+      if (!isControlledAtInstant(windows, new Date(tMs), bankHolidays, bankHolidayFree)) {
+        restrictionEndsAt = refineTransitionMinute(
+          windows,
+          tMs - stepMs,
+          tMs,
+          false,
+          bankHolidays,
+          bankHolidayFree
+        );
         break;
       }
+    }
+    if (restrictionEndsAt && restrictionEndsAt.getTime() < endMs) {
+      allControlled = false;
     }
   }
 
   return { anyControlled, allControlled, startsControlled, freeUntil, restrictionEndsAt };
 }
 
+export function parseMaxStayMinutes(text?: string): number | null {
+  if (!text) return null;
+  const s = text.trim();
+  const isoMatch = s.match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?$/i);
+  if (isoMatch && (isoMatch[1] || isoMatch[2] || isoMatch[3])) {
+    const days = parseInt(isoMatch[1] || '0', 10);
+    const hrs = parseInt(isoMatch[2] || '0', 10);
+    const mins = parseInt(isoMatch[3] || '0', 10);
+    const total = days * 1440 + hrs * 60 + mins;
+    return total > 0 ? total : null;
+  }
+
+  const hmMatch = s.match(/(\d+)\s*(?:h|hr|hrs|hour|hours)\s*(?:(\d+)\s*(?:m|min|mins|minute|minutes))?/i);
+  if (hmMatch) {
+    const hrs = parseInt(hmMatch[1], 10);
+    const mins = hmMatch[2] ? parseInt(hmMatch[2], 10) : 0;
+    const total = hrs * 60 + mins;
+    return total > 0 ? total : null;
+  }
+
+  const decHourMatch = s.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)\b/i);
+  if (decHourMatch) {
+    const val = parseFloat(decHourMatch[1]);
+    return val > 0 ? Math.round(val * 60) : null;
+  }
+
+  const minMatch = s.match(/(\d+)\s*(?:m|min|mins|minute|minutes)\b/i);
+  if (minMatch) {
+    const val = parseInt(minMatch[1], 10);
+    return val > 0 ? val : null;
+  }
+
+  return null;
+}
+
 function classifyRestrictionKind(raw: string):
   | 'paid'
   | 'paid-shared'
   | 'permit'
+  | 'no-waiting'
+  | 'limited-waiting'
   | 'disabled'
   | 'ev'
   | 'loading'
@@ -393,6 +477,17 @@ function classifyRestrictionKind(raw: string):
     return 'dedicated-other';
   }
   if (r.includes('loading')) return 'loading';
+  if (
+    r.includes('no waiting') ||
+    r.includes('no stopping') ||
+    r.includes('yellow line') ||
+    r.includes('red line') ||
+    r.includes('clearway') ||
+    r.includes('keep clear')
+  ) {
+    return 'no-waiting';
+  }
+  if (r.includes('limited waiting') || r.includes('waiting limited')) return 'limited-waiting';
   if (r.includes('paid-for') && r.includes('permit')) return 'paid-shared';
   if (r.includes('paid-for') || r.includes('pay and display') || r.includes('pay by phone')) return 'paid';
   if (r.includes('permit') || r.includes('resident') || r.includes('cpz')) return 'permit';
@@ -565,7 +660,7 @@ export function evaluateSpot(
 
   const isStreetGuide = spot.category === 'street-zone';
   const streetCaveat = isStreetGuide
-    ? ' Street-level CPZ guide — check signs for corner yellow lines or dedicated bays.'
+    ? ' CPZ zone estimate — individual bays may have stricter permit hours; check street sign or Street View.'
     : '';
 
   // Outside controlled hours (or Bank Holiday free!) for ENTIRE stay -> FREE!
@@ -575,13 +670,66 @@ export function evaluateSpot(
       : '';
     return {
       status: 'free',
-      badge: isBankHoliday && bhFree ? 'Free (Bank Hol)' : 'Free Now',
+      badge: isBankHoliday && bhFree ? 'Free (Bank Hol)' : isStreetGuide ? 'Free (Zone Guide)' : 'Free Now',
       headline:
         isBankHoliday && bhFree
           ? `Free today — Bank Holiday exemption`
           : `Free for your full ${durLabel} stay`,
       detail: `Controls (${spot.timesOfOperation}) are inactive during your stay.${untilText}${bhSuffix}${streetCaveat}`,
       freeUntil: stay.freeUntil,
+      isBankHoliday,
+      bankHolidayName,
+    };
+  }
+
+  if (kind === 'no-waiting') {
+    const isNoStopping = spot.restrictionRaw.toLowerCase().includes('no stopping');
+    const endsText = stay.restrictionEndsAt
+      ? ` Ends ${formatUkDayTime(stay.restrictionEndsAt, query.start)}.`
+      : '';
+    const freeAtStartNote =
+      !stay.startsControlled && stay.freeUntil
+        ? `Free until ${formatUkTime(stay.freeUntil)}, then restriction applies.`
+        : `Active ${spot.timesOfOperation}.${endsText}`;
+    return {
+      status: 'restricted',
+      badge: isNoStopping ? 'No Stopping' : 'No Waiting',
+      headline: 'No waiting / line restriction during stay',
+      detail: `${freeAtStartNote}${bhSuffix}`,
+      freeUntil: !stay.startsControlled ? stay.freeUntil : undefined,
+      restrictionEndsAt: stay.restrictionEndsAt,
+      isBankHoliday,
+      bankHolidayName,
+    };
+  }
+
+  if (kind === 'limited-waiting') {
+    const maxMins = parseMaxStayMinutes(spot.maximumStay);
+    const maxLabel =
+      maxMins !== null
+        ? maxMins % 60 === 0
+          ? `${maxMins / 60}h`
+          : maxMins < 60
+            ? `${maxMins}m`
+            : `${Math.floor(maxMins / 60)}h ${maxMins % 60}m`
+        : '';
+    if (maxMins !== null && query.durationMins <= maxMins) {
+      return {
+        status: 'free',
+        badge: `Free (Max ${maxLabel})`,
+        headline: `Free limited stay (max ${maxLabel})`,
+        detail: `Within the ${spot.maximumStay || maxLabel} limit during ${spot.timesOfOperation}.${bhSuffix}`,
+        freeUntil: !stay.startsControlled ? stay.freeUntil : undefined,
+        isBankHoliday,
+        bankHolidayName,
+      };
+    }
+    return {
+      status: 'restricted',
+      badge: 'Limited Stay',
+      headline: maxMins !== null ? `Stay exceeds max limit (${maxLabel})` : 'Limited waiting during your stay',
+      detail: `${spot.maximumStay ? `Max stay: ${spot.maximumStay}. ` : ''}Controlled ${spot.timesOfOperation}.${bhSuffix}`,
+      restrictionEndsAt: stay.restrictionEndsAt,
       isBankHoliday,
       bankHolidayName,
     };
