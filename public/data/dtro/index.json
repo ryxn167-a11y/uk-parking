@@ -1,7 +1,3984 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "source": "dft-dtro",
-  "totalSpots": 0,
-  "totalCpzZones": 0,
-  "areas": []
+  "totalSpots": 430505,
+  "totalCpzZones": 57,
+  "areas": [
+    {
+      "id": "dtro-1",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-1.json",
+      "bbox": [
+        50.09324,
+        -5.68112,
+        51.22872,
+        -3.47253
+      ],
+      "streetCount": 1681,
+      "cpzCount": 2,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-2",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-2.json",
+      "bbox": [
+        50.58123,
+        -3.47253,
+        51.20853,
+        -3.11169
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-3",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-3.json",
+      "bbox": [
+        50.69598,
+        -3.11169,
+        51.03198,
+        -2.97284
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-4",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-4.json",
+      "bbox": [
+        51.032,
+        -3.10971,
+        51.35503,
+        -2.97299
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-5",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-5.json",
+      "bbox": [
+        50.73392,
+        -2.97246,
+        51.17152,
+        -2.70198
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-6",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-6.json",
+      "bbox": [
+        50.57072,
+        -2.70104,
+        51.18859,
+        -2.32065
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-7",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-7.json",
+      "bbox": [
+        51.18859,
+        -2.97266,
+        51.3874,
+        -2.28028
+      ],
+      "streetCount": 1682,
+      "cpzCount": 1,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-8",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-8.json",
+      "bbox": [
+        51.38369,
+        -2.85262,
+        52.34301,
+        -2.27156
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-9",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-9.json",
+      "bbox": [
+        50.71041,
+        -2.02829,
+        50.73216,
+        -1.97139
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-10",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-10.json",
+      "bbox": [
+        50.73218,
+        -2.26607,
+        51.74356,
+        -1.9714
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-11",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-11.json",
+      "bbox": [
+        51.74361,
+        -2.27141,
+        51.86998,
+        -2.2373
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-12",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-12.json",
+      "bbox": [
+        51.74357,
+        -2.23729,
+        51.86988,
+        -2.09185
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-13",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-13.json",
+      "bbox": [
+        51.86999,
+        -2.25947,
+        52.0281,
+        -2.0979
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-14",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-14.json",
+      "bbox": [
+        51.87461,
+        -2.09788,
+        51.92363,
+        -2.08258
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-15",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-15.json",
+      "bbox": [
+        51.87455,
+        -2.08258,
+        51.91741,
+        -2.07335
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-16",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-16.json",
+      "bbox": [
+        51.87682,
+        -2.07335,
+        51.95205,
+        -1.97161
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-17",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-17.json",
+      "bbox": [
+        50.6829,
+        -1.97133,
+        50.72599,
+        -1.92628
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-18",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-18.json",
+      "bbox": [
+        50.72599,
+        -1.97137,
+        50.74855,
+        -1.92629
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-19",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-19.json",
+      "bbox": [
+        50.69914,
+        -1.92628,
+        50.7486,
+        -1.89707
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-20",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-20.json",
+      "bbox": [
+        50.71197,
+        -1.89703,
+        50.74859,
+        -1.87603
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-21",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-21.json",
+      "bbox": [
+        50.71704,
+        -1.87603,
+        50.74861,
+        -1.85752
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-22",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-22.json",
+      "bbox": [
+        50.71933,
+        -1.85752,
+        50.74862,
+        -1.82303
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-23",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-23.json",
+      "bbox": [
+        50.71914,
+        -1.82296,
+        50.74862,
+        -1.78523
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-24",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-24.json",
+      "bbox": [
+        50.7189,
+        -1.78523,
+        50.74855,
+        -1.68901
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-25",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-25.json",
+      "bbox": [
+        50.74863,
+        -1.97058,
+        50.75585,
+        -1.68397
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-26",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-26.json",
+      "bbox": [
+        50.75585,
+        -1.97128,
+        51.71381,
+        -1.50324
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-27",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-27.json",
+      "bbox": [
+        51.71382,
+        -1.97125,
+        51.9439,
+        -1.48981
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-28",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-28.json",
+      "bbox": [
+        51.94391,
+        -1.96937,
+        52.39612,
+        -1.48995
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-29",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-29.json",
+      "bbox": [
+        52.39612,
+        -1.60582,
+        52.46083,
+        -1.53477
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-30",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-30.json",
+      "bbox": [
+        52.39613,
+        -1.53476,
+        52.45918,
+        -1.5167
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-31",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-31.json",
+      "bbox": [
+        52.39616,
+        -1.51666,
+        52.41266,
+        -1.48981
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-32",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-32.json",
+      "bbox": [
+        52.41266,
+        -1.51669,
+        52.45691,
+        -1.48982
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-33",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-33.json",
+      "bbox": [
+        50.77952,
+        -1.45377,
+        51.60526,
+        -1.06516
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-34",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-34.json",
+      "bbox": [
+        50.78261,
+        -1.06515,
+        51.58092,
+        -0.39311
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-35",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-35.json",
+      "bbox": [
+        51.4274,
+        -0.39288,
+        51.47068,
+        -0.33378
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-36",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-36.json",
+      "bbox": [
+        51.47068,
+        -0.39307,
+        51.55766,
+        -0.33379
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-37",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-37.json",
+      "bbox": [
+        51.35721,
+        -0.33378,
+        51.49191,
+        -0.29882
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-38",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-38.json",
+      "bbox": [
+        51.49192,
+        -0.32492,
+        51.55196,
+        -0.29883
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-39",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-39.json",
+      "bbox": [
+        51.55197,
+        -0.33375,
+        51.55949,
+        -0.29882
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-40",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-40.json",
+      "bbox": [
+        51.5595,
+        -0.33128,
+        51.58722,
+        -0.29883
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-41",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-41.json",
+      "bbox": [
+        51.38246,
+        -0.29879,
+        51.49094,
+        -0.25586
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-42",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-42.json",
+      "bbox": [
+        51.49094,
+        -0.29881,
+        51.54143,
+        -0.25585
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-43",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-43.json",
+      "bbox": [
+        51.54143,
+        -0.29881,
+        51.5539,
+        -0.28521
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-44",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-44.json",
+      "bbox": [
+        51.54143,
+        -0.2852,
+        51.55386,
+        -0.25587
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-45",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-45.json",
+      "bbox": [
+        51.5539,
+        -0.29881,
+        51.5716,
+        -0.27982
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-46",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-46.json",
+      "bbox": [
+        51.55397,
+        -0.27981,
+        51.57161,
+        -0.25587
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-47",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-47.json",
+      "bbox": [
+        51.57162,
+        -0.29881,
+        51.60506,
+        -0.26811
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-48",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-48.json",
+      "bbox": [
+        51.57161,
+        -0.2681,
+        51.60526,
+        -0.25585
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-49",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-49.json",
+      "bbox": [
+        51.60599,
+        -1.4898,
+        51.78454,
+        -1.27311
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-50",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-50.json",
+      "bbox": [
+        51.60531,
+        -1.2731,
+        51.78454,
+        -1.26587
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-51",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-51.json",
+      "bbox": [
+        51.60533,
+        -1.26584,
+        51.75643,
+        -1.24073
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-52",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-52.json",
+      "bbox": [
+        51.75644,
+        -1.26587,
+        51.78453,
+        -1.24083
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-53",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-53.json",
+      "bbox": [
+        51.78454,
+        -1.48977,
+        51.87335,
+        -1.26002
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-54",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-54.json",
+      "bbox": [
+        51.87335,
+        -1.48941,
+        52.3878,
+        -1.25221
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-55",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-55.json",
+      "bbox": [
+        52.38783,
+        -1.48981,
+        52.45834,
+        -1.46655
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-56",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-56.json",
+      "bbox": [
+        52.38781,
+        -1.46655,
+        52.45728,
+        -1.25274
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-57",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-57.json",
+      "bbox": [
+        51.60528,
+        -1.24072,
+        51.73754,
+        -1.20534
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-58",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-58.json",
+      "bbox": [
+        51.73754,
+        -1.24071,
+        51.748,
+        -1.20533
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-59",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-59.json",
+      "bbox": [
+        51.748,
+        -1.24072,
+        51.75829,
+        -1.20531
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-60",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-60.json",
+      "bbox": [
+        51.75832,
+        -1.24072,
+        52.46124,
+        -1.20534
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-61",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-61.json",
+      "bbox": [
+        51.60537,
+        -1.20531,
+        51.75639,
+        -0.9627
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-62",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-62.json",
+      "bbox": [
+        51.75639,
+        -1.20531,
+        52.4798,
+        -0.96201
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-63",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-63.json",
+      "bbox": [
+        51.60528,
+        -0.28661,
+        51.61743,
+        -0.25587
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-64",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-64.json",
+      "bbox": [
+        51.61744,
+        -0.96169,
+        52.47997,
+        -0.25585
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-65",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-65.json",
+      "bbox": [
+        52.52425,
+        -3.04415,
+        52.96791,
+        -1.36834
+      ],
+      "streetCount": 1681,
+      "cpzCount": 3,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-66",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-66.json",
+      "bbox": [
+        52.51531,
+        -1.36833,
+        52.9791,
+        -1.27736
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-67",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-67.json",
+      "bbox": [
+        52.52924,
+        -1.27729,
+        52.92673,
+        -1.21416
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-68",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-68.json",
+      "bbox": [
+        52.92673,
+        -1.2773,
+        52.97837,
+        -1.21416
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-69",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-69.json",
+      "bbox": [
+        52.51019,
+        -1.21415,
+        52.77439,
+        -1.17779
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-70",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-70.json",
+      "bbox": [
+        52.77441,
+        -1.21405,
+        52.92285,
+        -1.17779
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-71",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-71.json",
+      "bbox": [
+        52.92286,
+        -1.21416,
+        52.95578,
+        -1.17779
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-72",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-72.json",
+      "bbox": [
+        52.95578,
+        -1.21413,
+        52.98464,
+        -1.1778
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-73",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-73.json",
+      "bbox": [
+        52.48565,
+        -1.1777,
+        52.62705,
+        -1.14345
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-74",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-74.json",
+      "bbox": [
+        52.62705,
+        -1.17774,
+        52.64105,
+        -1.14346
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-75",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-75.json",
+      "bbox": [
+        52.64107,
+        -1.17777,
+        52.90824,
+        -1.14346
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-76",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-76.json",
+      "bbox": [
+        52.90826,
+        -1.17778,
+        52.94463,
+        -1.14347
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-77",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-77.json",
+      "bbox": [
+        52.94464,
+        -1.17779,
+        52.96058,
+        -1.16539
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-78",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-78.json",
+      "bbox": [
+        52.94463,
+        -1.16538,
+        52.9606,
+        -1.14345
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-79",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-79.json",
+      "bbox": [
+        52.96061,
+        -1.17779,
+        52.98464,
+        -1.16068
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-80",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-80.json",
+      "bbox": [
+        52.9606,
+        -1.16068,
+        52.98443,
+        -1.14345
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-81",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-81.json",
+      "bbox": [
+        52.55269,
+        -1.14342,
+        52.6172,
+        -1.11417
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-82",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-82.json",
+      "bbox": [
+        52.6172,
+        -1.14342,
+        52.62884,
+        -1.11417
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-83",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-83.json",
+      "bbox": [
+        52.62885,
+        -1.14344,
+        52.64427,
+        -1.12812
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-84",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-84.json",
+      "bbox": [
+        52.62889,
+        -1.12812,
+        52.64431,
+        -1.11418
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-85",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-85.json",
+      "bbox": [
+        52.64436,
+        -1.14343,
+        52.88069,
+        -1.11418
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-86",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-86.json",
+      "bbox": [
+        52.88083,
+        -1.14336,
+        52.93979,
+        -1.11418
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-87",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-87.json",
+      "bbox": [
+        52.93979,
+        -1.14342,
+        52.95615,
+        -1.11544
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-88",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-88.json",
+      "bbox": [
+        52.95616,
+        -1.14345,
+        52.9846,
+        -1.11421
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-89",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-89.json",
+      "bbox": [
+        52.57625,
+        -1.11416,
+        52.62673,
+        -1.07528
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-90",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-90.json",
+      "bbox": [
+        52.62674,
+        -1.1141,
+        52.63965,
+        -1.07593
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-91",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-91.json",
+      "bbox": [
+        52.63965,
+        -1.11414,
+        52.66565,
+        -1.07531
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-92",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-92.json",
+      "bbox": [
+        52.66566,
+        -1.11417,
+        52.98462,
+        -1.07531
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-93",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-93.json",
+      "bbox": [
+        52.47997,
+        -1.07526,
+        52.90626,
+        -0.63972
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-94",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-94.json",
+      "bbox": [
+        52.90629,
+        -1.07527,
+        52.9833,
+        -0.6458
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-95",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-95.json",
+      "bbox": [
+        52.90626,
+        -0.64578,
+        52.92722,
+        -0.63972
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-96",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-96.json",
+      "bbox": [
+        52.64713,
+        -0.50592,
+        52.66018,
+        -0.47781
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-97",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-97.json",
+      "bbox": [
+        52.52958,
+        -0.47781,
+        52.66135,
+        -0.25588
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-98",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-98.json",
+      "bbox": [
+        52.66135,
+        -0.63972,
+        52.98456,
+        -0.37946
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-99",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-99.json",
+      "bbox": [
+        52.67006,
+        -0.37946,
+        52.98466,
+        -0.28766
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-100",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-100.json",
+      "bbox": [
+        53.17674,
+        -3.06657,
+        53.48607,
+        -2.73373
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-101",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-101.json",
+      "bbox": [
+        53.30262,
+        -2.73371,
+        53.4753,
+        -2.28448
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-102",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-102.json",
+      "bbox": [
+        53.08675,
+        -2.28437,
+        53.48644,
+        -2.2038
+      ],
+      "streetCount": 1681,
+      "cpzCount": 1,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-103",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-103.json",
+      "bbox": [
+        53.01609,
+        -2.20378,
+        53.48643,
+        -1.30816
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-104",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-104.json",
+      "bbox": [
+        52.98585,
+        -1.30813,
+        53.10113,
+        -1.20765
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-105",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-105.json",
+      "bbox": [
+        52.98467,
+        -1.20761,
+        53.05446,
+        -1.17424
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-106",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-106.json",
+      "bbox": [
+        53.10113,
+        -1.305,
+        53.14283,
+        -1.17436
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-107",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-107.json",
+      "bbox": [
+        53.14285,
+        -1.27618,
+        53.48623,
+        -1.17503
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-108",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-108.json",
+      "bbox": [
+        53.48669,
+        -3.07127,
+        53.7529,
+        -2.66245
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-109",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-109.json",
+      "bbox": [
+        53.75291,
+        -3.05419,
+        53.91331,
+        -2.66225
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-110",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-110.json",
+      "bbox": [
+        53.48644,
+        -2.66209,
+        53.91064,
+        -2.19922
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-111",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-111.json",
+      "bbox": [
+        53.48644,
+        -2.19905,
+        53.91277,
+        -1.17426
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-112",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-112.json",
+      "bbox": [
+        53.91348,
+        -3.02995,
+        54.90418,
+        -1.40733
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-113",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-113.json",
+      "bbox": [
+        54.86074,
+        -1.40725,
+        54.90418,
+        -1.36199
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-114",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-114.json",
+      "bbox": [
+        54.90418,
+        -1.53872,
+        54.91382,
+        -1.37083
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-115",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-115.json",
+      "bbox": [
+        54.91382,
+        -2.00432,
+        55.76907,
+        -1.36322
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-116",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-116.json",
+      "bbox": [
+        52.98467,
+        -1.17423,
+        53.05211,
+        -1.12095
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-117",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-117.json",
+      "bbox": [
+        52.98469,
+        -1.12082,
+        53.0814,
+        -0.78229
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-118",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-118.json",
+      "bbox": [
+        53.08351,
+        -1.17409,
+        53.38022,
+        -1.1103
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-119",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-119.json",
+      "bbox": [
+        53.08141,
+        -1.11027,
+        53.41421,
+        -0.78119
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-120",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-120.json",
+      "bbox": [
+        53.46557,
+        -1.174,
+        53.51725,
+        -1.1215
+      ],
+      "streetCount": 840,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-121",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-121.json",
+      "bbox": [
+        53.51728,
+        -1.16939,
+        53.52202,
+        -1.12142
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-122",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-122.json",
+      "bbox": [
+        53.52203,
+        -1.16217,
+        53.52683,
+        -1.12147
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-123",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-123.json",
+      "bbox": [
+        53.52684,
+        -1.17419,
+        53.62279,
+        -1.12141
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-124",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-124.json",
+      "bbox": [
+        53.42976,
+        -1.1214,
+        53.53061,
+        -1.10179
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-125",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-125.json",
+      "bbox": [
+        53.53063,
+        -1.12116,
+        53.54338,
+        -1.10171
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-126",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-126.json",
+      "bbox": [
+        53.41571,
+        -1.1017,
+        53.6015,
+        -1.02891
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-127",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-127.json",
+      "bbox": [
+        53.41422,
+        -1.0289,
+        53.6311,
+        -0.78489
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-128",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-128.json",
+      "bbox": [
+        52.99383,
+        -0.7811,
+        53.20299,
+        -0.55131
+      ],
+      "streetCount": 840,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-129",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-129.json",
+      "bbox": [
+        53.20299,
+        -0.68307,
+        53.2302,
+        -0.55039
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-130",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-130.json",
+      "bbox": [
+        53.16424,
+        -0.55039,
+        53.22051,
+        -0.5403
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-131",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-131.json",
+      "bbox": [
+        53.22054,
+        -0.55039,
+        53.23043,
+        -0.5403
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-132",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-132.json",
+      "bbox": [
+        52.98469,
+        -0.54027,
+        53.2237,
+        -0.5325
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-133",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-133.json",
+      "bbox": [
+        53.2237,
+        -0.54029,
+        53.23043,
+        -0.53222
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-134",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-134.json",
+      "bbox": [
+        52.98674,
+        -0.53222,
+        53.23043,
+        -0.41404
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-135",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-135.json",
+      "bbox": [
+        52.98466,
+        -0.41401,
+        53.21152,
+        -0.27591
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-136",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-136.json",
+      "bbox": [
+        53.23065,
+        -0.77239,
+        53.23726,
+        -0.5517
+      ],
+      "streetCount": 840,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-137",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-137.json",
+      "bbox": [
+        53.23044,
+        -0.5517,
+        53.23784,
+        -0.54287
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-138",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-138.json",
+      "bbox": [
+        53.23044,
+        -0.54286,
+        53.23785,
+        -0.53122
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-139",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-139.json",
+      "bbox": [
+        53.23043,
+        -0.53122,
+        53.23784,
+        -0.50542
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-140",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-140.json",
+      "bbox": [
+        53.23786,
+        -0.77986,
+        53.31236,
+        -0.53793
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-141",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-141.json",
+      "bbox": [
+        53.23786,
+        -0.53792,
+        53.31102,
+        -0.29721
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-142",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-142.json",
+      "bbox": [
+        53.38908,
+        -0.78115,
+        53.41324,
+        -0.77261
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-143",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-143.json",
+      "bbox": [
+        53.31251,
+        -0.7726,
+        53.74565,
+        -0.31329
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-144",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-144.json",
+      "bbox": [
+        50.7563,
+        -0.00809,
+        51.13626,
+        0.27324
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-145",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-145.json",
+      "bbox": [
+        51.13626,
+        0.11046,
+        51.1874,
+        0.27325
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-146",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-146.json",
+      "bbox": [
+        51.18884,
+        0.04019,
+        51.28371,
+        0.19001
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-147",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-147.json",
+      "bbox": [
+        51.1874,
+        0.19002,
+        51.28335,
+        0.27322
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-148",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-148.json",
+      "bbox": [
+        51.29841,
+        -0.21064,
+        51.3584,
+        -0.12223
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-149",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-149.json",
+      "bbox": [
+        51.29546,
+        -0.12223,
+        51.35895,
+        -0.0972
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-150",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-150.json",
+      "bbox": [
+        51.3104,
+        -0.0972,
+        51.35897,
+        -0.01822
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-151",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-151.json",
+      "bbox": [
+        51.28371,
+        -0.01822,
+        51.35888,
+        0.26976
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-152",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-152.json",
+      "bbox": [
+        51.35904,
+        -0.25469,
+        51.38651,
+        -0.11345
+      ],
+      "streetCount": 840,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-153",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-153.json",
+      "bbox": [
+        51.35938,
+        -0.11344,
+        51.38647,
+        -0.10887
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-154",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-154.json",
+      "bbox": [
+        51.3599,
+        -0.10886,
+        51.37679,
+        -0.10247
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-155",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-155.json",
+      "bbox": [
+        51.37681,
+        -0.10886,
+        51.3865,
+        -0.10248
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-156",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-156.json",
+      "bbox": [
+        51.35953,
+        -0.10246,
+        51.37244,
+        -0.09719
+      ],
+      "streetCount": 840,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-157",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-157.json",
+      "bbox": [
+        51.35902,
+        -0.09719,
+        51.37252,
+        -0.08831
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-158",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-158.json",
+      "bbox": [
+        51.37254,
+        -0.10247,
+        51.38648,
+        -0.09553
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-159",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-159.json",
+      "bbox": [
+        51.37257,
+        -0.09553,
+        51.3865,
+        -0.08831
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-160",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-160.json",
+      "bbox": [
+        51.35899,
+        -0.0883,
+        51.37747,
+        -0.06631
+      ],
+      "streetCount": 1681,
+      "cpzCount": 1,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-161",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-161.json",
+      "bbox": [
+        51.37748,
+        -0.0883,
+        51.38646,
+        -0.08162
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-162",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-162.json",
+      "bbox": [
+        51.37748,
+        -0.08161,
+        51.38649,
+        -0.06618
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-163",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-163.json",
+      "bbox": [
+        51.35903,
+        -0.06617,
+        51.3865,
+        0.07791
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-164",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-164.json",
+      "bbox": [
+        51.35908,
+        0.07791,
+        51.3865,
+        0.09702
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-165",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-165.json",
+      "bbox": [
+        51.35897,
+        0.09703,
+        51.38645,
+        0.25158
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-166",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-166.json",
+      "bbox": [
+        51.38651,
+        -0.25469,
+        51.45232,
+        -0.11621
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-167",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-167.json",
+      "bbox": [
+        51.38651,
+        -0.1162,
+        51.45211,
+        -0.10575
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-168",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-168.json",
+      "bbox": [
+        51.38651,
+        -0.10575,
+        51.39607,
+        -0.09805
+      ],
+      "streetCount": 840,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-169",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-169.json",
+      "bbox": [
+        51.38651,
+        -0.09804,
+        51.39609,
+        -0.09016
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-170",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-170.json",
+      "bbox": [
+        51.3961,
+        -0.10572,
+        51.45222,
+        -0.09022
+      ],
+      "streetCount": 1682,
+      "cpzCount": 1,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-171",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-171.json",
+      "bbox": [
+        51.38653,
+        -0.09016,
+        51.40962,
+        -0.072
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-172",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-172.json",
+      "bbox": [
+        51.38651,
+        -0.072,
+        51.40969,
+        -0.0275
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-173",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-173.json",
+      "bbox": [
+        51.40985,
+        -0.0901,
+        51.45232,
+        -0.05245
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-174",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-174.json",
+      "bbox": [
+        51.4097,
+        -0.05245,
+        51.45238,
+        -0.02749
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-175",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-175.json",
+      "bbox": [
+        51.38675,
+        -0.02748,
+        51.42871,
+        0.0105
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-176",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-176.json",
+      "bbox": [
+        51.39059,
+        0.0105,
+        51.42867,
+        0.02147
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-177",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-177.json",
+      "bbox": [
+        51.42875,
+        -0.02747,
+        51.45237,
+        -0.00405
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-178",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-178.json",
+      "bbox": [
+        51.42872,
+        -0.00403,
+        51.45236,
+        0.02145
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-179",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-179.json",
+      "bbox": [
+        51.38651,
+        0.02147,
+        51.44053,
+        0.03458
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-180",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-180.json",
+      "bbox": [
+        51.38655,
+        0.03461,
+        51.45016,
+        0.10557
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-181",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-181.json",
+      "bbox": [
+        51.38651,
+        0.10568,
+        51.45191,
+        0.2135
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-182",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-182.json",
+      "bbox": [
+        51.3941,
+        0.2135,
+        51.45236,
+        0.27324
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-183",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-183.json",
+      "bbox": [
+        50.76231,
+        0.27325,
+        51.17938,
+        0.51571
+      ],
+      "streetCount": 1681,
+      "cpzCount": 2,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-184",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-184.json",
+      "bbox": [
+        51.17941,
+        0.27325,
+        51.22575,
+        0.51129
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-185",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-185.json",
+      "bbox": [
+        51.22575,
+        0.27452,
+        51.28408,
+        0.51273
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-186",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-186.json",
+      "bbox": [
+        51.22972,
+        0.51275,
+        51.28405,
+        0.52649
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-187",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-187.json",
+      "bbox": [
+        50.85039,
+        0.52716,
+        51.15739,
+        0.86658
+      ],
+      "streetCount": 1681,
+      "cpzCount": 2,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-188",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-188.json",
+      "bbox": [
+        50.94932,
+        0.86659,
+        51.15736,
+        0.90359
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-189",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-189.json",
+      "bbox": [
+        51.22885,
+        0.52649,
+        51.28401,
+        0.53917
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-190",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-190.json",
+      "bbox": [
+        51.15745,
+        0.53917,
+        51.28394,
+        0.89705
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-191",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-191.json",
+      "bbox": [
+        51.28418,
+        0.27502,
+        51.43374,
+        0.37064
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-192",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-192.json",
+      "bbox": [
+        51.28517,
+        0.37067,
+        51.43368,
+        0.43929
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-193",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-193.json",
+      "bbox": [
+        51.43376,
+        0.2733,
+        51.45236,
+        0.35922
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-194",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-194.json",
+      "bbox": [
+        51.43374,
+        0.35924,
+        51.44527,
+        0.39576
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-195",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-195.json",
+      "bbox": [
+        51.28418,
+        0.4393,
+        51.43274,
+        0.50857
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-196",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-196.json",
+      "bbox": [
+        51.28408,
+        0.50857,
+        51.37993,
+        0.73106
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-197",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-197.json",
+      "bbox": [
+        51.31844,
+        0.73107,
+        51.44233,
+        0.77547
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-198",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-198.json",
+      "bbox": [
+        51.2993,
+        0.77549,
+        51.44022,
+        0.90352
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-199",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-199.json",
+      "bbox": [
+        50.92908,
+        0.90369,
+        51.09368,
+        1.14543
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-200",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-200.json",
+      "bbox": [
+        51.07323,
+        1.14544,
+        51.09373,
+        1.17192
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-201",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-201.json",
+      "bbox": [
+        51.09381,
+        0.9036,
+        51.28098,
+        1.08463
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-202",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-202.json",
+      "bbox": [
+        51.09373,
+        1.08463,
+        51.28098,
+        1.17068
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-203",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-203.json",
+      "bbox": [
+        51.28242,
+        0.90388,
+        51.40894,
+        1.04975
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-204",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-204.json",
+      "bbox": [
+        51.28101,
+        1.04975,
+        51.3658,
+        1.08424
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-205",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-205.json",
+      "bbox": [
+        51.281,
+        1.08425,
+        51.3655,
+        1.17084
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-206",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-206.json",
+      "bbox": [
+        51.3655,
+        1.0971,
+        51.37306,
+        1.17181
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-207",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-207.json",
+      "bbox": [
+        51.07586,
+        1.17193,
+        51.08708,
+        1.19736
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-208",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-208.json",
+      "bbox": [
+        51.08709,
+        1.17196,
+        51.2745,
+        1.29836
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-209",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-209.json",
+      "bbox": [
+        51.11451,
+        1.29836,
+        51.21283,
+        1.40296
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-210",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-210.json",
+      "bbox": [
+        51.21284,
+        1.29967,
+        51.27523,
+        1.40465
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-211",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-211.json",
+      "bbox": [
+        51.27523,
+        1.17215,
+        51.38619,
+        1.3692
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-212",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-212.json",
+      "bbox": [
+        51.32733,
+        1.36936,
+        51.39214,
+        1.39514
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-213",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-213.json",
+      "bbox": [
+        51.32618,
+        1.39518,
+        51.34625,
+        1.43806
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-214",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-214.json",
+      "bbox": [
+        51.34628,
+        1.39515,
+        51.39175,
+        1.44595
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-215",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-215.json",
+      "bbox": [
+        51.4741,
+        -0.25584,
+        51.53397,
+        -0.21888
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-216",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-216.json",
+      "bbox": [
+        51.53397,
+        -0.25583,
+        51.53755,
+        -0.21887
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-217",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-217.json",
+      "bbox": [
+        51.53756,
+        -0.25583,
+        51.54582,
+        -0.23785
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-218",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-218.json",
+      "bbox": [
+        51.53755,
+        -0.23781,
+        51.54581,
+        -0.21887
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-219",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-219.json",
+      "bbox": [
+        51.54583,
+        -0.25581,
+        51.55549,
+        -0.23592
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-220",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-220.json",
+      "bbox": [
+        51.5555,
+        -0.25583,
+        51.57671,
+        -0.23593
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-221",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-221.json",
+      "bbox": [
+        51.54582,
+        -0.23592,
+        51.55397,
+        -0.21888
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-222",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-222.json",
+      "bbox": [
+        51.55397,
+        -0.23591,
+        51.57671,
+        -0.21889
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-223",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-223.json",
+      "bbox": [
+        51.52804,
+        -0.21886,
+        51.541,
+        -0.19923
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-224",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-224.json",
+      "bbox": [
+        51.54101,
+        -0.21886,
+        51.54976,
+        -0.19923
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-225",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-225.json",
+      "bbox": [
+        51.54977,
+        -0.21887,
+        51.56348,
+        -0.19925
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-226",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-226.json",
+      "bbox": [
+        51.56348,
+        -0.21883,
+        51.5767,
+        -0.19923
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-227",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-227.json",
+      "bbox": [
+        51.45253,
+        -0.1992,
+        51.5374,
+        -0.09677
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-228",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-228.json",
+      "bbox": [
+        51.53743,
+        -0.19923,
+        51.5766,
+        -0.10304
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-229",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-229.json",
+      "bbox": [
+        51.44669,
+        -0.11146,
+        51.50389,
+        -0.05009
+      ],
+      "streetCount": 1682,
+      "cpzCount": 28,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-230",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-230.json",
+      "bbox": [
+        51.48194,
+        -0.10921,
+        51.57653,
+        -0.05268
+      ],
+      "streetCount": 1682,
+      "cpzCount": 4,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-231",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-231.json",
+      "bbox": [
+        51.45238,
+        -0.05259,
+        51.46799,
+        -0.00981
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-232",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-232.json",
+      "bbox": [
+        51.45242,
+        -0.0098,
+        51.46798,
+        0.00427
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-233",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-233.json",
+      "bbox": [
+        51.46799,
+        -0.06026,
+        51.50864,
+        0.00416
+      ],
+      "streetCount": 1681,
+      "cpzCount": 4,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-234",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-234.json",
+      "bbox": [
+        51.49932,
+        -0.05258,
+        51.56137,
+        0.00427
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-235",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-235.json",
+      "bbox": [
+        51.56175,
+        -0.05213,
+        51.5767,
+        -0.02028
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-236",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-236.json",
+      "bbox": [
+        51.56138,
+        -0.02028,
+        51.5767,
+        -0.01235
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-237",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-237.json",
+      "bbox": [
+        51.56138,
+        -0.01234,
+        51.5767,
+        -0.00402
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-238",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-238.json",
+      "bbox": [
+        51.56138,
+        -0.00401,
+        51.5767,
+        0.00428
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-239",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-239.json",
+      "bbox": [
+        51.45238,
+        0.00429,
+        51.55543,
+        0.06663
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-240",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-240.json",
+      "bbox": [
+        51.55544,
+        0.00431,
+        51.5629,
+        0.06791
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-241",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-241.json",
+      "bbox": [
+        51.56291,
+        0.00428,
+        51.57668,
+        0.01624
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-242",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-242.json",
+      "bbox": [
+        51.5629,
+        0.01628,
+        51.5767,
+        0.0678
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-243",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-243.json",
+      "bbox": [
+        51.45715,
+        0.06803,
+        51.55852,
+        0.0903
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-244",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-244.json",
+      "bbox": [
+        51.55852,
+        0.06791,
+        51.5767,
+        0.09026
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-245",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-245.json",
+      "bbox": [
+        51.46127,
+        0.0903,
+        51.57664,
+        0.10832
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-246",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-246.json",
+      "bbox": [
+        51.45238,
+        0.10832,
+        51.5767,
+        0.6113
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-247",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-247.json",
+      "bbox": [
+        51.57681,
+        -0.25584,
+        51.60207,
+        -0.23909
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-248",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-248.json",
+      "bbox": [
+        51.57671,
+        -0.23908,
+        51.60157,
+        -0.22806
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-249",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-249.json",
+      "bbox": [
+        51.57675,
+        -0.22806,
+        51.5993,
+        -0.21546
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-250",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-250.json",
+      "bbox": [
+        51.57671,
+        -0.21545,
+        51.60204,
+        -0.19848
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-251",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-251.json",
+      "bbox": [
+        51.57672,
+        -0.19848,
+        51.60207,
+        -0.173
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-252",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-252.json",
+      "bbox": [
+        51.57673,
+        -0.173,
+        51.61001,
+        -0.04137
+      ],
+      "streetCount": 1682,
+      "cpzCount": 8,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-253",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-253.json",
+      "bbox": [
+        51.57675,
+        -0.04136,
+        51.58908,
+        -0.0294
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-254",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-254.json",
+      "bbox": [
+        51.58908,
+        -0.04135,
+        51.60207,
+        -0.0294
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-255",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-255.json",
+      "bbox": [
+        51.57672,
+        -0.02939,
+        51.58807,
+        -0.01588
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-256",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-256.json",
+      "bbox": [
+        51.58807,
+        -0.0294,
+        51.60151,
+        -0.01588
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-257",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-257.json",
+      "bbox": [
+        51.57672,
+        -0.01587,
+        51.5865,
+        -0.00109
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-258",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-258.json",
+      "bbox": [
+        51.5865,
+        -0.01588,
+        51.60198,
+        -0.0011
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-259",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-259.json",
+      "bbox": [
+        51.57672,
+        -0.00109,
+        51.60196,
+        0.02164
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-260",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-260.json",
+      "bbox": [
+        51.57673,
+        0.02165,
+        51.60088,
+        0.03263
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-261",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-261.json",
+      "bbox": [
+        51.57671,
+        0.03263,
+        51.60207,
+        0.07223
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-262",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-262.json",
+      "bbox": [
+        51.57671,
+        0.07225,
+        51.60206,
+        0.39568
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-263",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-263.json",
+      "bbox": [
+        51.60213,
+        -0.25584,
+        51.64881,
+        -0.21423
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-264",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-264.json",
+      "bbox": [
+        51.60208,
+        -0.2142,
+        51.64912,
+        -0.18673
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-265",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-265.json",
+      "bbox": [
+        51.60209,
+        -0.18671,
+        51.61747,
+        -0.15328
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-266",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-266.json",
+      "bbox": [
+        51.61747,
+        -0.18668,
+        51.64911,
+        -0.1533
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-267",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-267.json",
+      "bbox": [
+        51.6021,
+        -0.15328,
+        51.64659,
+        -0.01023
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-268",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-268.json",
+      "bbox": [
+        51.60211,
+        -0.01023,
+        51.64633,
+        0.00723
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-269",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-269.json",
+      "bbox": [
+        51.60217,
+        0.00723,
+        51.64286,
+        0.03474
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-270",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-270.json",
+      "bbox": [
+        51.60207,
+        0.03476,
+        51.64876,
+        0.62547
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-271",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-271.json",
+      "bbox": [
+        51.64912,
+        -0.25505,
+        52.6749,
+        -0.11865
+      ],
+      "streetCount": 1681,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-272",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-272.json",
+      "bbox": [
+        52.67499,
+        -0.17116,
+        52.78832,
+        -0.10918
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-273",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-273.json",
+      "bbox": [
+        52.78833,
+        -0.22492,
+        52.97746,
+        -0.04702
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-274",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-274.json",
+      "bbox": [
+        51.6506,
+        -0.04462,
+        52.97512,
+        1.26747
+      ],
+      "streetCount": 1682,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-275",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-275.json",
+      "bbox": [
+        52.97512,
+        -0.04701,
+        52.98328,
+        -0.02454
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-276",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-276.json",
+      "bbox": [
+        52.97512,
+        -0.02454,
+        52.98328,
+        0.0615
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-277",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-277.json",
+      "bbox": [
+        52.98329,
+        -0.22317,
+        53.20866,
+        0.09378
+      ],
+      "streetCount": 840,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-278",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-278.json",
+      "bbox": [
+        53.02848,
+        0.0938,
+        53.19485,
+        0.33522
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-279",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-279.json",
+      "bbox": [
+        53.12956,
+        0.33533,
+        53.14531,
+        0.34676
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-280",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-280.json",
+      "bbox": [
+        53.14532,
+        0.33526,
+        53.20113,
+        0.35331
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-281",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-281.json",
+      "bbox": [
+        53.20866,
+        -0.12372,
+        53.34156,
+        0.26366
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-282",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-282.json",
+      "bbox": [
+        53.21246,
+        0.26367,
+        53.34132,
+        0.34425
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-283",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-283.json",
+      "bbox": [
+        53.34157,
+        -0.02722,
+        53.3662,
+        0.2639
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    },
+    {
+      "id": "dtro-284",
+      "name": "DfT D-TRO",
+      "file": "./data/dtro/dtro-284.json",
+      "bbox": [
+        53.36621,
+        -0.24649,
+        54.09145,
+        0.21923
+      ],
+      "streetCount": 841,
+      "cpzCount": 0,
+      "coverage": "hd-bays"
+    }
+  ]
 }

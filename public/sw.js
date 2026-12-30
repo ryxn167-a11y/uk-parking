@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uk-parking-shell-v6';
+const CACHE_NAME = 'uk-parking-shell-v7';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

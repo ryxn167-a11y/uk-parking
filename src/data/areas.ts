@@ -149,13 +149,14 @@ export async function loadAreasForBBox(bbox: BBox): Promise<{
   const matching = sortByCenterDistance(findIntersectingAreas(areas, bbox), bbox);
   const dtroMatching = sortByCenterDistance(findIntersectingDtroAreas(dtroAreas, bbox), bbox);
 
-  if (matching.length > 10 || dtroMatching.length > 10) {
+  if (matching.length > 10) {
     return { matching, loadedNow: [], dtroMatching, dtroLoadedNow: [], tooWide: true };
   }
 
+  const dtroToFetch = dtroMatching.slice(0, 12);
   const [fetchedCouncil, fetchedDtro] = await Promise.all([
     Promise.all(matching.map((a) => fetchOneChunk(a, loadedChunks, 'council'))),
-    Promise.all(dtroMatching.map((a) => fetchOneChunk(a, loadedDtroChunks, 'dtro'))),
+    Promise.all(dtroToFetch.map((a) => fetchOneChunk(a, loadedDtroChunks, 'dtro'))),
   ]);
   const loadedNow = fetchedCouncil.filter((c): c is AreaChunkData => c !== null);
   const dtroLoadedNow = fetchedDtro.filter((c): c is AreaChunkData => c !== null);

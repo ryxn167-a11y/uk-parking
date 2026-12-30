@@ -271,6 +271,8 @@ export function parseTimesOfOperation(raw: string | undefined | null): ScheduleW
         if (startMin === null || endMin === null) continue;
         if (endMin > startMin) {
           windows.push({ days, startMin, endMin });
+        } else if (startMin === 0 && endMin === 0) {
+          windows.push({ days, startMin: 0, endMin: 1440 });
         } else if (endMin < startMin) {
           windows.push({ days, startMin, endMin: 1440 });
           const nextDays = days.map((d) => (d + 1) % 7);

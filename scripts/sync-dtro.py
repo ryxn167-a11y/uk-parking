@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import csv
 import gzip
 import hashlib
 import io
@@ -38,9 +39,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
+csv.field_size_limit(sys.maxsize)
+
 DEFAULT_BASE_URL = "https://dtro.dft.gov.uk/v1"
 DEFAULT_OUTPUT_DIR = "public/data/dtro"
-MAX_TILE_SPOTS = 1500
+MAX_TILE_SPOTS = 1800
 MAX_TILE_BYTES = 1_000_000
 
 PARKING_SEARCH_TYPES = [
@@ -289,7 +292,7 @@ def _convert_coord(token: str, srid: int) -> list[float] | None:
 
     if not (49.0 <= lat <= 61.5 and -9.5 <= lon <= 2.5):
         return None
-    return [round(lon, 6), round(lat, 6)]
+    return [round(lon, 5), round(lat, 5)]
 
 
 def _parse_coord_seq(seq: str, srid: int) -> list[list[float]]:
@@ -514,14 +517,25 @@ def _walk_conditions(
     node: Any,
     parent_negated: bool = False,
 ) -> Iterator[tuple[dict[str, Any], bool]]:
-    if not node or not isinstance(node, dict):
+    if not node:
         return
-    if "conditionSet" in node and isinstance(node["conditionSet"], dict):
-        cs = node["conditionSet"]
-        cs_neg = parent_negated ^ bool(cs.get("negate", False))
-        for child in cs.get("conditions") or []:
-            yield from _walk_conditions(child, cs_neg)
+    if isinstance(node, list):
+        for item in node:
+            yield from _walk_conditions(item, parent_negated)
         return
+    if not isinstance(node, dict):
+        return
+    if "conditionSet" in node:
+        cs_val = node["conditionSet"]
+        if isinstance(cs_val, list):
+            for cs in cs_val:
+                yield from _walk_conditions(cs, parent_negated)
+            return
+        if isinstance(cs_val, dict):
+            cs_neg = parent_negated ^ bool(cs_val.get("negate", False))
+            for child in cs_val.get("conditions") or []:
+                yield from _walk_conditions(child, cs_neg)
+            return
     if "conditions" in node and isinstance(node["conditions"], list):
         cs_neg = parent_negated ^ bool(node.get("negate", False))
         for child in node["conditions"]:
@@ -545,6 +559,8 @@ def _extract_conditions_info(regulation: dict[str, Any]) -> dict[str, Any]:
     roots: list[Any] = []
     if regulation.get("condition"):
         roots.append(regulation["condition"])
+    if regulation.get("conditions"):
+        roots.append(regulation["conditions"])
     if regulation.get("conditionSet"):
         roots.append({"conditionSet": regulation["conditionSet"]})
 
@@ -577,9 +593,14 @@ def _extract_conditions_info(regulation: dict[str, Any]) -> dict[str, Any]:
                             s_hh = _fmt_hhmm(rt.get("startTimeOfPeriod", ""))
                             e_hh = _fmt_hhmm(rt.get("endTimeOfPeriod", ""))
                             if s_hh and e_hh:
+                                if s_hh == "00:00" and e_hh in ("00:00", "23:59"):
+                                    e_hh = "24:00"
                                 t_ranges.append(f"{s_hh}-{e_hh}")
                     if t_ranges:
-                        clause = f"{day_label} {', '.join(t_ranges)}"
+                        if day_label == "Daily" and t_ranges == ["00:00-24:00"]:
+                            clause = "At Any Time"
+                        else:
+                            clause = f"{day_label} {', '.join(t_ranges)}"
                         if clause not in time_clauses:
                             time_clauses.append(clause)
                     elif days_list:
@@ -645,6 +666,28 @@ def _fmt_max_stay(msnr: dict[str, Any]) -> str:
     return parts[0]
 
 
+def _extract_max_stay_from_desc(desc: str) -> str:
+    if not desc:
+        return ""
+    m = re.search(
+        r"\b(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)\b(?:\s*,?\s*no\s+return(?:\s+within)?\s+(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?))?",
+        desc,
+        re.I,
+    )
+    if not m:
+        return ""
+    val = m.group(1)
+    unit = "hour" if m.group(2).lower().startswith("h") else "min"
+    unit_p = f"{unit}s" if val != "1" else unit
+    out = f"{val} {unit_p}"
+    if m.group(3) and m.group(4):
+        nr_val = m.group(3)
+        nr_unit = "hour" if m.group(4).lower().startswith("h") else "min"
+        nr_unit_p = f"{nr_unit}s" if nr_val != "1" else nr_unit
+        out = f"{out} (no return {nr_val} {nr_unit_p})"
+    return out
+
+
 def _fmt_rate_table(rate_table: dict[str, Any]) -> str:
     collections = rate_table.get("rateLineCollection") or []
     snippets: list[str] = []
@@ -673,6 +716,10 @@ def _fmt_rate_table(rate_table: dict[str, Any]) -> str:
 
 def _extract_geometries(place: dict[str, Any]) -> list[dict[str, Any]]:
     geoms: list[dict[str, Any]] = []
+    containers = [place]
+    if isinstance(place.get("geometry"), dict):
+        containers.append(place["geometry"])
+
     candidates = [
         ("linearGeometry", "linestring"),
         ("linearGeometry", "lineString"),
@@ -680,18 +727,19 @@ def _extract_geometries(place: dict[str, Any]) -> list[dict[str, Any]]:
         ("polygon", "polygon"),
         ("pointGeometry", "point"),
     ]
-    for obj_key, field_key in candidates:
-        sub = place.get(obj_key)
-        if isinstance(sub, dict) and sub.get(field_key):
-            g = parse_wkt_to_geojson(sub[field_key])
-            if g:
-                geoms.append(g)
-        elif isinstance(sub, list):
-            for item in sub:
-                if isinstance(item, dict) and item.get(field_key):
-                    g = parse_wkt_to_geojson(item[field_key])
-                    if g:
-                        geoms.append(g)
+    for container in containers:
+        for obj_key, field_key in candidates:
+            sub = container.get(obj_key)
+            if isinstance(sub, dict) and sub.get(field_key):
+                g = parse_wkt_to_geojson(sub[field_key])
+                if g:
+                    geoms.append(g)
+            elif isinstance(sub, list):
+                for item in sub:
+                    if isinstance(item, dict) and item.get(field_key):
+                        g = parse_wkt_to_geojson(item[field_key])
+                        if g:
+                            geoms.append(g)
     return geoms
 
 
@@ -751,107 +799,125 @@ def parse_dtro_record(
         if "proposal" in reporting or "consultation" in reporting:
             continue
 
-        reg = prov.get("regulation")
-        if not isinstance(reg, dict):
-            continue
-
-        # v5 uses regulation.regulationType; v3.5/v4 uses regulation.generalRegulation.regulationType
-        reg_type = reg.get("regulationType")
-        if not reg_type and isinstance(reg.get("generalRegulation"), dict):
-            reg_type = reg["generalRegulation"].get("regulationType")
-        if not reg_type or not isinstance(reg_type, str):
-            continue
-
-        if reg_type not in REGULATION_LABELS and reg_type not in CPZ_TYPES:
-            continue
-
-        cond_info = _extract_conditions_info(reg)
-
-        # Skip expired orders / TTROs
-        latest_end: datetime | None = cond_info["latestEnd"]
-        if latest_end is not None and latest_end < as_of_start:
-            continue
-
-        earliest_start: datetime | None = cond_info["earliestStart"]
-        if reg_type in SUSPENSION_TYPES and earliest_start is not None and earliest_start > suspension_horizon:
+        reg_raw = prov.get("regulation")
+        regs = reg_raw if isinstance(reg_raw, list) else ([reg_raw] if isinstance(reg_raw, dict) else [])
+        if not regs:
             continue
 
         prov_ref = str(prov.get("reference") or f"{source.get('reference', 'unknown')}-{p_idx}")
         prov_desc = str(prov.get("provisionDescription") or "").strip()
-        times_str = cond_info["timesOfOperation"]
-        if not times_str and (reg_type in NO_WAITING_TYPES or reg_type in REGULATION_LABELS):
-            times_str = "At Any Time"
-
         places = prov.get("regulatedPlace") or []
-        for pl_idx, place in enumerate(places):
-            if not isinstance(place, dict):
-                continue
-            pl_type = str(place.get("type") or "regulationLocation")
-            if pl_type == "diversionRoute":
+
+        for r_idx, reg in enumerate(regs):
+            if not isinstance(reg, dict):
                 continue
 
-            geoms = _extract_geometries(place)
-            if not geoms:
+            # v5 uses regulation.regulationType; v3.x/v4 uses regulation.generalRegulation.regulationType
+            reg_type = reg.get("regulationType")
+            if not reg_type and isinstance(reg.get("generalRegulation"), dict):
+                reg_type = reg["generalRegulation"].get("regulationType")
+            if not reg_type or not isinstance(reg_type, str):
                 continue
 
-            place_desc = str(place.get("description") or "").strip()
-            street_name = _extract_street_name(place_desc, tro_name, "Restricted Street")
-
-            if reg_type in CPZ_TYPES:
-                for g_idx, g in enumerate(geoms):
-                    if g["type"] not in ("Polygon", "MultiPolygon"):
-                        continue
-                    digest = hashlib.sha1(f"{prov_ref}:{pl_idx}:{g_idx}:{reg_type}".encode()).hexdigest()[:12]
-                    cpz_zones.append({
-                        "id": f"dtro-cpz-{digest}",
-                        "code": "RPZ" if "Restricted" in reg_type else "CPZ",
-                        "name": street_name,
-                        "weekdayHours": times_str or "See sign",
-                        "saturdayHours": times_str or "See sign",
-                        "timesOfOperation": times_str or "At Any Time",
-                        "geometry": g,
-                    })
+            if reg_type not in REGULATION_LABELS and reg_type not in CPZ_TYPES:
                 continue
 
-            category, restriction_raw, human_label = REGULATION_LABELS[reg_type]
-            if reg_type in ("kerbsideNoStopping", "kerbsideNoWaiting") and cond_info["evExempt"]:
-                category = "ev"
-                restriction_raw = "EV Charging Only"
-                human_label = "EV Charging Only"
+            cond_info = _extract_conditions_info(reg)
 
-            sub_parts = [human_label]
-            if prov_desc and prov_desc.lower() != human_label.lower():
-                sub_parts.append(prov_desc[:90])
-            subtitle = " · ".join(sub_parts)
+            # Skip expired orders / TTROs
+            latest_end: datetime | None = cond_info["latestEnd"]
+            if latest_end is not None and latest_end < as_of_start:
+                continue
 
-            for g_idx, g in enumerate(geoms):
-                centroid = _geometry_centroid(g)
-                if not centroid:
+            earliest_start: datetime | None = cond_info["earliestStart"]
+            if reg_type in SUSPENSION_TYPES and earliest_start is not None and earliest_start > suspension_horizon:
+                continue
+
+            times_str = cond_info["timesOfOperation"]
+            if reg_type in NO_WAITING_TYPES and re.search(
+                r"\bno\s+(?:waiting|stopping)\s+(?:at\s+any\s+time|at\s+all\s+times|24\s*h)|\bdouble\s+(?:yellow|red)\s+lines?\b",
+                prov_desc,
+                re.I,
+            ):
+                times_str = "At Any Time"
+            elif times_str == "Daily 00:00-24:00":
+                times_str = "At Any Time"
+            elif not times_str and (reg_type in NO_WAITING_TYPES or reg_type in REGULATION_LABELS):
+                times_str = "At Any Time"
+
+            max_stay = cond_info["maximumStay"]
+            if not max_stay and reg_type == "kerbsideLimitedWaiting":
+                max_stay = _extract_max_stay_from_desc(prov_desc)
+
+            for pl_idx, place in enumerate(places):
+                if not isinstance(place, dict):
                     continue
-                lat, lon = centroid
-                digest = hashlib.sha1(f"{prov_ref}:{pl_idx}:{g_idx}:{reg_type}".encode()).hexdigest()[:12]
-                spot: dict[str, Any] = {
-                    "id": f"dtro-{digest}",
-                    "source": "dft-dtro",
-                    "category": category,
-                    "name": street_name,
-                    "subtitle": subtitle,
-                    "lat": round(lat, 6),
-                    "lon": round(lon, 6),
-                    "restrictionRaw": restriction_raw,
-                    "timesOfOperation": times_str,
-                    "lastUpdated": as_of.isoformat(),
-                }
-                if g["type"] in ("LineString", "MultiLineString"):
-                    spot["lineGeometry"] = g
-                if cond_info["maximumStay"]:
-                    spot["maximumStay"] = cond_info["maximumStay"]
-                if cond_info["tariff"]:
-                    spot["tariff"] = cond_info["tariff"]
-                if reg_type in SUSPENSION_TYPES:
-                    spot["suspended"] = True
-                    spot["suspensionNote"] = prov_desc or tro_name or "Active DfT D-TRO parking suspension."
-                spots.append(spot)
+                pl_type = str(place.get("type") or "regulationLocation")
+                if pl_type == "diversionRoute":
+                    continue
+
+                geoms = _extract_geometries(place)
+                if not geoms:
+                    continue
+
+                place_desc = str(place.get("description") or "").strip()
+                street_name = _extract_street_name(place_desc, tro_name, "Restricted Street")
+
+                if reg_type in CPZ_TYPES:
+                    for g_idx, g in enumerate(geoms):
+                        if g["type"] not in ("Polygon", "MultiPolygon"):
+                            continue
+                        digest = hashlib.sha1(f"{prov_ref}:{r_idx}:{pl_idx}:{g_idx}:{reg_type}".encode()).hexdigest()[:12]
+                        cpz_zones.append({
+                            "id": f"dtro-cpz-{digest}",
+                            "code": "RPZ" if "Restricted" in reg_type else "CPZ",
+                            "name": street_name,
+                            "weekdayHours": times_str or "See sign",
+                            "saturdayHours": times_str or "See sign",
+                            "timesOfOperation": times_str or "At Any Time",
+                            "geometry": g,
+                        })
+                    continue
+
+                category, restriction_raw, human_label = REGULATION_LABELS[reg_type]
+                if reg_type in ("kerbsideNoStopping", "kerbsideNoWaiting") and cond_info["evExempt"]:
+                    category = "ev"
+                    restriction_raw = "EV Charging Only"
+                    human_label = "EV Charging Only"
+
+                sub_parts = [human_label]
+                if prov_desc and prov_desc.lower() != human_label.lower():
+                    sub_parts.append(prov_desc[:90])
+                subtitle = " · ".join(sub_parts)
+
+                for g_idx, g in enumerate(geoms):
+                    centroid = _geometry_centroid(g)
+                    if not centroid:
+                        continue
+                    lat, lon = centroid
+                    digest = hashlib.sha1(f"{prov_ref}:{r_idx}:{pl_idx}:{g_idx}:{reg_type}".encode()).hexdigest()[:12]
+                    spot: dict[str, Any] = {
+                        "id": f"dtro-{digest}",
+                        "source": "dft-dtro",
+                        "category": category,
+                        "name": street_name,
+                        "subtitle": subtitle,
+                        "lat": round(lat, 5),
+                        "lon": round(lon, 5),
+                        "restrictionRaw": restriction_raw,
+                        "timesOfOperation": times_str,
+                        "lastUpdated": as_of.isoformat(),
+                    }
+                    if g["type"] in ("LineString", "MultiLineString"):
+                        spot["lineGeometry"] = g
+                    if max_stay:
+                        spot["maximumStay"] = max_stay
+                    if cond_info["tariff"]:
+                        spot["tariff"] = cond_info["tariff"]
+                    if reg_type in SUSPENSION_TYPES:
+                        spot["suspended"] = True
+                        spot["suspensionNote"] = prov_desc or tro_name or "Active DfT D-TRO parking suspension."
+                    spots.append(spot)
 
     return spots, cpz_zones
 
@@ -1009,13 +1075,45 @@ def _iter_records_from_obj(obj: Any) -> Iterator[dict[str, Any]]:
                 return
 
 
+def _iter_records_from_csv_stream(text_stream: io.TextIOBase) -> Iterator[dict[str, Any]]:
+    reader = csv.DictReader(text_stream)
+    if not reader.fieldnames:
+        return
+    data_col = None
+    sv_col = None
+    for name in reader.fieldnames:
+        cleaned = name.lstrip("\ufeff").strip().lower()
+        if cleaned == "data":
+            data_col = name
+        elif cleaned == "schemaversion":
+            sv_col = name
+    if not data_col:
+        return
+    for row in reader:
+        raw_json = row.get(data_col)
+        if not raw_json:
+            continue
+        try:
+            parsed = json.loads(raw_json)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict):
+            if "source" in parsed:
+                yield {"schemaVersion": row.get(sv_col, "") if sv_col else "", "data": parsed}
+            else:
+                yield from _iter_records_from_obj(parsed)
+
+
 def _iter_records_from_bytes(raw: bytes, filename: str) -> Iterator[dict[str, Any]]:
     low = filename.lower()
     if low.endswith(".gz"):
         raw = gzip.decompress(raw)
         low = low[:-3]
-    text = raw.decode("utf-8", errors="replace").strip()
+    text = raw.decode("utf-8-sig", errors="replace").strip()
     if not text:
+        return
+    if low.endswith(".csv"):
+        yield from _iter_records_from_csv_stream(io.StringIO(text))
         return
     if low.endswith(".ndjson") or low.endswith(".jsonl"):
         for line in text.splitlines():
@@ -1043,16 +1141,24 @@ def _iter_records_from_bytes(raw: bytes, filename: str) -> Iterator[dict[str, An
 def iter_records_from_path(path: Path) -> Iterator[dict[str, Any]]:
     if path.is_dir():
         for child in sorted(path.rglob("*")):
-            if child.is_file() and child.suffix.lower() in (".json", ".ndjson", ".jsonl", ".gz", ".zip"):
+            if child.is_file() and child.suffix.lower() in (".csv", ".json", ".ndjson", ".jsonl", ".gz", ".zip"):
                 yield from iter_records_from_path(child)
         return
     low = path.name.lower()
+    if low.endswith(".csv"):
+        with open(path, "r", encoding="utf-8-sig", errors="replace", newline="") as fh:
+            yield from _iter_records_from_csv_stream(fh)
+        return
+    if low.endswith(".csv.gz"):
+        with gzip.open(path, "rt", encoding="utf-8-sig", errors="replace", newline="") as fh:
+            yield from _iter_records_from_csv_stream(fh)
+        return
     if low.endswith(".zip") or zipfile.is_zipfile(path):
         with zipfile.ZipFile(path, "r") as zf:
             for name in sorted(zf.namelist()):
                 if name.endswith("/"):
                     continue
-                if name.lower().endswith((".json", ".ndjson", ".jsonl", ".gz")):
+                if name.lower().endswith((".csv", ".json", ".ndjson", ".jsonl", ".gz")):
                     yield from _iter_records_from_bytes(zf.read(name), name)
         return
     yield from _iter_records_from_bytes(path.read_bytes(), path.name)

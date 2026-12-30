@@ -526,6 +526,125 @@ class TestSyncDtro(unittest.TestCase):
             )
             self.assertIn("Validated 2 D-TRO schedules", node_proc.stdout)
 
+    def test_production_csv_v35_list_schema(self) -> None:
+        v35_payload = {
+            "source": {
+                "actionType": "new",
+                "troName": "Kent County Council Dover Order",
+                "reference": "kent-1",
+                "provision": [
+                    {
+                        "actionType": "new",
+                        "orderReportingPoint": "permanentNoticeOfMaking",
+                        "provisionDescription": "Limited waiting Mon-Sat 8am-6pm 2 hours, no return within 1 hour",
+                        "reference": "kent-p1",
+                        "regulatedPlace": [
+                            {
+                                "description": "High Street, Dover",
+                                "linearGeometry": {
+                                    "linestring": "SRID=27700;LINESTRING(631800 141400,631840 141420)"
+                                },
+                            }
+                        ],
+                        "regulation": [
+                            {
+                                "generalRegulation": {"regulationType": "kerbsideLimitedWaiting"},
+                                "conditionSet": [
+                                    {
+                                        "operator": "and",
+                                        "conditions": [
+                                            {
+                                                "negate": False,
+                                                "timeValidity": {
+                                                    "start": "2024-01-01T00:00:00",
+                                                    "validPeriod": [
+                                                        {
+                                                            "recurringDayWeekMonthPeriod": [
+                                                                {"applicableDay": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]}
+                                                            ],
+                                                            "recurringTimePeriodOfDay": [
+                                                                {"startTimeOfPeriod": "08:00:00", "endTimeOfPeriod": "18:00:00"}
+                                                            ],
+                                                        }
+                                                    ],
+                                                },
+                                            }
+                                        ],
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ],
+            }
+        }
+        import csv as csv_mod
+
+        with tempfile.TemporaryDirectory() as td:
+            csv_path = Path(td) / "dtros_prod.csv"
+            with open(csv_path, "w", encoding="utf-8-sig", newline="") as fh:
+                w = csv_mod.writer(fh)
+                w.writerow(["Id", "SchemaVersion", "Created", "LastUpdated", "Data"])
+                w.writerow(["id-1", "3.5.0", "01/01/2026", "01/01/2026", json.dumps(v35_payload)])
+
+            recs = list(sync_dtro.iter_records_from_path(csv_path))
+            self.assertEqual(len(recs), 1)
+            spots, _ = sync_dtro.parse_dtro_record(recs[0], date(2026, 12, 30))
+            self.assertEqual(len(spots), 1)
+            self.assertEqual(spots[0]["timesOfOperation"], "Mon-Sat 08:00-18:00")
+            self.assertEqual(spots[0]["maximumStay"], "2 hours (no return 1 hour)")
+
+    def test_no_waiting_at_any_time_with_timed_loading_window(self) -> None:
+        rec = {
+            "schemaVersion": "3.5.1",
+            "data": {
+                "source": {
+                    "actionType": "new",
+                    "troName": "Nottingham City Council Order",
+                    "reference": "nott-1",
+                    "provision": [
+                        {
+                            "actionType": "new",
+                            "orderReportingPoint": "permanentNoticeOfMaking",
+                            "provisionDescription": "No Waiting At Any Time/No Loading Mon-Fri 7.30am-9.30am and 4pm-6pm",
+                            "reference": "nott-p1",
+                            "regulatedPlace": [
+                                {
+                                    "description": "BURTON STREET - side of road: north",
+                                    "linearGeometry": {
+                                        "linestring": "SRID=4326;LINESTRING(-1.151 52.956,-1.149 52.956)"
+                                    },
+                                }
+                            ],
+                            "regulation": {
+                                "generalRegulation": {"regulationType": "kerbsideNoWaiting"},
+                                "condition": {
+                                    "negate": False,
+                                    "timeValidity": {
+                                        "start": "2024-01-01T00:00:00",
+                                        "validPeriod": [
+                                            {
+                                                "recurringDayWeekMonthPeriod": [
+                                                    {"applicableDay": ["monday", "tuesday", "wednesday", "thursday", "friday"]}
+                                                ],
+                                                "recurringTimePeriodOfDay": [
+                                                    {"startTimeOfPeriod": "07:30:00", "endTimeOfPeriod": "09:30:00"},
+                                                    {"startTimeOfPeriod": "16:00:00", "endTimeOfPeriod": "18:00:00"},
+                                                ],
+                                            }
+                                        ],
+                                    },
+                                },
+                            },
+                        }
+                    ],
+                }
+            },
+        }
+        spots, _ = sync_dtro.parse_dtro_record(rec, date(2026, 12, 30))
+        self.assertEqual(len(spots), 1)
+        self.assertEqual(spots[0]["timesOfOperation"], "At Any Time")
+
 
 if __name__ == "__main__":
     unittest.main()
